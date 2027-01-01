@@ -718,3 +718,14 @@ button span {
     transition: none !important;
   }
 }
+.desktop aside{width:229px;overflow-y:auto;padding:18px}
+.desktop .page{margin-left:229px}
+.desktop nav{margin-top:22px;gap:3px}
+.desktop nav a{padding:9px 15px}
+.desktop .sidefoot{display:none}
+#workspace{display:grid;gap:8px;padding-top:12px;grid-template-columns:minmax(0,1fr)}
+#workspace .rail-title{margin-top:10px;font-weight:650;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+#workspace form{display:flex;gap:4px}
+#workspace input,#workspace button,#workspace select{font-size:14px;padding:6px 10px;min-height:35px}
+.asset-list{max-height:180px;overflow:auto}
+.asset-list button{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none}

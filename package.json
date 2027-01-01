@@ -1,15 +1,32 @@
 {
   "name": "findmind-pp",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "build": "node build.mjs",
     "start": "node server.mjs",
     "test": "node --test tests/*.test.js",
-    "test:ui": "node build.mjs && node tests/ui.cjs"
+    "test:ui": "node build.mjs && node tests/ui.cjs",
+    "desktop:build": "tsc && node desktop/build.mjs",
+    "desktop": "npm run desktop:build && electron dist/client",
+    "desktop:pack": "npm run desktop:build && electron-packager dist/client FindMind --out=release --overwrite --no-prune --no-asar --electron-version=45.8.3",
+    "test:desktop": "npm run desktop:build && node tests/desktop.cjs"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@openai/codex": "0.180.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.8.3",
+    "playwright": "1.62.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
   }
 }

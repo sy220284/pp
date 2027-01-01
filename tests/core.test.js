@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { createServer } from "node:http";
+
 import { server } from "../server.mjs";
 import { domains, find, all, search, steps } from "../web/catalog.js";
 import { escape, read, processText, example } from "../web/lab.js";
@@ -97,54 +97,8 @@ async function launch(s, t) {
   });
   return "http://127.0.0.1:" + s.address().port;
 }
-test("网关的同源、密钥隔离、图文、异常、超时和无配置", async (t) => {
-  let mode = "ok",
-    seen;
-  let upstream = await launch(
-    createServer(async (req, res) => {
-      let raw = "";
-      for await (let c of req) raw += c;
-      seen = JSON.parse(raw);
-      if (mode === "slow") return;
-      if (mode === "fail") {
-        res.writeHead(401);
-        return res.end("secret");
-      }
-      res.end(
-        JSON.stringify({ choices: [{ message: { content: "示例稿" } }] }),
-      );
-    }),
-    t,
-  );
-  let url = await launch(
-      server(
-        { XY_ENDPOINT: upstream, XY_MODEL: "mock", XY_KEY: "secret" },
-        300,
-      ),
-      t,
-    ),
-    empty = await launch(server({}), t);
-  let post = (u = url, origin = u, data = { text: "测试", kind: "create" }) =>
-    fetch(u + "/api/generate", {
-      method: "POST",
-      headers: { origin, "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-  assert.equal((await post(empty)).status, 503);
-  assert.equal((await post(url, "http://elsewhere")).status, 403);
-  assert.equal((await post(url, url, {})).status, 400);
-  assert.equal((await fetch(url + "/server.mjs")).status, 404);
-  assert.deepEqual(await (await post()).json(), { text: "示例稿" });
-  await post(url, url, {
-    kind: "analyse",
-    text: "拆解",
-    image: "data:image/png;base64,YQ==",
-  });
-  assert.equal(seen.messages[1].content[1].type, "image_url");
-  mode = "fail";
-  let r = await post();
-  assert.equal(r.status, 502);
-  assert.equal(await r.text(), "");
-  mode = "slow";
-  assert.equal((await post()).status, 504);
-});
+test("网页仅开放静态资源",async t=>{
+const u=await launch(server(),t)
+assert.equal((await fetch(u+'/api/generate',{method:'POST'})).status,405)
+assert.equal((await fetch(u+'/server.mjs')).status,404)
+})

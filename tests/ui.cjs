@@ -93,11 +93,7 @@ const { readFile } = require("node:fs/promises");
     await op("generate");
     assert.match(await loc("#draft").inputValue(), /初雪/);
     await op("ai");
-    await op("send");
-    await loc("#answer")
-      .getByText(/没有配置/)
-      .waitFor();
-    await op("close");
+    await loc("#notice").getByText(/桌面版/).waitFor()
     await op("version");
     await op("restore");
     await loc("#topic").fill("暮色");

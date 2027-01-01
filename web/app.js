@@ -44,6 +44,10 @@ const icon = (k) =>
   `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
 $("#lens").innerHTML = icon("search");
 $("#recognize").insertAdjacentHTML("afterbegin", icon("camera"));
+const storage=window.studio?{
+getItem(){let record=window.studio.load();if(record===false)throw Error();return record},
+setItem(_,record){if(!window.studio.save(record))throw Error()}
+}:localStorage
 let db = initial(),
   timer,
   writeOK = true;
@@ -54,7 +58,7 @@ function toast(text) {
   timer = setTimeout(() => (t.textContent = ""), 3200);
 }
 try {
-  let old = localStorage.getItem("xy.v1");
+  let old = storage.getItem("xy.v1");
   if (old) {
     let val = JSON.parse(old);
     if (valid(val)) db = val;
@@ -67,7 +71,7 @@ try {
 function save() {
   try {
     if (!writeOK) throw Error();
-    localStorage.setItem("xy.v1", JSON.stringify(db));
+    storage.setItem("xy.v1", JSON.stringify(db));
   } catch {
     toast("未能写入浏览器，请在我的页面导出备份。");
   }
@@ -314,10 +318,10 @@ ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余�
 </section><section>${
     t
       ? `<h2>换个想法</h2><div id="angles">${angles()}</div>
-<div class="wrap">${button("生成方案", "generate", "", "primary")}${button("用模型创作", "ai")}</div>
+<div class="wrap">${button("生成方案", "generate", "", "primary")}${button("用 Codex 创作", "ai")}</div>
 <label>创作稿 · 可直接修改<textarea class="edit" id="draft" placeholder="生成后可修改，保存版本后可继续探索。">${e(w.draft)}</textarea></label>
 <div class="wrap">${button("保存版本", "version", "", "primary")}${button("复制", "copy")}${button("导出文本", "export")}${button("检查作品", "review")}</div>
-<p class="muted">本地生成创作说明和演示参考。模型可按方案生成文本，视觉样例在实验室查看。</p>`
+<p class="muted">本地生成创作说明和演示参考。Codex 可按方案生成文本，视觉样例在实验室查看。</p>`
       : mini(find("v0")) + mini(find("n0")) + mini(find("u0"))
   }</section></div>`;
 }
@@ -430,7 +434,7 @@ function reference() {
     "识别作品",
     `<p>本机查看颜色、文字和取样差异。结果是候选思路，不能据此确定制作软件。</p>
 <label>图片或短视频 · 最大 32 MB<input type="file" id="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"></label><div id="media"></div>
-<label>或者粘贴文字<textarea id="reftext" maxlength="6000"></textarea></label><div class="wrap">${button("本机分析", "inspect", "", "primary")}${button("用模型拆解", "vision")}</div><div id="evidence"></div>`,
+<label>或者粘贴文字<textarea id="reftext" maxlength="6000"></textarea></label><div class="wrap">${button("本机分析", "inspect", "", "primary")}${button("用 Codex 拆解", "vision")}</div><div id="evidence"></div>`,
   );
 }
 let sourceURL = "",
@@ -445,7 +449,8 @@ function clearMedia() {
   reading = false;
   runId++;
 }
-dlg.addEventListener("close", clearMedia);
+dlg.addEventListener("close", ()=>{if($("#answer")?.querySelector("button")?.textContent==="停止生成")window.studio?.cancel();clearMedia()})
+window.addEventListener("importAsset",e=>{reference();inspectFile(e.detail)})
 async function inspectFile(file) {
   clearMedia();
   let seq = runId;
@@ -521,8 +526,8 @@ function inspect() {
     `<h3>观察依据</h3><p>${e(r.facts)}</p><h3>可以尝试 · 点击确认</h3>${r.ids.map((k) => button(find(k).name + " · " + find(k).why, "refpick", k, "step")).join("")}${button("自行选择", "choose")}`;
 }
 async function requestAI(ref) {
-  if (location.protocol === "file:")
-    return toast("离线版仅支持本机功能，调用模型请启动本机服务");
+  if (!window.studio)
+    return toast("请在寻意桌面版使用 Codex，本机功能仍可使用。");
   if (ref && reading) return toast("正在取样");
   let text = ref
     ? $("#reftext").value.trim() ||
@@ -540,8 +545,8 @@ async function requestAI(ref) {
     });
   }
   modal(
-    "确认模型输入",
-    `<p>发送到本机服务配置的模型。${payload.image ? "包含所选图片和以下文字。" : "只包含以下文字，不发送视频或原文件。"}</p><pre>${e(text)}</pre>${button("确认发送", "send", "", "primary")}<div id="answer"></div>`,
+    "确认 Codex 输入",
+    `<p>发送到 Codex。${payload.image ? "包含所选图片和以下文字。" : "只包含以下文字，不发送视频或原文件。"}</p><pre>${e(text)}</pre>${button("确认发送", "send", "", "primary")}<div id="answer"></div>`,
   );
   $("#answer").payload = payload;
 }
@@ -551,19 +556,13 @@ async function send(el) {
   el.disabled = true;
   target.textContent = "正在请求…";
   try {
-    let r = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(65000),
-    });
-    if (!r.ok)
-      throw Error(
-        r.status === 503 || r.status === 404 || r.status === 405
-          ? "没有配置模型，可继续使用本机功能。"
-          : "模型调用失败，原稿已保留。",
-      );
-    let result = await r.json();
+    const progress=document.createElement("pre")
+    target.replaceChildren(progress)
+    const stop=document.createElement("button");stop.textContent="停止生成"
+    target.prepend(stop);stop.onclick=()=>window.studio.cancel()
+    const off=window.studio.stream(delta=>{progress.textContent+=delta})
+    let result
+    try { result=await window.studio.run(payload) } finally{off()}
     target.innerHTML =
       "<pre>" +
       e(result.text) +
@@ -580,7 +579,7 @@ async function send(el) {
 }
 function record(el) {
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)
-    return toast("当前浏览器无法录制，可保存单帧");
+    return toast("当前项目或浏览器无法录制，可保存单帧");
   let cv = document.createElement("canvas");
   cv.width = cv.height = 640;
   let stream = cv.captureStream(30),
@@ -832,7 +831,7 @@ document.addEventListener("click", async (ev) => {
     case "settings":
       return modal(
         "数据与偏好",
-        `<p>收藏和版本保存在当前浏览器，换设备前请导出备份。</p>${button(db.personal ? "关闭收藏推荐" : "启用收藏推荐", "personal")} ${button("导出备份", "backup")}<label>恢复 JSON 备份<input type="file" id="restore" accept=".json"></label>`,
+        `<p>收藏和版本保存在当前项目或浏览器，换设备前请导出备份。</p>${button(db.personal ? "关闭收藏推荐" : "启用收藏推荐", "personal")} ${button("导出备份", "backup")}<label>恢复 JSON 备份<input type="file" id="restore" accept=".json"></label>`,
       );
     case "personal":
       db.personal = !db.personal;
@@ -842,7 +841,7 @@ document.addEventListener("click", async (ev) => {
       return output("寻意备份.json", JSON.stringify(db));
     case "import":
       try {
-        localStorage.setItem("xy.v1", JSON.stringify(backup));
+        storage.setItem("xy.v1", JSON.stringify(backup));
         writeOK = true;
         db = backup;
         w = db.work;
