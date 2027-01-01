@@ -1,17 +1,27 @@
-export const domains=['图片','小说','视频','UI','产品','服装','室内','文案','软件']
-export const steps=[
-'确定第一眼看哪里|挑选一处反差|移动取景边界|缩小后还能看清主体吗',
-'给主角一个非做不可的选择|限定读者能知道的事|调整线索和停顿|读者下一句最想知道什么',
-'写下开场和结尾差别|选变化的触发条件|试播快慢与停顿|关掉声音还能看懂变化吗',
-'圈定最常做的动作|选一个反馈方式|完成后再撤回|离开再回来能认出当前状态吗',
-'找到一次真实的麻烦|删去一个多余步骤|模拟失误和反悔|第一次用能独立完成任务吗',
-'定下穿着场合|确定轮廓和主色|换一个局部亮点|远看轮廓近看质地是否一致',
-'画出起点与终点|划出主要活动区|调整家具或灯位|从入口到座位会绕路吗',
-'写明对谁说|选择开头抓手|只留一个行动|遮住标题还能说出好处吗',
-'写一组输入和预期结果|选择处理规则|测试空值和重复项|能否恢复原始输入'
-].map(s=>s.split('|'))
+export const domains = [
+  "图片",
+  "小说",
+  "视频",
+  "UI",
+  "产品",
+  "服装",
+  "室内",
+  "文案",
+  "软件",
+];
+export const steps = [
+  "确定第一眼看哪里|挑选一处反差|移动取景边界|缩小后还能看清主体吗",
+  "给主角一个非做不可的选择|限定读者能知道的事|调整线索和停顿|读者下一句最想知道什么",
+  "写下开场和结尾差别|选变化的触发条件|试播快慢与停顿|关掉声音还能看懂变化吗",
+  "圈定最常做的动作|选一个反馈方式|完成后再撤回|离开再回来能认出当前状态吗",
+  "找到一次真实的麻烦|删去一个多余步骤|模拟失误和反悔|第一次用能独立完成任务吗",
+  "定下穿着场合|确定轮廓和主色|换一个局部亮点|远看轮廓近看质地是否一致",
+  "画出起点与终点|划出主要活动区|调整家具或灯位|从入口到座位会绕路吗",
+  "写明对谁说|选择开头抓手|只留一个行动|遮住标题还能说出好处吗",
+  "写一组输入和预期结果|选择处理规则|测试空值和重复项|能否恢复原始输入",
+].map((s) => s.split("|"));
 // 每一行依次为稳定编号、生活化问题、分支、手法、别称、机制、实验步骤、失败条件、跨域关联、参考图。
-const source=`
+const source = `
 p0|为什么只有伞还是红的？|色彩|局部留色|雨夜 黑白 红伞 一抹红|压低周围色彩，让唯一的暖色引导视线|先找红伞，再逐步抽走周围颜色|招牌也偏红时会抢走注意|v0|2
 p1|头发边缘怎么会发光？|光影|逆光轮廓|夕阳 发丝 人像 亮边 暖|把光放在人物背后，用亮边勾出轮廓|观察发梢，再压低曝光比较脸与背景|只顾背景会让脸失去细节|h1|1
 p2|一顶帐篷，怎么把山拍得更高？|构图|尺度对照|远景 留白 雪山 大小|加入熟悉的小物体，交代巨大环境的尺度|逐渐放大帐篷，看山体边缘退出画面|裁得太紧就失去参照|f0|5
@@ -42,11 +52,47 @@ c2|最后一句怎么让人愿意行动？|转化|单一行动|邀请 报名 按
 s0|几百行名单，重复的人怎么找？|数据|稳定去重|去重复 表格 批量|用集合记住见过的值，保留第一次出现的顺序|粘贴多行，比较首尾空白对去重的影响|同名不等于同一个人，需检查标识|b2|17
 s1|只记得两个字也能找到东西吗？|检索|即时过滤|搜索 查找 关键词|对每条记录做包含匹配，只展示符合项|删改关键词，观察列表何时变空|直接覆盖源数据将无法取消筛选|u1|4
 s2|几十张照片能一起改名吗？|自动化|批量命名|重命名 编号 文件|用模板与递增序号生成名称，保留扩展名|输入前缀与文件名，先预览再导出|真实写盘前还需检查目标路径重名|b1|0
-`
-export const all=source.trim().split('\n').map(row=>{const [id,title,group,name,tags,why,how,risk,link,img]=row.split('|');return {id,title,group,name,tags,why,how,risk,link,img:+img,d:'pnvubfhcs'.indexOf(id[0])}})
-export const find=id=>all.find(x=>x.id===id)
-export const same=x=>all.filter(t=>t.d===x.d&&t.id!==x.id)
-export const search=q=>{const clean=v=>v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');let key=clean(q);if(!key)return all
-const pairs=key.length>1?[...key].slice(1).map((v,i)=>key[i]+v):[key]
-return all.map(x=>{let words=clean([x.title,x.name,x.group,x.tags,domains[x.d],x.why].join(' '));return [x,Number(words.includes(key))*50+pairs.filter(p=>words.includes(p)).length]}).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).map(a=>a[0])}
-
+`;
+export const all = source
+  .trim()
+  .split("\n")
+  .map((row) => {
+    const [id, title, group, name, tags, why, how, risk, link, img] =
+      row.split("|");
+    return {
+      id,
+      title,
+      group,
+      name,
+      tags,
+      why,
+      how,
+      risk,
+      link,
+      img: +img,
+      d: "pnvubfhcs".indexOf(id[0]),
+    };
+  });
+export const find = (id) => all.find((x) => x.id === id);
+export const same = (x) => all.filter((t) => t.d === x.d && t.id !== x.id);
+export const search = (q) => {
+  const clean = (v) => v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
+  let key = clean(q);
+  if (!key) return all;
+  const pairs =
+    key.length > 1 ? [...key].slice(1).map((v, i) => key[i] + v) : [key];
+  return all
+    .map((x) => {
+      let words = clean(
+        [x.title, x.name, x.group, x.tags, domains[x.d], x.why].join(" "),
+      );
+      return [
+        x,
+        Number(words.includes(key)) * 50 +
+          pairs.filter((p) => words.includes(p)).length,
+      ];
+    })
+    .filter((a) => a[1] > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map((a) => a[0]);
+};

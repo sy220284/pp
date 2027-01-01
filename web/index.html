@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <title>寻意 · 创作灵感百科</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <aside>
+      <a class="logo" href="#discover"
+        ><svg
+          width="36"
+          height="36"
+          viewBox="-20 -20 40 40"
+          fill="currentColor"
+        >
+          <path id="petal" d="M0 0Q-11 -15 0 -19Q11 -15 0 0" />
+          <use href="#petal" transform="rotate(60)" />
+          <use href="#petal" transform="rotate(120)" />
+          <use href="#petal" transform="rotate(180)" />
+          <use href="#petal" transform="rotate(240)" />
+          <use href="#petal" transform="rotate(300)" /></svg
+        >寻意</a
+      >
+      <nav></nav>
+      <div class="sidefoot">FindMind<br />创作灵感百科</div>
+    </aside>
+    <div class="page">
+      <header>
+        <a href="#discover" class="mobile"
+          ><svg
+            width="23"
+            height="23"
+            viewBox="-20 -20 40 40"
+            fill="currentColor"
+          >
+            <use href="#petal" transform="rotate(0)" />
+            <use href="#petal" transform="rotate(60)" />
+            <use href="#petal" transform="rotate(120)" />
+            <use href="#petal" transform="rotate(180)" />
+            <use href="#petal" transform="rotate(240)" />
+            <use href="#petal" transform="rotate(300)" />
+          </svg>
+          寻意</a
+        >
+        <form id="lookup">
+          <span id="lens"></span
+          ><input
+            type="search"
+            id="query"
+            placeholder="描述你看到的效果，试试「走过的地方变彩色」"
+            aria-label="搜索效果"
+            maxlength="150"
+          />
+        </form>
+        <button id="recognize" data-op="reference">识别作品</button>
+      </header>
+      <main></main>
+    </div>
+    <dialog></dialog>
+    <div role="status" id="notice"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
