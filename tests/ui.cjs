@@ -1,0 +1,188 @@
+const { chromium } = require("playwright"),
+  assert = require("node:assert/strict");
+const { readFile } = require("node:fs/promises");
+(async () => {
+  let { server } = await import("../server.mjs"),
+    { all } = await import("../web/catalog.js");
+  let b = await chromium.launch({
+    executablePath: process.env.CHROME_PATH || undefined,
+    args: ["--disable-gpu"],
+  });
+  let s = server({});
+  await new Promise((ok) => s.listen(0, "127.0.0.1", ok));
+  try {
+    let p = await b.newPage(),
+      url = "http://127.0.0.1:" + s.address().port,
+      errors = [];
+    p.setDefaultTimeout(4500);
+    p.on("pageerror", (e) => {
+      console.error(e);
+      errors.push(e);
+    });
+    let loc = (q) => p.locator(q),
+      op = (k) =>
+        loc("[data-op=" + k + "]")
+          .first()
+          .click();
+    async function path(hash) {
+      await p.goto(url + "/#" + hash);
+      await p.waitForTimeout(75);
+    }
+    let fits = async (k) =>
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+        "横向溢出 " + k,
+      );
+    for (let width of [360, 820, 1366]) {
+      await p.setViewportSize({ width, height: 800 });
+      await path("discover");
+      assert.equal(await loc(".tile").count(), 30);
+      await fits("home");
+      for (let key of ["wiki", "lab", "studio", "mine"]) {
+        await path(key);
+        await fits(key + width);
+      }
+      console.log("导航", width);
+    }
+    await p.setViewportSize({ width: 360, height: 780 });
+    for (let x of all) {
+      await path("case/" + x.id);
+      await loc(".stage").waitFor();
+      assert.ok((await loc("main h1").innerText()).includes(x.title));
+      await fits(x.id);
+      if (x.d === 8) {
+        await loc("#input").fill("a\na");
+        assert.ok(await loc("#result").innerText());
+      } else if ([3, 4].includes(x.d)) {
+        let old = await loc(".proto").innerText();
+        await loc("[data-op=switch]").last().click();
+        assert.notEqual(old, await loc(".proto").innerText());
+      } else {
+        let read = () =>
+          p.evaluate(
+            () =>
+              document.querySelector(".stage canvas")?.toDataURL() ||
+              document.querySelector("blockquote").innerText,
+          );
+        if (x.d === 2) {
+          await op("play");
+          await loc("#time").fill("61");
+          await loc("#speed").selectOption("2");
+        }
+        await loc("#v").fill("10");
+        await p.waitForTimeout(60);
+        let first = await read();
+        await loc("#v").fill("99");
+        assert.ok((await read()) !== first, "参数未生效 " + x.id);
+        await op("original");
+        await op("reset");
+      }
+    }
+    console.log("30 个案例交互");
+    await path("wiki");
+    for (let i = 0; i < 4; i++) {
+      await loc("[data-op=tab]").nth(i).click();
+      await fits("wiki" + i);
+    }
+    await op("guided");
+    await loc("#topic").fill("初雪");
+    await op("lock");
+    await op("random");
+    await op("generate");
+    assert.match(await loc("#draft").inputValue(), /初雪/);
+    await op("ai");
+    await op("send");
+    await loc("#answer")
+      .getByText(/没有配置/)
+      .waitFor();
+    await op("close");
+    await op("version");
+    await op("restore");
+    await loc("#topic").fill("暮色");
+    await op("generate");
+    await op("replace");
+    await op("version");
+    await p.reload();
+    await loc("[data-op=pref]").nth(1).click();
+    assert.equal(await loc("details").count(), 2);
+    assert.match(await loc("main").innerText(), /派生自 #1/);
+    await op("settings");
+    let dl = p.waitForEvent("download");
+    await op("backup");
+    let buff = await readFile(await (await dl).path());
+    await loc("#restore").setInputFiles({
+      name: "bad.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{}"),
+    });
+    await loc("#msg").getByText(/无效/).waitFor();
+    await loc("#restore").setInputFiles({
+      name: "ok.json",
+      mimeType: "application/json",
+      buffer: buff,
+    });
+    await op("import");
+    console.log("生成、模型降级、分支与备份");
+    await loc("#query").fill("走过");
+    await loc("#query").press("Enter");
+    await loc(".tile a").first().click();
+    await op("like");
+    await loc("[data-op=record]").waitFor();
+    let video = p.waitForEvent("download", { timeout: 12000 });
+    await op("record");
+    let file = await video;
+    await op("reference");
+    let check = async (data, n) => {
+      await loc("#file").setInputFiles(data);
+      await p.waitForFunction(
+        () => document.querySelector("#media").firstChild,
+      );
+      await p.waitForTimeout(350);
+      await op("inspect");
+      await loc("#evidence")
+        .getByText(new RegExp("取样 " + n + " 帧"))
+        .waitFor();
+    };
+    await check("web/assets/2.webp", 1);
+    await check(
+      {
+        name: file.suggestedFilename(),
+        mimeType: "video/webm",
+        buffer: await readFile(await file.path()),
+      },
+      3,
+    );
+    await loc("#reftext").fill("你看到海了吗？");
+    await op("inspect");
+    assert.match(await loc("#evidence").innerText(), /问号/);
+    await op("refpick");
+    await fits("reference");
+    const offline = require("node:url").pathToFileURL(
+      require("node:path").resolve("dist/FindMind.html"),
+    ).href;
+    await p.goto(offline);
+    await loc(".tile").first().waitFor();
+    assert.equal(await loc(".tile").count(), 30);
+    assert.ok(
+      await loc(".cover img").evaluateAll(
+        (imgs) => imgs.length > 0 && imgs.every((i) => i.naturalWidth > 0),
+      ),
+    );
+    await loc(".tile a").first().click();
+    await op("use");
+    await op("generate");
+    assert.ok((await loc("#draft").inputValue()).includes("制作步骤"));
+    console.log("离线单页通过");
+    assert.deepEqual(errors, []);
+    console.log("搜索、录制、参考识别通过");
+  } finally {
+    await b.close();
+    s.close();
+    s.closeAllConnections();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
