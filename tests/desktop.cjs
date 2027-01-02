@@ -55,6 +55,21 @@ const assert = require("node:assert/strict");
     await p.getByRole("button", { name: "本机分析", exact: true }).click();
     await p.getByText(/取样 1 帧/).waitFor();
     await p.keyboard.press("Escape");
+    await p.locator('.study-prompt a[href^="#course/"]').click();
+    await p.locator(".course[data-ready=true]").waitFor();
+    await p.locator('[data-op=take][data-val="1"]').click();
+    await p.locator("#topic").fill("海边的独行者");
+    await p.locator('[data-op=feedback][data-val="batch"]').click();
+    await p.locator("[data-op=generate]").click();
+    await p.reload();
+    await p.locator('nav [href="#studio"]').click();
+    assert.ok(
+      (await p.locator("#draft").inputValue()).includes("海边的独行者"),
+    );
+    await p.locator("[data-op=ai]").click();
+    await p.getByText("确认 Codex 输入").waitFor();
+    assert.match(await p.locator("dialog pre").innerText(), /海边的独行者/);
+    await p.keyboard.press("Escape");
     if (process.env.PP_SCREEN)
       await p.screenshot({ path: process.env.PP_SCREEN });
     assert.deepEqual(errors, []);

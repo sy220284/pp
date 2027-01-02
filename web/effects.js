@@ -1,6 +1,6 @@
 import { visualStudy } from "./studies.js";
 // 按归一化时间采样。拖动、实时播放和录制共用同一帧计算。
-export function renderStudy(c, id, m, r, t, next) {
+export function renderStudy(c, id, m, r, t, next, travel = false) {
   const size = c.canvas.width;
   c.scale(size / 500, size / 500);
   const still = () => c.drawImage(m, 0, 0, 500, 500);
@@ -64,6 +64,7 @@ export function renderStudy(c, id, m, r, t, next) {
       tint("#fff2ce", "#ff9665");
       c.fillStyle = "#9a3e36";
       c.fillRect(0, 420, 500, 80);
+      if (travel) c.translate(360 * (t - 0.5), 0);
       const age = (t * 3) % 1,
         h = 265 * 4 * age * (1 - age),
         squash = r * 0.35 * Math.exp(-Math.min(age, 1 - age) * 34),

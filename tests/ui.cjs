@@ -252,6 +252,15 @@ const { readFile } = require("node:fs/promises");
     console.log("离线单页通过");
     const atlas = await b.newPage();
     await require("./atlas.cjs")(atlas, offline);
+    const practice = await b.newPage();
+    await require("./practice.cjs")(practice, offline);
+    await practice.close();
+    const pair = await b.newPage();
+    await require("./labpair.cjs")(pair, offline);
+    await pair.close();
+    const canvasPage = await b.newPage();
+    await require("./pixels.cjs")(canvasPage, url);
+    await canvasPage.close();
     assert.deepEqual(errors, []);
     console.log("搜索、录制、参考识别通过");
   } finally {

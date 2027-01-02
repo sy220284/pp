@@ -134,7 +134,7 @@ export function preload(i) {
   }
   return imgCache.get(i);
 }
-export function paint(canvas, x, v, t) {
+export function paint(canvas, x, v, t, travel = false) {
   const c = canvas.getContext("2d", { willReadFrequently: x.id === "p0" }),
     w = canvas.width,
     h = canvas.height,
@@ -147,7 +147,7 @@ export function paint(canvas, x, v, t) {
     let size = Math.max(w, h) * scale;
     c.drawImage(pic, (w - size) / 2, (h - size) / 2, size, size);
   }
-  if (extra[x.id]) renderStudy(c, x.id, m, r, t, preload(5));
+  if (extra[x.id]) renderStudy(c, x.id, m, r, t, preload(5), travel);
   else if (x.id === "v0") {
     // 像素街区和带记忆的染色轨迹
     let unit = w / 36;

@@ -1,3 +1,23 @@
+import { labPanel, activateLabPanel, labOptions } from "./compare.js";
+import { trial, practiceWork, forgetTask } from "./engine.js";
+import {
+  activateCourse,
+  courseView,
+  chosenPractice,
+  goCourse,
+  packView,
+} from "./practice.js";
+import { lessonAt, lessonSearch, mergePack, subjectPack } from "./course.js";
+import { personalAngle, conflict, writingFields } from "./ideas.js";
+import {
+  craftBar,
+  feedbackView,
+  selection,
+  tasteSettings,
+  assessReference,
+  lightZones,
+  analysisPrompt,
+} from "./feedback.js";
 import { branches, directions, findDirection, subjectOf } from "./knowledge.js";
 import {
   caseLinks,
@@ -99,6 +119,10 @@ function save() {
     toast("未能写入浏览器，请在我的页面导出备份。");
   }
 }
+let undoPick = null,
+  referenceFacts = "",
+  grids = [],
+  pendingPractice = null;
 let w = db.work,
   route,
   id,
@@ -136,8 +160,7 @@ function add(k) {
       toast("已选满四种，请先移除一个");
       return false;
     }
-    delete w.direction;
-    w.done = [];
+    forgetTask(w);
     w.chain.push(k);
   }
   w.states[k] ??= example(k);
@@ -223,7 +246,7 @@ function home() {
     list.sort((a, b) => score(b) - score(a));
   }
   let offset = (shuffle * (list.length > 10 ? 7 : 1)) % list.length;
-  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#search/我不知道我要什么">还没想法？先挑一个</a><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
+  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#search/我不知道我要什么">还没想法？先挑一个</a><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="${goCourse(suggestionDomain)}">换题练习 ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
 }
 const trailChoice = new Map();
 function trail(d) {
@@ -279,7 +302,7 @@ function wiki() {
     () => studyView(wd, knowledgeSelection, mini),
   ];
   return (
-    "<h1>创作百科</h1>" +
+    `<div class="spread"><h1>创作百科</h1><a class="btn active" href="${goCourse(wd)}">换题练习 ↗</a></div>` +
     tabs(domains, "wd", wd) +
     tabs(
       ["效果图鉴", "知识树", "知识关系", "创作流程", "风格与对照"],
@@ -368,6 +391,7 @@ function lab() {
   return `<div class="spread">${a("返回" + (oldRoute.startsWith("studio") ? "创作" : "列表"), oldRoute || "discover")}<div class="wrap">${button(db.likes.includes(id) ? "已收藏" : "收藏", "like", id)}${button("用这个创作", "use", id, "primary")}</div></div>
 <div class="split"><div><div class="stage">${stage(x, original && text ? { ...s, v: 0 } : s)}</div>${filmstrip}${film && markers[id] ? '<div class="wrap moments">' + markers[id].map(([at, label]) => button(label, "moment", at, "outline")).join("") + "</div>" : ""}${control}
 ${text && currentTrail(w)?.key && id === w.chain[0] ? '<p class="muted">这里是同一手法的另一篇例文。调整写法后，生成的草稿会附上你选的版本，并保留对照 B 版供参考。</p>' : ""}
+${button("左右对照", "labpair", "", "active")}
 ${text ? button("对照三版", "compare", "", "outline") : ""}
 <div class="wrap">${art || text ? button(original ? "看调整后" : film ? "同帧对比" : "看原始状态", "original") : ""}${button("复位", "reset")}${art ? button("放大", "zoom") : ""}${art ? button("保存画面", "still") : ""}${film ? button("录制一轮", "record") : ""}</div>
 <p class="muted">${["同图处理演示，亮度变化模拟曝光。", "同一场景的三种原创写法。", "原创程序动画 · 一轮 6 秒，可拖动时间轴。", "可操作的界面模型。", "模拟任务，不会执行真实设备操作。", "穿搭参考图 · 可调整观察方式，不提供虚拟试衣。", ["h0", "h2"].includes(id) ? "平面图示意 · 棕色为家具，绿色为通道。" : "照片与布局、光照示意，以现场尺寸和光线为准。", "拖动切换三个文案版本。", "本机运行，不修改任何真实文件。"][x.d]}</p></div>
@@ -409,11 +433,15 @@ ${
 ${w.mode === 1 ? (lesson ? [...lesson.actions, lesson.check] : steps[t.d]).map((v, i) => `<label><input type="checkbox" data-progress="${i}" ${w.done?.[i] ? "checked" : ""}> ${i + 1}. ${v}</label>`).join("") : ""}
 ${w.chain.map((k, i) => `<div class="panel spacer"><div class="spread"><b>${i ? "借鉴" : "主手法"} · ${find(k).name}</b><div class="wrap">${button(w.locks.includes(k) ? "解锁" : "锁定", "lock", k, w.locks.includes(k) ? "active" : "")}${w.locks.includes(k) ? "" : button("移除", "remove", k)}</div></div><p>${find(k).why}</p>${a("查看与调整", "case/" + k, "outline")}</div>`).join("")}
 ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余方法放到细节，避免争抢注意。</p>' : ""}
-<label>希望保留<input id="keep" maxlength="240" value="${e(w.keep)}"></label><label>想避开<input id="avoid" maxlength="240" value="${e(w.avoid)}"></label>`
+${writingFields[t.d] ? '<details class="spacer"><summary>补几处细节，自定义试作内容</summary>' + writingFields[t.d].map(([key, name, example]) => "<label>" + name + '<input maxlength="140" data-slot="' + key + '" value="' + e(w.slots?.[key]) + '" placeholder="例如，' + example + '"></label>').join("") + "</details>" : ""}
+<label>核心细节 · 可选<input id="detail" maxlength="160" placeholder="一件道具、一个动作或使用场景" value="${e(w.detail)}"></label>
+<label>希望保留<input id="keep" maxlength="240" value="${e(w.keep)}"></label><label>想避开<input id="avoid" placeholder="多个词用顿号分隔" maxlength="240" value="${e(w.avoid)}"></label>`
 }
 </section><section>${
     t
-      ? `<h2>换个想法</h2><div id="angles">${angles()}</div>
+      ? `${w.practice ? '<a class="btn active" href="#course/' + w.practice.key + '">回看换题练习 · ' + lessonAt(w.practice.key).name + "</a>" : ""}
+${w.evidence ? '<div class="callout">' + e(w.evidence) + button("移除参考观察", "clearref") + "</div>" : ""}
+<h2>换个想法</h2><div id="angles">${angles()}</div><div id="craftbar">${craftBar(w, db, undoPick)}</div>
 <div class="wrap">${button("生成方案", "generate", "", "primary")}${button("用 Codex 创作", "ai")}</div>
 <label>创作稿 · 可直接修改<textarea class="edit" id="draft" placeholder="生成后可修改，保存版本后可继续探索。">${e(w.draft)}</textarea></label>
 <div class="wrap">${button("保存版本", "version", "", "primary")}${button("复制", "copy")}${button("导出文本", "export")}${button("检查作品", "review")}</div>
@@ -422,7 +450,9 @@ ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余�
   }</section></div>`;
 }
 function beginTrail(t) {
+  undoPick = null;
   db.work = w = guidedWork(t, w.states);
+  w.angle = personalAngle(0, db);
   save();
   go("studio");
 }
@@ -455,7 +485,7 @@ function render() {
       route = "wiki";
     }
   }
-  if (!routes.includes(route) && !["case", "search"].includes(route))
+  if (!routes.includes(route) && !["case", "search", "course"].includes(route))
     route = "discover";
   if (route === "wiki" && k && find(k) && lastHash !== location.hash) {
     wd = find(k).d;
@@ -495,11 +525,26 @@ function render() {
     lab,
     studio,
     mine,
+    course: () => courseView(lessonAt(k) || lessonAt("p-0-0"), db),
     search: () => {
       const choices = ideaChoices(query.value, shuffle, preview);
       if (choices) return choices;
       const matches = search(query.value),
-        links = searchLinks(query.value);
+        links =
+          searchLinks(query.value) +
+          lessonSearch(query.value)
+            .slice(0, 3)
+            .map(
+              (c) =>
+                '<a class="btn active" href="#course/' +
+                c.key +
+                '">换题练习 · ' +
+                c.topic +
+                " · " +
+                c.name +
+                "</a>",
+            )
+            .join("");
       return (
         `<h1>搜索结果</h1>${links}<p class="spacer">${e(query.value)} · ${matches.length} 个相关案例</p>` +
         (links && !matches.length ? "" : wall(matches))
@@ -524,6 +569,7 @@ function render() {
         (area.clientWidth - selected.offsetWidth) / 2;
   }
   prepareStudy(root, toast);
+  activateCourse(root, db, toast);
   startFrames();
 }
 function modal(title, content) {
@@ -560,9 +606,11 @@ function newVersion() {
 }
 function reference() {
   clearMedia();
+  referenceFacts = "";
   modal(
     "识别作品",
     `<p>本机查看颜色、文字和取样差异。结果是候选思路，不能据此确定制作软件。</p>
+<label>准备借鉴到<select id="ref-d"><option value="-1">自动推荐</option>${domains.map((n, i) => '<option value="' + i + '">' + n + "</option>").join("")}</select></label>
 <label>图片或短视频 · 最大 32 MB<input type="file" id="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"></label><div id="media"></div>
 <label>或者粘贴文字<textarea id="reftext" maxlength="6000"></textarea></label><div class="wrap">${button("本机分析", "inspect", "", "primary")}${button("用 Codex 拆解", "vision")}</div><div id="evidence"></div>`,
   );
@@ -575,6 +623,7 @@ function clearMedia() {
   URL.revokeObjectURL(sourceURL);
   sourceURL = "";
   samples = [];
+  grids = [];
   refFile = null;
   reading = false;
   runId++;
@@ -658,7 +707,9 @@ async function inspectFile(file) {
       }
       if (seq !== runId) return;
       c.drawImage(m, 0, 0, 64, 64);
-      samples.push(pixels(c.getImageData(0, 0, 64, 64).data));
+      const data = c.getImageData(0, 0, 64, 64).data;
+      grids.push(lightZones(data));
+      samples.push(pixels(data));
     }
     if (!v && file.size < 4 * 1024 * 1024) refFile = file;
   } catch {
@@ -680,20 +731,36 @@ function inspect() {
   if (reading) return toast("正在解码，请稍候");
   let text = $("#reftext").value.trim();
   if (!samples.length && !text) return toast("请先上传作品或输入文字");
-  let r = text ? observations(text) : analyse(samples);
+  const suggestion = assessReference(
+    text,
+    samples,
+    grids,
+    +$("#ref-d").value,
+    text ? observations(text) : analyse(samples),
+  );
+  referenceFacts = suggestion.facts;
   $("#evidence").innerHTML =
-    `<h3>观察依据</h3><p>${e(r.facts)}</p><h3>可以尝试 · 点击确认</h3>${r.ids.map((k) => button(find(k).name + " · " + find(k).why, "refpick", k, "step")).join("")}${button("自行选择", "choose")}`;
+    `<h3>观察依据</h3><p>${e(suggestion.facts)}</p><h3>可以尝试 · 选择将带入观察摘要</h3>${suggestion.items.map(({ id, why }) => button(find(id).name + " · " + e(why), "refpick", id, "step")).join("")}${button("自行选择", "choose")}`;
 }
 async function requestAI(ref) {
   if (!window.studio)
     return toast("请在寻意桌面版使用 Codex，本机功能仍可使用。");
   if (ref && reading) return toast("正在取样");
+  if (!ref && conflict(w).length) return toast("请先解决保留与排除的冲突");
   let text = ref
     ? $("#reftext").value.trim() ||
       (samples.length ? analyse(samples).facts : "")
     : brief(w) +
       (w.draft ? "\n已有草稿，按以上最新要求重写：\n" + w.draft : "");
   if (!text) return toast("请先提供参考");
+  if (ref)
+    text =
+      analysisPrompt(+$("#ref-d").value) +
+      "\n" +
+      text +
+      (samples.length && $("#reftext").value.trim()
+        ? "\n" + analyse(samples).facts
+        : "");
   let payload = { text, kind: ref ? "analyse" : "create" };
   if (ref && refFile) {
     payload.image = await new Promise((ok, no) => {
@@ -798,18 +865,28 @@ function toggle(list, k) {
   return list.includes(k) ? list.filter((t) => t !== k) : [k, ...list];
 }
 function review() {
-  let text = w.draft,
+  let text = w.draft
+      .split("\n")
+      .filter(
+        (line) =>
+          !/^(避开|保留|不可删改|题材|实验设置|验收|参考方向|对照观察|原练习|制作步骤|核心细节) · /.test(
+            line,
+          ),
+      )
+      .join("\n"),
     check = [
+      text.includes("〔另选细节〕") ? "有排除项需要替换，请补入合适的细节" : "",
       w.topic && !text.includes(w.topic) ? "请检查是否偏离主题 " + w.topic : "",
-      w.keep && !text.includes(w.keep) ? "请复核保留项 " + w.keep : "",
-      w.avoid &&
-      text
-        .split("\n")
-        .filter((line) => !line.startsWith("避开"))
-        .join("")
-        .includes(w.avoid)
-        ? "正文含避开项 " + w.avoid
-        : "",
+      ...w.keep
+        .split(/[，、,；;]/)
+        .map((v) => v.trim())
+        .filter((v) => v && !text.includes(v))
+        .map((v) => "请复核保留项 " + v),
+      ...w.avoid
+        .split(/[，、,；;]/)
+        .map((v) => v.trim())
+        .filter((v) => v && text.includes(v))
+        .map((v) => "正文含避开项 " + v),
     ].filter(Boolean);
   modal(
     "作品自查",
@@ -828,7 +905,76 @@ document.addEventListener("click", async (ev) => {
   let el = ev.target.closest("[data-op]");
   if (!el) return;
   let { op, val: k } = el.dataset;
+  if (["generate", "replace", "duel"].includes(op) && conflict(w).length)
+    return toast("保留与排除有冲突，请先修改");
+  if (["angle", "tone", "prefer", "feedback"].includes(op)) {
+    if (op === "feedback" && k === "back") {
+      if (undoPick) Object.assign(w, undoPick);
+      undoPick = null;
+    } else {
+      undoPick = selection(w);
+      if (op === "angle" || op === "prefer") w.angle = +k;
+      if (op === "tone") w.voice = +k;
+      if (op === "feedback") {
+        if (k === "batch") {
+          w.round = ((w.round || 0) + 1) % 4;
+          w.angle = personalAngle(w.round, db);
+        }
+        if (k === "near") w.voice = ((w.voice || 0) + 1) % 4;
+        if (k === "contrast") {
+          w.round = 2;
+          w.angle = 2;
+          w.voice = 3;
+        }
+        if (k === "simple") {
+          w.round = 0;
+          w.angle = 2;
+          w.voice = 1;
+        }
+      }
+    }
+    if (dlg.open) dlg.close();
+    save();
+    refreshIdeas();
+    return;
+  }
   switch (op) {
+    case "bundles": {
+      const d =
+        lessonAt(root.querySelector("[data-course]")?.dataset.course)?.d ?? 0;
+      return modal("专题包", packView(db.packs || [], d));
+    }
+    case "packout":
+      return output(domains[+k] + "专题.json", JSON.stringify(subjectPack(+k)));
+    case "forgetpack":
+      db.packs.splice(+k, 1);
+      dlg.close();
+      break;
+    case "take":
+      pendingPractice = chosenPractice(+k);
+      if (w.chain.length || w.topic || w.draft)
+        return modal(
+          "开始换题练习",
+          "已保存版本会保留，当前未保存的草稿和选择会被替换。" +
+            button("开始练习", "takestart", "", "primary"),
+        );
+      return applyPractice();
+    case "takestart":
+      dlg.close();
+      return applyPractice();
+    case "duel":
+      return modal("哪一版更接近？", feedbackView(w));
+    case "clearref":
+      delete w.evidence;
+      break;
+    case "taste":
+      db.tastes = toggle(db.tastes || [], +k);
+      if (dlg.open) dlg.close();
+      break;
+    case "forgettastes":
+      db.tastes = [];
+      dlg.close();
+      break;
     case "close":
       return dlg.close();
     case "shuffle":
@@ -865,6 +1011,26 @@ document.addEventListener("click", async (ev) => {
     case "switch":
       current().on = el.dataset.set != null ? !!+el.dataset.set : !current().on;
       break;
+    case "labpair":
+      if (x.d === 2) {
+        paused = true;
+        render();
+      }
+      modal(x.name + " · 左右对照", labPanel(x, current()));
+      try {
+        await activateLabPanel(dlg, x, current());
+      } catch {
+        toast("请重新打开对照加载素材");
+      }
+      return;
+    case "usepair": {
+      const s = labOptions(x, current())[+k];
+      if ($("#pairclock")) s.time = +$("#pairclock").value;
+      w.states[id] = s;
+      original = false;
+      dlg.close();
+      break;
+    }
     case "compare":
       return modal(
         "同一题材，三种写法",
@@ -988,8 +1154,12 @@ document.addEventListener("click", async (ev) => {
       );
     case "pick":
     case "refpick":
-      if (op === "refpick") w.mode = 2;
       if (add(k)) {
+        if (op === "refpick") {
+          w.mode = 2;
+          w.evidence = referenceFacts.slice(0, 900);
+          save();
+        }
         dlg.close();
         go("studio");
       }
@@ -1004,6 +1174,7 @@ document.addEventListener("click", async (ev) => {
           button("开始新创作", "fresh", "", "primary"),
       );
     case "fresh":
+      undoPick = null;
       db.work = w = fresh();
       dlg.close();
       break;
@@ -1011,9 +1182,10 @@ document.addEventListener("click", async (ev) => {
       w.locks = toggle(w.locks, k);
       break;
     case "remove":
-      delete w.direction;
-      w.done = [];
+      forgetTask(w);
+      const oldField = find(w.chain[0]).d;
       w.chain = w.chain.filter((t) => t !== k);
+      if (oldField !== find(w.chain[0])?.d) delete w.slots;
       break;
     case "random":
     case "similar":
@@ -1021,11 +1193,6 @@ document.addEventListener("click", async (ev) => {
       if (op === "random" && w.chain.length === 1) add(find(w.chain[0]).link);
       changeChain(w, op === "random" ? "far" : "near");
       break;
-    case "angle":
-      w.angle = +k;
-      save();
-      $("#angles").innerHTML = angles();
-      return;
     case "generate":
       if (w.draft && w.draft !== brief(w))
         return modal(
@@ -1061,6 +1228,7 @@ document.addEventListener("click", async (ev) => {
       break;
     case "restore": {
       let z = db.history.find((t) => t.id === k);
+      undoPick = null;
       db.work = w = { ...structuredClone(z), parent: k };
       save();
       return go("studio");
@@ -1068,7 +1236,8 @@ document.addEventListener("click", async (ev) => {
     case "settings":
       return modal(
         "数据与偏好",
-        `<p>收藏和版本保存在当前项目或浏览器，换设备前请导出备份。</p>${button(db.personal ? "关闭收藏推荐" : "启用收藏推荐", "personal")} ${button("导出备份", "backup")}<label>恢复 JSON 备份<input type="file" id="restore" accept=".json"></label>`,
+        tasteSettings(db) +
+          `<p>收藏和版本保存在当前项目或浏览器，换设备前请导出备份。</p>${button(db.personal ? "关闭收藏推荐" : "启用收藏推荐", "personal")} ${button("导出备份", "backup")}<label>恢复 JSON 备份<input type="file" id="restore" accept=".json"></label>`,
       );
     case "personal":
       db.personal = !db.personal;
@@ -1080,6 +1249,7 @@ document.addEventListener("click", async (ev) => {
       try {
         storage.setItem("xy.v1", JSON.stringify(backup));
         writeOK = true;
+        undoPick = null;
         db = backup;
         w = db.work;
         dlg.close();
@@ -1105,17 +1275,60 @@ document.addEventListener("click", async (ev) => {
   }
   update();
 });
-document.addEventListener("input", (ev) => {
+function refreshIdeas() {
+  if (!$("#angles")) return;
+  $("#angles").innerHTML = angles();
+  $("#craftbar").innerHTML = craftBar(w, db, undoPick);
+}
+function applyPractice() {
+  if (!pendingPractice) return;
+  undoPick = null;
+  db.work = w = practiceWork(
+    lessonAt(pendingPractice.key),
+    pendingPractice,
+    w.states,
+  );
+  w.angle = personalAngle(0, db);
+  pendingPractice = null;
+  save();
+  go("studio");
+}
+document.addEventListener("input", async (ev) => {
   let { id: key, value, files } = ev.target;
+  if (ev.target.dataset.slot) {
+    w.slots ??= {};
+    w.slots[ev.target.dataset.slot] = value;
+    refreshIdeas();
+    save();
+    return;
+  }
   if (ev.target.dataset.progress != null) {
     if (!Array.isArray(w.done)) w.done = [];
     w.done[+ev.target.dataset.progress] = ev.target.checked;
     save();
     return;
   }
-  if (["draft", "topic", "keep", "avoid"].includes(key)) {
+  if (key === "packin" && files[0]) {
+    try {
+      if (files[0].size > 500000) throw Error("专题文件超过 500 KB");
+      const updated = mergePack(
+        db.packs || [],
+        JSON.parse(await files[0].text()),
+      );
+      if (!writeOK) throw Error("本机记录不可写");
+      storage.setItem("xy.v1", JSON.stringify({ ...db, packs: updated }));
+      db.packs = updated;
+      dlg.close();
+      render();
+      toast("专题包已更新");
+    } catch (ex) {
+      toast(ex.message);
+    }
+    return;
+  }
+  if (["draft", "topic", "keep", "avoid", "detail"].includes(key)) {
     w[key] = value;
-    if (key === "topic" && $("#angles")) $("#angles").innerHTML = angles();
+    if (key !== "draft") refreshIdeas();
     save();
     return;
   }

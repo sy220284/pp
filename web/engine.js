@@ -1,3 +1,11 @@
+import {
+  writingFields,
+  directionIdeas,
+  creativePlan,
+  composeTrial,
+  conflict,
+} from "./ideas.js";
+import { checkPack, validPractice, lessonAt } from "./course.js";
 import { findDirection, comparisons, preset } from "./knowledge.js";
 import { simulate, readingValue, fields, markers } from "./tasks.js";
 import { currentTrail } from "./trails.js";
@@ -35,6 +43,26 @@ export function valid(db) {
     return (
       w &&
       arr(w.chain, 4) &&
+      (w.slots === undefined ||
+        (w.slots &&
+          w.chain.length > 0 &&
+          !Array.isArray(w.slots) &&
+          typeof w.slots === "object" &&
+          Object.entries(w.slots).every(
+            ([key, value]) =>
+              writingFields[find(w.chain[0]).d]?.some((f) => f[0] === key) &&
+              str(value) &&
+              value.length <= 140,
+          ))) &&
+      (w.round === undefined || [0, 1, 2, 3].includes(w.round)) &&
+      (w.voice === undefined || [0, 1, 2, 3].includes(w.voice)) &&
+      (w.detail === undefined || (str(w.detail) && w.detail.length <= 160)) &&
+      (w.evidence === undefined ||
+        (str(w.evidence) && w.evidence.length <= 900)) &&
+      validPractice(w.practice) &&
+      (!w.practice ||
+        (!w.direction &&
+          lessonAt(w.practice.key).ids.join() === w.chain.join())) &&
       (w.direction === undefined ||
         findDirection(w.direction)?.ids.join() === w.chain.join()) &&
       arr(w.locks, 4) &&
@@ -69,6 +97,14 @@ export function valid(db) {
     db &&
     db.schema === 1 &&
     typeof db.personal === "boolean" &&
+    (db.tastes === undefined ||
+      (Array.isArray(db.tastes) &&
+        db.tastes.length <= 12 &&
+        db.tastes.every((i) => Number.isInteger(i) && i >= 0 && i < 12))) &&
+    (db.packs === undefined ||
+      (Array.isArray(db.packs) &&
+        db.packs.length <= 24 &&
+        db.packs.every(checkPack))) &&
     arr(db.likes) &&
     arr(db.seen) &&
     check(db.work) &&
@@ -96,8 +132,8 @@ export function changeChain(w, kind) {
     return pick.id;
   });
   if (before !== w.chain.join()) {
-    w.done = [];
-    delete w.direction;
+    if (find(before.split(",")[0])?.d !== find(w.chain[0]).d) delete w.slots;
+    forgetTask(w);
   }
   for (let k of w.chain) w.states[k] ??= example(k);
 }
@@ -171,58 +207,29 @@ const starters = [
   "清晨的小店",
   "旅行素材整理",
 ];
+export const topicFor = (w) => w.topic.trim() || starters[find(w.chain[0]).d];
 export function concepts(w) {
-  let x = find(w.chain[0]),
-    topic = w.topic.trim() || starters[x.d],
-    idea = recipe(x.id).transfer;
-  let ideas = [
-    [
-      "换一个观看位置",
-      "从一个不起眼的细节进入，再看到全貌。",
-      "把结果放在第一句，再让旁观者拼回经过。",
-      "沿着一个角落出发，直到变化覆盖全屏。",
-      "从第一次打开的空状态开始，只露出最重要的动作。",
-      "把场景搬到只能单手操作的路上，删去一次确认。",
-      "先从局部纹理选定质感，再用全身比例收尾。",
-      "沿进门到落座的路径安排视觉重点。",
-      "用一个真实使用者的口吻讲出一个小麻烦。",
-      "先摆出期望结果，再让使用者填入一条原始数据。",
-    ],
-    [
-      "颠倒预期",
-      "让通常处于背景的物件成为唯一清晰的主体。",
-      "把帮手改成阻碍者，给他一个合理的秘密。",
-      "从完成状态倒放，直到只剩最初的触发点。",
-      "把展开变成主动收拢，保留一个随时恢复的入口。",
-      "先模拟做错一步，再把恢复放在手边。",
-      "让最不起眼的小配件决定整套衣服的颜色。",
-      "先布置夜间的一束光，再定白天的家具位置。",
-      "先告诉读者什么可以省掉，最后再点出产品。",
-      "先让程序处理空数据，再演示一键恢复。",
-    ],
-    [
-      "加入限制",
-      "只用两种主色，把环境压缩到一个边角。",
-      "限制在一分钟内，主角只能通过行动回答。",
-      "全片用一个固定镜头，让内部变化承担节奏。",
-      "不增加新页面，只在原位置切换反馈。",
-      "为第一次使用只保留一项预设和一个撤销。",
-      "限制为三件单品，用材质差制造层次。",
-      "不添新家具，只通过移动座位改善采光。",
-      "用不到二十个字给出一个具体邀请。",
-      "只保留本地处理与纯文本输入，列出两组边界样例。",
-    ],
-  ];
-  return ideas.map((a) => ({
-    name: a[0],
-    body: `《${topic}》 · ${a[1 + x.d]}${a === ideas[1] ? " " + idea + "。" : ""}${w.chain.length > 1 ? " 借用" + aName(w) + "。" : ""}`,
-  }));
+  return directionIdeas(w, topicFor(w));
 }
-function aName(w) {
-  return w.chain
-    .slice(1)
-    .map((k) => find(k).name)
-    .join("、");
+export function trial(w) {
+  return composeTrial(w, concepts(w)[w.angle], topicFor(w));
+}
+export function practiceWork(card, practice, states) {
+  const work = {
+    ...fresh(),
+    topic: card.topic,
+    mode: 1,
+    chain: card.ids.slice(),
+    states: { ...states },
+    practice,
+  };
+  for (const id of work.chain) work.states[id] ??= example(id);
+  return work;
+}
+export function forgetTask(w) {
+  delete w.direction;
+  delete w.practice;
+  w.done = [];
 }
 export function guidedWork(t, states) {
   const work = {
@@ -246,6 +253,22 @@ export function brief(w) {
   const x = find(w.chain[0]),
     s = w.states[x.id],
     k = concepts(w)[w.angle];
+  const conflicts = conflict(w);
+  if (conflicts.length)
+    return "请先解决保留和排除条件的冲突 · " + conflicts.join("、");
+  if (
+    w.slots ||
+    w.practice ||
+    (lesson && w.topic.trim() !== lesson.topic) ||
+    w.detail ||
+    w.evidence ||
+    w.avoid ||
+    w.keep ||
+    w.voice ||
+    w.round ||
+    (!lesson && w.topic.trim())
+  )
+    return creativePlan(w, k, topicFor(w));
   let sample = [
     "用光与构图参考",
     "试读样例",
@@ -285,6 +308,7 @@ export function brief(w) {
   return [
     domains[x.d] + "创作方案 · " + k.name,
     k.body,
+    "试作建议 · " + trial(w),
     lesson?.key &&
       "参考方向 · " +
         lesson.title +

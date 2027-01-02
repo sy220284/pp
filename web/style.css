@@ -1233,3 +1233,141 @@ output {
     font-size: 14px;
   }
 }
+
+/* 换题练习与创作决策 */
+.course-select,
+.course-pair,
+.duals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.course-select select {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: inherit;
+}
+.course-pair article,
+.duals article {
+  background: #f6f6fa;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  padding: 18px;
+}
+.course-pair article:nth-child(2),
+.duals article:nth-child(2) {
+  background: #f1efff;
+}
+.course-pair article > .wrap {
+  margin-top: auto;
+}
+.course-pair blockquote,
+.course-pair pre,
+.duals pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  line-height: 1.9;
+}
+.course-pair blockquote {
+  font:
+    18px/2 Georgia,
+    "Songti SC",
+    serif;
+}
+.course-pair canvas {
+  width: 100%;
+  border-radius: 12px;
+  height: auto;
+  aspect-ratio: 1;
+}
+.demo-choice {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  background: #fff;
+  border-radius: 15px;
+}
+.demo-choice output {
+  color: #42378e;
+  font-size: 14px;
+}
+.demo-choice button {
+  white-space: normal;
+}
+.demo-rows,
+.demo-grid {
+  display: grid;
+  gap: 6px;
+}
+.demo-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.course-actions,
+.craft-tools {
+  margin: 18px 0;
+}
+.craft-tools {
+  background: #f7f6fc;
+  padding: 14px;
+  border-radius: 16px;
+}
+.craft-tools button,
+.course-actions .btn {
+  font-size: 14px;
+}
+.craft-tools .wrap {
+  margin-top: 9px;
+}
+.trial {
+  white-space: pre-wrap;
+  padding: 15px;
+  border-left: 3px solid #6f5de9;
+  background: #faf9ff;
+  line-height: 1.85;
+  margin: 10px 0;
+}
+.course .row input {
+  min-width: 0;
+  flex: 1;
+}
+.course .tabs a {
+  flex: none;
+}
+.course-pair textarea {
+  min-height: 200px;
+}
+@media (max-width: 680px) {
+  .course-select,
+  .course-pair,
+  .duals {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .course-pair.pictorial {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .course-pair.pictorial article {
+    padding: 8px;
+    gap: 8px;
+  }
+  .pictorial button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .course-pair article {
+    padding: 13px;
+  }
+}

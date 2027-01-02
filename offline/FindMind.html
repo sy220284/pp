@@ -1240,6 +1240,144 @@ output {
     font-size: 14px;
   }
 }
+
+/* 换题练习与创作决策 */
+.course-select,
+.course-pair,
+.duals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.course-select select {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: inherit;
+}
+.course-pair article,
+.duals article {
+  background: #f6f6fa;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  padding: 18px;
+}
+.course-pair article:nth-child(2),
+.duals article:nth-child(2) {
+  background: #f1efff;
+}
+.course-pair article > .wrap {
+  margin-top: auto;
+}
+.course-pair blockquote,
+.course-pair pre,
+.duals pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  line-height: 1.9;
+}
+.course-pair blockquote {
+  font:
+    18px/2 Georgia,
+    "Songti SC",
+    serif;
+}
+.course-pair canvas {
+  width: 100%;
+  border-radius: 12px;
+  height: auto;
+  aspect-ratio: 1;
+}
+.demo-choice {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  background: #fff;
+  border-radius: 15px;
+}
+.demo-choice output {
+  color: #42378e;
+  font-size: 14px;
+}
+.demo-choice button {
+  white-space: normal;
+}
+.demo-rows,
+.demo-grid {
+  display: grid;
+  gap: 6px;
+}
+.demo-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.course-actions,
+.craft-tools {
+  margin: 18px 0;
+}
+.craft-tools {
+  background: #f7f6fc;
+  padding: 14px;
+  border-radius: 16px;
+}
+.craft-tools button,
+.course-actions .btn {
+  font-size: 14px;
+}
+.craft-tools .wrap {
+  margin-top: 9px;
+}
+.trial {
+  white-space: pre-wrap;
+  padding: 15px;
+  border-left: 3px solid #6f5de9;
+  background: #faf9ff;
+  line-height: 1.85;
+  margin: 10px 0;
+}
+.course .row input {
+  min-width: 0;
+  flex: 1;
+}
+.course .tabs a {
+  flex: none;
+}
+.course-pair textarea {
+  min-height: 200px;
+}
+@media (max-width: 680px) {
+  .course-select,
+  .course-pair,
+  .duals {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .course-pair.pictorial {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .course-pair.pictorial article {
+    padding: 8px;
+    gap: 8px;
+  }
+  .pictorial button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .course-pair article {
+    padding: 13px;
+  }
+}
 </style>
   <body>
     <aside>
@@ -1413,6 +1551,14 @@ nook|窗边阅读角|两侧书架围住一扇窗|想窝在窗边 小书房 氛�
 cup|借物抒情|留给远方的第二只杯子|想念不说想念 短句有节奏|c5 c4 c0|让杯子代替想念/用相似的动作重复两次再变化/留下一点可触摸的温度|把怀念的意思直接说完了。|两次倒茶和一只冷杯子让读者自己想到缺席的人。|删掉解释后，第二只杯子还让人在意吗？
 tally|先统计再清理|发现素材清单里的高频项|哪个最多 重复次数 标签统计|s4 s0 s1|先计数并保留次数/核对名称再去重/用关键词检查原来的条目|只看原列表，不容易说出哪项最多。|把完全相同的行计数，按次数从高到低列出。|把所有次数相加，和原来的非空行数相等吗？
 pages|数字换算|带一本书坐地铁|数字没概念 一天读几页 读书计划|c8 c3 c2|把一百二十页分成十次/把时间放到上下班途中/只请读者第一趟读完十二页|只说全书页数，读者不知道今天从哪儿开始。|把一周五天的往返拆成十趟，每趟只读十二页。|拿掉口号后，读者知道上车要做哪一件事吗？
+raincoat|一点红的雨夜|夜市里的最后一把红伞|周围去色 留住伞的颜色|p0 p3 p10|先圈出伞面/检查背景冷暖色是否抢眼/沿着人物轮廓核对边界|店铺的蓝光和伞面同时抢眼。|降低周围色彩，让伞先被注意。|缩小到一眼看完，还能先找到伞吗？
+witness|两份证词|走廊里的哭声|各说各的真相 同一件事两种说法|n5 n9 n8|只写每人听见的声音/让门轴的响声重复出现/在两份证词矛盾时切断|作者把误会直接解释清楚。|两个人分别说真话，由读者补出门内的情况。|两个人分别漏掉了哪条信息？
+price|能力的账单|替人抹掉一段记忆|力量有副作用 用一次少一次|n6 n13 n10|写清每次使用失去什么/把代价落在最亲近的人身上/让选择在结尾发生|代价与主角当前的生活无关。|使用能力要交出一段与母亲有关的记忆。|如果取消代价，人物还会迟疑吗？
+saved|原地反馈|确认刚才改过的标题|保存成功没看见 防止重复保存|u5 u6 u0|先显示未保存/用版本号说明操作的结果/再次修改时还原状态|修改后文件尚未落盘。|显示已保存和版本号，无需离开页面。|下一次改动后还会显示旧的成功消息吗？
+loose|上松下垂|开衫下的裙子|上衣有点宽 看起来不厚重|f0 f8 f3|先看针织衫的体积/检查腰部上下的长度差/找到向下延伸的褶线|只看腰部附近，难判断整体重量。|退回全身，比较外套宽度和裙摆的落点。|让你觉得轻盈的是长度、垂感还是颜色？
+aisle|留出直路|沙发挡住去窗边的路|过道被堵住 走路要绕一下|h0 h2 h7|画出通往窗边的路径/把沙发移到通道外/把常用物品放在顺路的一侧|棕色沙发横在绿色通道中间。|靠边摆放，绿色路径从入口连到窗前。|搬动后能一口气走到窗边吗？
+signup|单步邀约|周末的故事交换会|想报名又嫌麻烦 结尾只做一件事|c2 c10 c12|删掉多余要求/把时间地点写完整/允许只来旁听|读者面对三个同时出现的请求。|只需要回复一个字，也能来旁听。|读完能不能立刻完成唯一的动作？
+roster|核对报名变化|两份名单里的新名字|找出缺席的人 谁刚加进来|s8 s0 s5|用分隔线标出前后两版/确认同名条目是否代表同一人/核对名单里多出的空格|直接读两份名单，很容易漏掉变动。|输出新增和移除的人，两边都有的保留不报。|对调输入，新增和移除能互换吗？
 `;
 const directions = directionSource
   .trim()
@@ -1478,6 +1624,29 @@ function exploreKnowledge(q) {
 
 // 左右两版只改变要观察的变量。视频共享同一时刻，软件以真实输入运行。
 const comparisons = {
+  raincoat: { v: [0, 100] },
+  loose: { v: [94, 0] },
+  saved: { toggle: 50 },
+  aisle: { v: [50, 100] },
+  witness: {
+    copy: [
+      "小志把门轴声听成了哭声。护士知道里面根本没人。",
+      "小志说：“她哭了两回。有人推门，她就哭。”\n护士说：“我进去两回。屋里没人，那扇门倒是该上油了。”",
+    ],
+  },
+  price: {
+    copy: [
+      "每替人忘掉一件事，阿简就会少一枚永远花不完的金币。",
+      "替人忘掉一件事，得拿自己的一段记忆来换。\n“就忘掉昨天那场雨吧。”母亲说。\n阿简握住她的手。自己记得的，只剩母亲第一次喊他名字那一声了。",
+    ],
+  },
+  signup: {
+    copy: [
+      "周末来交换故事吧！请报名、转发海报，再带一篇原创故事来。",
+      "周六下午三点，老书店二楼。来听故事也行。\n回个「来」，我给你留把椅子。",
+    ],
+  },
+  roster: { input: "杜青\n夏芒\n杨枝\n---\n夏芒\n程夏\n杨枝", raw: true },
   pages: {
     copy: [
       "全书只有120页，花一周轻松读完。快来开启你的阅读计划吧！",
@@ -1845,6 +2014,37 @@ for (const t of workshops) {
   phrases[t.id] = t.spoken;
   contexts[t.id] = t.tags;
 }
+
+// 观众看到的对象、动作与结果。单个词不等同于专业结论，允许联想到多个手法。
+const clues = {
+  p0: "只剩一点颜色 单色背景 彩色主体",
+  p6: "湖面 水里的树 上下对齐 对在一起 镜像",
+  p9: "孤零零 空荡荡 四周空 很小的船",
+  p11: "灯光线 车灯 拖成 光带 长曝光",
+  n5: "各有各的理 证人 看到一半",
+  n7: "闹别扭 绕着说 欲言又止",
+  n9: "早就埋下 原来有用 后面用到 用到了 不经意 埋梗 填坑 早有暗示",
+  v7: "窗外往后跑 前后景 错层",
+  v10: "忽快忽慢 先快后慢 减速",
+  v12: "尾巴 跟着光 轨迹",
+  u10: "刚装完 空列表 示例 初始页 新建引导",
+  u5: "点了没反应 存没存 保存提示",
+  u12: "越选越少 条件冲突 筛没了",
+  b4: "没有网 暂存 重连 自动补交",
+  b6: "填错重来 只改一项 单独修改",
+  f8: "扎衣角 收腰 拉长腿 腿长",
+  f10: "图案太碎 太花 花色密集",
+  h12: "灯光刺眼 影响睡觉 两边亮度",
+  h9: "料理台 阴影 切菜挡光",
+  c0: "看了想吃 想吃 馋 嘴馋 聊口感",
+  c5: "想念 想家 不直接说 睹物思人 思念",
+  c9: "发晚了 晚发 迟发 延误 晚到 延期通知 没寄出 道歉",
+  s7: "角色名 改动 换名字 替换人名 改名预览",
+  s8: "差集 两个表 新增记录 谁退出",
+  s12: "分几次 拆成几组 每组 打包",
+};
+for (const [id, words] of Object.entries(clues))
+  contexts[id] = (contexts[id] || "") + " " + words;
 
 ;
 
@@ -2932,7 +3132,7 @@ const markers = {
 ;
 
 // 按归一化时间采样。拖动、实时播放和录制共用同一帧计算。
-function renderStudy(c, id, m, r, t, next) {
+function renderStudy(c, id, m, r, t, next, travel = false) {
   const size = c.canvas.width;
   c.scale(size / 500, size / 500);
   const still = () => c.drawImage(m, 0, 0, 500, 500);
@@ -2996,6 +3196,7 @@ function renderStudy(c, id, m, r, t, next) {
       tint("#fff2ce", "#ff9665");
       c.fillStyle = "#9a3e36";
       c.fillRect(0, 420, 500, 80);
+      if (travel) c.translate(360 * (t - 0.5), 0);
       const age = (t * 3) % 1,
         h = 265 * 4 * age * (1 - age),
         squash = r * 0.35 * Math.exp(-Math.min(age, 1 - age) * 34),
@@ -3429,7 +3630,7 @@ function preload(i) {
   }
   return imgCache.get(i);
 }
-function paint(canvas, x, v, t) {
+function paint(canvas, x, v, t, travel = false) {
   const c = canvas.getContext("2d", { willReadFrequently: x.id === "p0" }),
     w = canvas.width,
     h = canvas.height,
@@ -3442,7 +3643,7 @@ function paint(canvas, x, v, t) {
     let size = Math.max(w, h) * scale;
     c.drawImage(pic, (w - size) / 2, (h - size) / 2, size, size);
   }
-  if (extra[x.id]) renderStudy(c, x.id, m, r, t, preload(5));
+  if (extra[x.id]) renderStudy(c, x.id, m, r, t, preload(5), travel);
   else if (x.id === "v0") {
     // 像素街区和带记忆的染色轨迹
     let unit = w / 36;
@@ -3718,6 +3919,1775 @@ function recipe(id) {
 }
 
 ;
+// 事件、视点与信息分配彼此独立。每行提供能形成因果关系的原创故事材料。
+const plots = `
+末班渡船|渡口|老周|救生衣|水面上漂来一张刚打的船票|他把缆绳重新拴紧|检票机已经断电三年了|这趟我来开。|过河
+师父封炉|铁匠铺|阿禾|火钳|炉膛里只剩最后一点红|徒弟把火钳递回师父手里|那双手已经握不拢了|您再教我一遍吧。|接下这间铺子
+书店打烊|旧书店|小满|借书卡|最后一位客人把灯关了|她把借书卡塞进门缝|卡上写着明天的日期|明早别等我。|留下书店
+重生的代价|产房外|许舟|旧相片|走廊尽头响起自己的第一声啼哭|他把相片翻了个面|他每回来一次，相片上就少一个人|这次换我留下。|救回家人
+遗失的夏天|泳池边|阿岚|泳镜|看台上有人叫出她的小名|她按住了泳镜的松紧带|知道那个名字的人没能上岸|你游得真慢。|找回那个人
+山神借宿|山门下|小道童|油纸伞|伞尖滴下来的雨往天上落|他让开半扇门|门槛内侧多了一双湿脚印|住一晚就走。|守住山门
+盲区|值班室|方警官|值班簿|六块屏幕同时黑了两秒|她把值班簿往回翻了一页|上一班也少了这两秒|从头放。|还原现场
+无人应答|轨道舱|陈澈|耳机|耳机里传来三短一长的敲击声|他抬手敲了两下舱壁|舱外的人比他先敲完了第三下|你是哪一年的我？|回到地面
+小城停雪|车站|吴姨|红围巾|南来的车第一次准点了|她慢慢解下围巾|出站口的时钟没走|到了就好。|等女儿回家
+消失的第七层|电梯里|小宋|饭盒|楼层数字从六跳到了八|他把饭盒放到地上|盒盖上留着七层护士站的封签|麻烦再下一层。|送到午饭
+赶考|客栈|书生|砚台|隔壁有人一字不差地念着他的卷子|他吹灭了灯|最后一行他还没写|劳驾，再念一遍。|查清考题
+失声的戏班|后台|青衣|发簪|台前已经唱到了最后一句|她将发簪钉进木桌|今晚戏班里只有她会唱这一折|下一场我来。|保住戏班
+借来的春天|花市|卖花人|木牌|满街的花在同一刻合拢|她摘下写着春字的木牌|牌子背面刻着还款日|再宽限我一天吧。|让花开到天明
+灯塔换班|灯室|阿海|航海图|远处的船用灯光打出了求救信号|他摊开了航海图|发信号的位置是一座山|把灯转过去。|找到船
+废土邮差|边境岗亭|小叶|信封|信封里掉出一粒发芽的豆子|她把水壶倒过来晃了晃|最近的水井还要走两天|就一滴。|护住种子
+雨夜重逢|便利店|顾晴|零钱|收银机吐出一张十年前的收据|她把零钱推了回去|两个人的名字还印在背面|今天我请。|把那句话说完
+替补上场|球馆|林川|球鞋|终场前教练第一次叫了他的名字|他蹲下来又系了一遍鞋带|鞋底下压着一张退队申请|还有几秒？|打完这场球
+古城修复师|钟楼|钟师傅|扳手|铜钟响了第十三下|他把扳手收回工具箱|钟锤还在箱子里|先别开门。|找到响声的来处
+海底来信|潜水舱|夏淼|记录板|舷窗外浮起一行粉笔字|她把记录板贴上玻璃|那行字正是她刚擦掉的|能听见吗？|联系海面
+婚礼来宾|礼堂外|新娘|胸花|司仪念出一个不在名单上的名字|她将胸花别在空椅背上|那把椅子还是温的|留个位置。|等齐家人
+末日倒计时|广播站|播音员|秒表|街上所有的灯都亮了|他按停秒表|距离预计停电还有一分钟|下面播送一条寻人启事。|找到妹妹
+纸上王朝|藏书楼|史官|朱笔|墨迹沿着地图上的河道蔓延|他用袖口压住纸面|窗外传来了决堤的锣声|把城名擦掉。|救下那座城
+故乡的味道|面馆|阿健|面碗|门口的风铃响了两下|他把面碗转了半圈|碗口的缺角还朝着父亲惯坐的位置|少放点葱。|记住父亲的手艺
+放学以后|教室|苏老师|粉笔|黑板上又多了一行请假条|她掰断最后一截粉笔|落款是她小时候的笔名|我准了。|补回缺掉的一天
+明日拍卖行|拍卖厅|竞拍人|号码牌|台上开始拍卖他的明天|他把号码牌反扣在膝盖上|最高出价的人和他长得一模一样|我不卖。|保住明天
+`
+  .trim()
+  .split("\n")
+  .map((line) => line.split("|"));
+const storyCuts = [
+  ["从旁观者看", "旁观者只能转述眼前的动作，去掉主角心声", "n5"],
+  ["先给后果", "把异常提前，稍后再交代动作的原因", "n1"],
+  ["藏起时间", "用同一物件连接相隔多年的两个时刻", "n12"],
+  ["把地点换成舞台", "保留事件，比较事情真实发生和被排演的差异", "n5"],
+  ["让证人变成当事人", "让记录者亲自承担一次选择", "n11"],
+  ["让世界收取代价", "把愿望与必须放弃的东西同时摆出来", "n6"],
+  ["把谜题写进日常", "在普通动作里藏入只有读者知道的线索", "n0"],
+  ["只许一个动作", "删除解释，让迟疑落在手和物件上", "n2"],
+  ["反着说", "把真正担心的事藏在一句轻描淡写的话后面", "n7"],
+  ["倒数三秒", "用句长和断行改变读完一个动作的速度", "n3"],
+  ["让开场再出现", "结尾重复原句，只改变听到这句话的人", "n4"],
+  ["换一个想要的结果", "保留外部目标，让最后一步暴露人物的真正动机", "n13"],
+];
+function storyPair(scene, index) {
+  const [, place, who, item, event, act, turn, line, wish] = scene;
+  const say = "“" + line + "”",
+    start = place + "，" + event + "。",
+    beat = act + "。",
+    surprise = turn + "。";
+  switch (index) {
+    case 0:
+      return [
+        who + "只想" + wish + "。" + start + beat,
+        "我就站在" +
+          who +
+          "身后。" +
+          start +
+          "\n" +
+          beat +
+          "我踮起脚，想看清那边的动静。" +
+          say,
+      ];
+    case 1:
+      return [
+        start + beat + surprise,
+        surprise + "\n一刻钟前。" + start + say + beat,
+      ];
+    case 2:
+      return [
+        who + "花了整整十年，才终于下定决心。" + beat,
+        "十岁那年，" +
+          who +
+          "还得踮起脚才能够到" +
+          item +
+          "。\n如今弯着腰，手还是抖。" +
+          beat,
+      ];
+    case 3:
+      return [
+        start + beat + say,
+        "排练到第七遍，" +
+          event +
+          "。" +
+          beat +
+          "\n台下的导演没有喊停。" +
+          surprise +
+          "这句，剧本上可没有。",
+      ];
+    case 4:
+      return [
+        who + "对着录音机说：" + say + beat,
+        "录音笔还开着。我划掉笔录上的“目击人”，在当事人一栏写下自己的名字。\n" +
+          start +
+          "那天说" +
+          say +
+          "的人，是我。",
+      ];
+    case 5:
+      return [
+        who + "想" + wish + "。" + beat,
+        "想" +
+          wish +
+          "，就得交出一段记忆。" +
+          who +
+          "签下名字。\n" +
+          start +
+          "“请问，这是谁的" +
+          item +
+          "？”",
+      ];
+    case 6:
+      return [
+        who + "直到那天才发现，" + surprise + beat,
+        "只有我知道，" +
+          surprise +
+          "\n" +
+          place +
+          "，" +
+          who +
+          "还在和我商量晚饭吃什么。" +
+          event +
+          "。" +
+          beat,
+      ];
+    case 7:
+      return [
+        who + "心里很乱，犹豫了许久。" + beat,
+        start + "\n" + beat + "过了好一会儿，那只手才肯松开。",
+      ];
+    case 8:
+      return [
+        who + "不肯说自己有多想" + wish + "。" + say,
+        "“你还想" + wish + "吗？”\n" + beat + "\n“我就是来拿" + item + "的。”",
+      ];
+    case 9:
+      return [
+        place + "，就在" + event + "的时候，" + who + "听见有人在倒数。" + beat,
+        start +
+          "\n“三。”\n" +
+          beat +
+          "\n“二。”\n" +
+          surprise +
+          "\n没人再往下数。",
+      ];
+    case 10:
+      return [
+        who + "说：" + say + start + beat,
+        say +
+          "小时候，" +
+          who +
+          "总听人这么说。\n" +
+          start +
+          beat +
+          "\n这回，轮到" +
+          who +
+          "蹲下来，对孩子说：" +
+          say,
+      ];
+    case 11:
+      return [
+        who + "终于可以" + wish + "了。" + beat,
+        "只差最后一步，" +
+          who +
+          "就能" +
+          wish +
+          "。" +
+          beat +
+          "\n“你等什么？”\n“等一个人来拦我。”",
+      ];
+  }
+}
+const briefs = `
+旧书交换|周六十点|梧桐书店|带一本读完的书|换一本陌生人喜欢的书|翻开扉页上的留言
+街角早餐|工作日七点|南门小摊|取一份热豆浆|暖暖手再出发|捧住冒热气的纸杯
+夜跑集合|周三晚八点|江边钟楼|跟跑第一圈|找个同路的伙伴|听两双鞋一起落地
+阳台种植|周日下午|社区花房|领一包种子|给窗台添点绿|把种子按进湿土
+深夜放映|周五九点|旧礼堂|选一个座位|看一场无声喜剧|等银幕慢慢亮起来
+写作共读|周六下午|图书馆二楼|读一段自己的文字|听见读者的第一反应|听纸页在手里轻响
+早餐面包|明早八点|街角烘焙坊|尝一片新面包|选出喜欢的口味|掰开还发脆的外壳
+公园观鸟|周日六点|湿地入口|借一副望远镜|认出第一只水鸟|看水面荡开两圈波纹
+衣物修补|本周六|街道工坊|带一件旧衣服|让旧衣服再穿一季|摸一摸缝好的袖口
+雨天借伞|下雨时|地铁东口|借一把长伞|干干爽爽走到家|听雨点落在伞面上
+小店试香|下午三点|巷口花店|挑一张试香纸|找到喜欢的木香|闻一闻纸角的松木气息
+画室体验|周日下午|湖边画室|选一支画笔|留住眼前的湖光|看蓝色在水里散开
+周末拼桌|周六中午|楼下食堂|坐到长桌旁|认识一位邻居|听一听对面传来的乡音
+旧物照相馆|周五傍晚|小院照相馆|带一件老物件|给记忆留张照片|等快门轻响
+街头音乐会|周日晚七点|广场喷泉边|点一首曲子|听一次现场演奏|听第一声琴弦振动
+`
+  .trim()
+  .split("\n")
+  .map((line) => line.split("|"));
+const copyCuts = [
+  ["先说时间", "让赶时间的人一眼决定去不去", "c10"],
+  ["问句开头", "用读者自己的愿望开场", "c1"],
+  ["减小承诺", "把第一次尝试缩成一个动作", "c12"],
+  ["感官切入", "用能听见、摸到或看到的细节代替形容词", "c0"],
+  ["具体动词", "去掉抽象名词，让人照着做", "c11"],
+  ["口吻远近", "比较公告与熟人邀约的距离", "c7"],
+  ["一句一拍", "让三句话从靠近走到参与", "c4"],
+  ["只留一步", "删掉互相竞争的行动要求", "c2"],
+  ["场景先行", "让读者先认出自己的处境", "c3"],
+  ["换成回忆", "借一个细节留下余味", "c5"],
+];
+function copyPair([name, time, place, action, gain, sense], i) {
+  const where = time + "，" + place;
+  return [
+    [
+      name + "欢迎你来。记得" + time + "到" + place + "。",
+      where + "。" + action + "，一起" + gain + "。",
+    ],
+    [name + "，可以" + gain + "。", "想" + gain + "吗？" + where + "，等你。"],
+    [
+      "请全程参与" + name + "活动。",
+      "不用留到最后。" + where + "，先来" + action + "就好。",
+    ],
+    [
+      name + "，一段美好的体验。",
+      sense + "。\n这就是" + name + "。" + where + "见。",
+    ],
+    ["请积极参与" + name + "。", "来" + place + "，" + action + "。"],
+    [
+      "各位来宾，请于" + time + "前往" + place + "参加" + name + "。",
+      "我在" + place + "等你。" + time + "，咱们一起" + action + "吧。",
+    ],
+    [
+      "欢迎来" + place + "体验" + name + "，感受生活。",
+      "走到" + place + "。\n" + action + "。\n" + gain + "。",
+    ],
+    [
+      name + "，欢迎点赞、报名、转发给好友。",
+      name + "只要做一件事。\n" + action + "。",
+    ],
+    [
+      "我们正在举办" + name + "。",
+      "路过" +
+        place +
+        "的时候，不妨停一停。" +
+        action +
+        "，也许就能" +
+        gain +
+        "。",
+    ],
+    [
+      name + "让人久久难忘。",
+      "后来，每当我闭上眼，总想再" + sense + "。\n还记得那次" + name + "吗？",
+    ],
+  ][i];
+}
+
+;
+
+// 选择场景共享同一套有限状态约定。金额、时段、库存等均为演示数据。
+const errands = `
+自习室订座|靠窗|过道|书架旁|订座
+相册选片|山谷|海湾|树影|选片
+旅行路线|海岸线|山间道|老街|选路线
+咖啡预订|手冲|拿铁|美式|预订
+周末看展|摄影展|手稿展|陶器展|选展览
+打印照片|明信片|方形照|拍立得|选规格
+鲜花自取|洋桔梗|郁金香|小雏菊|预留
+市集摊位|东门|草坪|水池边|选位置
+共享画室|水彩区|素描区|陶艺区|选区域
+露营装备|天幕|桌椅|营灯|租用
+`
+  .trim()
+  .split("\n")
+  .map((x) => x.split("|"));
+const interfaceCuts = [
+  ["选中态", "让变更后的选项带上明确的勾选标记", "u0"],
+  ["按需展开", "把次要条款折叠在当前选项下", "u1"],
+  ["分段浏览", "在全部和可选之间切换", "u2"],
+  ["就地报错", "把不可用原因放回点击的位置", "u3"],
+  ["加载占位", "请求完成前为结果留出空间", "u4"],
+  ["提交回执", "完成后显示刚才提交的内容", "u5"],
+  ["文字冗余", "关闭颜色后仍可读出状态", "u6"],
+  ["强调主操作", "弱化返回链接，突出确认按钮", "u7"],
+  ["价格跟随", "把金额放到对应选项旁边", "u8"],
+  ["逐项进度", "按实际选中数显示还差几项", "u9"],
+  ["空白起步", "在空列表提供可清空的样例", "u10"],
+  ["切换视图", "在列表与网格之间保留选择", "u11"],
+  ["可取消筛选", "展示生效的条件，能单独撤掉", "u12"],
+  ["撤销删除", "移除后立即给出撤销入口", "u5"],
+  ["按钮可用性", "未选时说明确认按钮何时可用", "u3"],
+  ["多选摘要", "把分散选择收拢成摘要", "u0"],
+  ["比较差价", "以当前选择为基准显示差值", "u8"],
+  ["剩余容量", "用剩余数提示选择上限", "u9"],
+  ["减少无关信息", "折叠未选内容后还能返回全部", "u1"],
+  ["失效提示", "保留已失效选项，说明替代办法", "u6"],
+];
+const productCuts = [
+  ["默认起步", "减少第一次选择成本", "b0"],
+  ["沿用上次", "复用上次的组合，保留修改入口", "b1"],
+  ["可撤销确认", "提交后允许撤回并保留选择", "b2"],
+  ["排队预期", "显示前方人数和预计时间", "b3"],
+  ["离线提交", "恢复连接后再确认交付", "b4"],
+  ["实时总价", "勾选每一项都能看到新的合计", "b5"],
+  ["只改一处", "切换时间不清空已选内容", "b6"],
+  ["按目标推荐", "把便宜和省时变成可执行的排序条件", "b7"],
+  ["容量上限", "超出两件时说明需要先移除一项", "b8"],
+  ["服务交接", "显示每一步的责任人及下一步", "b9"],
+  ["分开提醒", "只关到期提醒，保留结果通知", "b10"],
+  ["批量处理", "一次全选，也允许去掉其中一项", "b11"],
+  ["权衡时间与价格", "让等待时间和价格同时可见", "b12"],
+  ["差额决策", "换方案时告诉用户多花多少", "b12"],
+  ["失败后重试", "仅重试未完成的部分", "b6"],
+];
+function simulateChoice(scene, d, i, side, st = {}, event = "") {
+  const [name, ...labels] = scene,
+    verb = labels.pop(),
+    k = d === 3 ? i : i + 20,
+    b = !!side;
+  const prices = labels.map((_, j) => 12 + 2 * (name.length % 4) + j * 6);
+  let {
+    chosen = [],
+    alt = false,
+    sent = false,
+    count = 0,
+    note = "",
+    removed = -1,
+  } = st;
+  if (!Object.hasOwn(st, "chosen")) {
+    if (
+      [0, 1, 5, 6, 7, 11, 12, 13, 16, 18, 19, 22, 24, 26, 30, 32, 33].includes(
+        k,
+      )
+    )
+      chosen = [0];
+    if ([9, 15, 17, 25, 34].includes(k)) chosen = [0, 1];
+    if (k === 20 && b) chosen = [0];
+    if ([3, 14].includes(k)) note = "请先选一项";
+    if (k === 5 || k === 22) sent = true;
+    if (k === 4 || k === 10 || k === 12 || k === 18) alt = true;
+  }
+  const multi = [9, 13, 15, 17, 25, 28, 31, 34].includes(k);
+  const has = (j) => chosen.includes(j);
+  const failed = (j) => [2, 3, 19].includes(k) && j === 2;
+  if (event.startsWith("pick")) {
+    const j = Number(event.slice(4));
+    note = "";
+    if (failed(j)) note = b ? "这项已满，请换一项" : "操作失败";
+    else if (multi && !has(j) && chosen.length === 2 && [17, 28].includes(k))
+      note = b ? "已达上限，先取消一项" : "无法添加";
+    else {
+      removed = has(j) ? j : -1;
+      chosen = multi
+        ? has(j)
+          ? chosen.filter((x) => x !== j)
+          : [...chosen, j]
+        : [j];
+      sent = false;
+    }
+  }
+  if (event === "alt") {
+    if ([10, 21, 26, 27, 31].includes(k)) sent = false;
+    alt = !alt;
+    if (k === 10) chosen = alt ? [] : [0];
+    if (k === 21) chosen = alt ? [1] : [];
+    if (k === 27) chosen = [alt ? 2 : 0];
+    if (k === 31) chosen = alt ? [0, 1, 2] : [];
+    if (k === 13 && removed >= 0) {
+      chosen = [...chosen, removed];
+      removed = -1;
+      sent = false;
+    }
+    if (k === 23 || k === 29) count = (count + 1) % 3;
+    if (k === 22) sent = false;
+    if (k === 24 && alt && chosen.length) sent = true;
+    if (k === 34 && alt && chosen.length) sent = true;
+    if (k === 26 && !b) chosen = [];
+    note = "";
+  }
+  if (event === "submit") {
+    sent = chosen.length > 0;
+    note = sent ? "" : "请先选一项";
+    if (sent && k === 24 && !alt) {
+      sent = false;
+      note = b ? "本机已保存 · 等待联网" : "未完成";
+    }
+    if (sent && k === 34 && !alt) {
+      sent = false;
+      note = b ? "第 1 项已完成，剩余项待重试" : "操作失败";
+    }
+  }
+  const amount = chosen.reduce((v, j) => v + prices[j], 0),
+    summary = chosen.map((j) => labels[j]).join("、") || "尚未选择";
+  let hint = "",
+    toggle = "",
+    meta = "",
+    show = true;
+  if (k === 1) {
+    show = alt || !b;
+    toggle = alt ? "收起规则" : "查看规则";
+    if (show) meta = "当日有效，确认前可修改。";
+    show = true;
+  }
+  if (k === 2) {
+    toggle = alt ? "查看全部" : "只看可选";
+    if (b) hint = alt ? "可选 2 项" : "全部 3 项";
+  }
+  if (k === 4) {
+    show = !alt;
+    toggle = alt ? "完成加载" : "重新加载";
+    if (!show) meta = b ? "▰▰▰　▰▰　▰▰▰" : "加载中";
+  }
+  if (k === 8 && !b) meta = prices.join(" / ") + " 元";
+  if (k === 9)
+    hint = b
+      ? "完成 " + chosen.length + "/3 · 还差 " + (3 - chosen.length) + " 项"
+      : "选择多项";
+  if (k === 10) {
+    show = !alt;
+    toggle = alt ? (b ? "载入可改的示例" : "新建") : "清空";
+    if (alt) meta = b ? "这里会列出你的选择" : "空";
+  }
+  if (k === 11) toggle = alt ? "列表" : "网格";
+  if (k === 12) {
+    toggle = alt ? (b ? "撤销价格限制" : "重置") : "只看最低价";
+    if (b && alt) hint = "已筛选 · " + prices[0] + " 元以内";
+  }
+  if (k === 13) {
+    hint = b ? "再次点选移除，可撤销" : "再次点选即可移除";
+    if (b && removed >= 0) toggle = "撤销移除";
+  }
+  if (k === 14 && b && !chosen.length) hint = "选择后即可确认";
+  if (k === 15 && b) hint = "已选 " + chosen.length + " 项 · " + summary;
+  if (k === 17) hint = b ? "还能选 " + (2 - chosen.length) + " 项" : "最多两项";
+  if (k === 18) toggle = alt ? "展开全部" : "只看已选";
+  if (k === 20 && b) hint = "推荐第一项，可改选";
+  if (k === 21 && b) toggle = alt ? "取消沿用" : "使用上次选择";
+  if (k === 22 && sent && b) toggle = "撤回确认";
+  if (k === 23) {
+    toggle = "模拟叫号";
+    hint = b
+      ? "前面 " + (2 - count) + " 人 · 预计 " + (2 - count) * 4 + " 分钟"
+      : "排队中";
+  }
+  if (k === 24) {
+    if (b && !alt) meta = "待提交内容保存在本机";
+    toggle = alt ? "断开连接" : "模拟联网";
+    hint = alt ? "在线" : "离线";
+  }
+  if (k === 25 && (b || sent)) hint = "总计 " + amount + " 元";
+  if (k === 26) {
+    if (b) meta = "改时间将保留已选项";
+    toggle = alt ? "改回上午" : "改到下午";
+    hint = alt ? "下午" : "上午";
+  }
+  if (k === 27 && b) toggle = alt ? "优先省钱" : "优先省时";
+  if (k === 28 && b) hint = "可选 2 项 · 已选 " + chosen.length;
+  if (k === 29) {
+    toggle = "模拟下一步";
+    hint = b
+      ? ["接单员 → 备货", "备货员 → 交付", "接收人 → 核对"][count]
+      : "处理中";
+  }
+  if (k === 30) {
+    toggle = alt ? "打开提醒" : b ? "只关到期提醒" : "关闭提醒";
+    hint = "到期" + (alt ? "关" : "开") + " · 结果" + (alt && !b ? "关" : "开");
+  }
+  if (k === 31 && b) toggle = alt ? "清空选择" : "全部选择";
+  if (k === 34 && b && !alt) toggle = "重试剩余项";
+  const button = (
+    text,
+    action,
+    selected = false,
+    disabled = false,
+    style = "",
+  ) =>
+    `<button type="button" class="${style}" data-demo="${action}" ${selected ? 'aria-pressed="true"' : ""} ${disabled ? "disabled" : ""}>${escape(text)}</button>`;
+  const rows = labels
+    .map((label, j) => {
+      if (
+        b &&
+        alt &&
+        ((k === 2 && failed(j)) ||
+          (k === 12 && j !== 0) ||
+          (k === 18 && !has(j)))
+      )
+        return "";
+      let detail = "";
+      if (k !== 8 || b) detail = " · " + prices[j] + " 元";
+      if ([16, 33].includes(k) && b && chosen.length)
+        detail +=
+          " (" +
+          (prices[j] - prices[chosen[0]] >= 0 ? "+" : "") +
+          (prices[j] - prices[chosen[0]]) +
+          " 元)";
+      if ([27, 32].includes(k) && b) detail += " · 等 " + (3 - j) * 5 + " 分";
+      if (failed(j) && b) detail += " · 已满";
+      if (b && k === 19 && failed(j)) detail += "，可选" + labels[1];
+      if (b && has(j) && [0, 6, 11].includes(k)) detail += " ✓ 已选";
+      return (
+        button(
+          label + detail,
+          "pick" + j,
+          has(j),
+          false,
+          has(j) && !(k === 0 && !b) ? "active" : "outline",
+        ) +
+        (b && k === 3 && note && j === 2 && note.includes("已满")
+          ? "<small>" + note + "</small>"
+          : "")
+      );
+    })
+    .join("");
+  const state = { chosen, alt, sent, count, note, removed };
+  const status = sent ? (b ? "已确认 · " + summary : "已完成") : note;
+  return {
+    state,
+    description: [name, hint, meta, summary, status]
+      .filter(Boolean)
+      .join(" · "),
+    html: `<div class="demo-choice"><b>${escape(name)}</b><small>${hint}</small>${show ? '<div class="' + (k === 11 && b && alt ? "demo-grid" : "demo-rows") + '">' + rows + "</div>" : ""}<div>${meta}</div>${toggle ? button(toggle, "alt") : ""}${show ? button("确认" + verb, "submit", false, k === 14 && b && !chosen.length, k === 7 && b ? "primary" : "outline") : ""}<output aria-live="polite">${escape(status)}</output></div>`,
+  };
+}
+const datasets = [
+  ["小说章节", "卷", "章"],
+  ["旅行照片", "海岛", "张"],
+  ["录音片段", "海浪", "段"],
+  ["衣柜清单", "针织衫", "件"],
+  ["房间编号", "南楼", "室"],
+  ["书店订单", "预订", "单"],
+  ["读者投稿", "连载", "篇"],
+  ["软件测试", "登录", "例"],
+  ["活动座位", "前排", "号"],
+  ["交通路线", "环湖", "线"],
+];
+const dataCuts = [
+  ["保留首次", "保留第一次出现的位置，重复行只收一次", "s0"],
+  ["保留末次", "从后往前判断，保留最新记录的位置", "s0"],
+  ["自然排序", "把编号按数字大小排列", "s3"],
+  ["交付倒序", "将最大的编号放在最前面", "s3"],
+  ["重复频次", "逐项计数，不要静默丢弃重复项", "s4"],
+  ["只报重复", "仅列出出现两次及以上的项", "s4"],
+  ["逐行编号", "保留原顺序，统一补齐三位行号", "s6"],
+  ["检索数字", "只保留包含指定数字的行", "s1"],
+  ["排除数字", "查看筛选后被排除的那一部分", "s1"],
+  ["按两条分组", "核对最后一个不满的组", "s12"],
+  ["空号检查", "定位缺少数字的行，保留原始行号", "s5"],
+  ["预览新名称", "重新命名时显示新旧对应关系", "s2"],
+  ["提取编号", "从文本中取出第一串数字，不改变原文件", "s7"],
+  ["分清新增与移除", "以分隔线为界，核对两组记录变化", "s8"],
+  ["按编号奇偶分组", "无法读取的编号单独留出", "s9"],
+];
+function sampleData([, prefix, unit], i) {
+  const values = [10, 2, 1, 2, 3, 10, 8].map((v) => prefix + v + unit);
+  if ([10, 12, 14].includes(i)) values.splice(2, 0, prefix + "待定");
+  if (i === 13) values.splice(3, 0, "---");
+  return values.join("\n");
+}
+function runLesson(i, input, needle = "1") {
+  const rows = input
+    .split(/\r?\n/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const counts = new Map();
+  rows.forEach((x) => counts.set(x, (counts.get(x) || 0) + 1));
+  const numeric = (x) => x.match(/\d+/)?.[0];
+  const number = (j) => String(j + 1).padStart(3, "0");
+  switch (i) {
+    case 0:
+      return [...counts.keys()];
+    case 1:
+      return [...new Set([...rows].reverse())].reverse();
+    case 2:
+    case 3:
+      return [...rows].sort(
+        (a, b) =>
+          a.localeCompare(b, "zh", { numeric: true }) * (i === 2 ? 1 : -1),
+      );
+    case 4:
+    case 5:
+      return [...counts]
+        .filter(([, n]) => i === 4 || n > 1)
+        .map(([x, n]) => x + " × " + n);
+    case 6:
+      return rows.map((x, j) => number(j) + "　" + x);
+    case 7:
+    case 8:
+      return rows.filter((x) => x.includes(needle) === (i === 7));
+    case 9:
+      return rows
+        .reduce((groups, x, j) => {
+          if (j % 2 === 0) groups.push([]);
+          groups.at(-1).push(x);
+          return groups;
+        }, [])
+        .map((g, j) => "第 " + (j + 1) + " 组 · " + g.join(" / "));
+    case 10:
+      return rows.map(
+        (x, j) => number(j) + " " + x + (numeric(x) ? " ✓" : " 缺号"),
+      );
+    case 11:
+      return rows.map((x, j) => x + " → " + x.replace(/\d+/, "") + number(j));
+    case 12:
+      return rows.map((x) => x + " → " + (numeric(x) ?? "缺号"));
+    case 13: {
+      const p = rows.indexOf("---");
+      if (p < 0 || p !== rows.lastIndexOf("---"))
+        return ["请用单独一行 --- 分隔前后两组"];
+      const a = new Set(rows.slice(0, p)),
+        b = new Set(rows.slice(p + 1));
+      return [
+        ...[...a].filter((x) => !b.has(x)).map((x) => "移除 " + x),
+        ...[...b].filter((x) => !a.has(x)).map((x) => "新增 " + x),
+      ];
+    }
+    case 14:
+      return ["偶数", "奇数", "缺号"].map(
+        (key, k) =>
+          key +
+          " · " +
+          rows
+            .filter((x) => (numeric(x) ? Number(numeric(x)) % 2 : 2) === k)
+            .join(" / "),
+      );
+  }
+}
+
+;
+
+
+// 每张参考图单独标注观察点，坐标按素材宽高归一。保留原片不写回。
+const photos = [
+  ["蓝调街巷与红伞", 2, 0.5, 0.48, "p0"],
+  ["花田逆光", 1, 0.53, 0.29, "p1"],
+  ["雪峰下的帐篷", 5, 0.68, 0.75, "p2"],
+  ["蓝墙和一颗橘子", 3, 0.37, 0.62, "p3"],
+  ["火车窗外的雾林", 4, 0.53, 0.51, "p4"],
+  ["坡道电车", 18, 0.55, 0.58, "p5"],
+  ["湖中树影", 19, 0.49, 0.45, "p6"],
+  ["紫花背后的小屋", 20, 0.66, 0.31, "p7"],
+  ["枝叶间的落日", 8, 0.55, 0.43, "p8"],
+  ["湖上一只小船", 27, 0.78, 0.5, "p9"],
+  ["山梁上的人", 28, 0.79, 0.34, "p10"],
+  ["岸灯与水中碎光", 29, 0.53, 0.45, "p11"],
+  ["回廊里的单车", 30, 0.35, 0.61, "p12"],
+  ["叶脉上的水滴", 31, 0.54, 0.43, "p13"],
+  ["柑橘围着黑咖啡", 32, 0.52, 0.46, "p14"],
+];
+const outfits = [
+  ["宽松开衫与长裙", 9, 0.47, 0.5, "f0"],
+  ["蓝衫与橙包", 10, 0.48, 0.46, "f1"],
+  ["丁香色百褶裙", 21, 0.49, 0.43, "f3"],
+  ["条纹外搭与牛仔裤", 22, 0.48, 0.48, "f4"],
+  ["沙色海边叠搭", 23, 0.54, 0.49, "f5"],
+  ["红帽与奶油裙", 36, 0.55, 0.49, "f7"],
+  ["短白衫配深色阔腿裤", 37, 0.49, 0.46, "f8"],
+  ["秋日针织开衫", 38, 0.51, 0.5, "f9"],
+  ["碎花裙与编织袋", 39, 0.53, 0.49, "f10"],
+  ["风中的粉色长裙", 40, 0.48, 0.42, "f11"],
+];
+const spaces = [
+  ["窗前双人座", 12, 0.69, 0.65, "h0"],
+  ["沙发边的暖灯", 13, 0.64, 0.46, "h1"],
+  ["室内绿植与读书椅", 14, 0.58, 0.68, "h2"],
+  ["壁炉两边的窗", 24, 0.49, 0.58, "h3"],
+  ["桌上的圆形吊灯", 25, 0.49, 0.29, "h4"],
+  ["床下书桌", 26, 0.62, 0.65, "h5"],
+  ["玄关长凳", 33, 0.53, 0.67, "h7"],
+  ["茶几与地毯", 34, 0.55, 0.68, "h8"],
+  ["明暗两侧的厨房", 35, 0.53, 0.56, "h9"],
+  ["窗边的镜中树影", 42, 0.23, 0.4, "h10"],
+];
+const photoCuts = [
+  ["靠近主体", "保留周围信息与放大细节，哪一版还能看出环境？", "p13"],
+  ["取景偏左", "移动边界，检查左边的物体是否抢眼。", "p9"],
+  ["取景偏右", "向右寻找新的留白，注意主体有没有被切断。", "p9"],
+  ["高低取景", "固定机位上下裁切，感受地面和天空的分量。", "p2"],
+  ["宽银幕", "横向取景时上下各能去掉多少？", "p5"],
+  ["竖幅集中", "压缩横向信息后，纵向关系是否更清楚？", "p4"],
+  ["冷暖偏移", "对比橙色和蓝色的薄层，观察中性色偏向。", "p8"],
+  ["抽走颜色", "去掉色相后，还能靠明度找到主体吗？", "p0"],
+  ["层次反差", "在低反差与强反差间观察暗部层次。", "p10"],
+  ["曝光取舍", "提亮暗处时看最亮的地方是否丢失纹理。", "p1"],
+  ["边缘减光", "在四角压暗，观察视线会不会回到主体。", "p9"],
+  ["局部光池", "把亮区从中心移向主要物体。", "p1"],
+  ["分区倾向", "比较上暖下冷和上冷下暖的空间感。", "p3"],
+  ["前景柔化", "只模糊下缘，注意焦点有没有被吃掉。", "p7"],
+  ["背景柔化", "柔化上部，比较虚实交界处的自然程度。", "p7"],
+  ["局部留彩", "彩色区域从主体向外扩大，找出开始分心的位置。", "p0"],
+  ["框景厚度", "保留窄边和宽边，比较画面是否过于拥挤。", "p4"],
+  ["旋转校准", "对照倾斜的垂直线，判断哪边更稳定。", "p5"],
+  ["重心参照", "同一张图叠加中心线和三分线，找到视觉重心。", "p6"],
+  ["明暗归纳", "把连续影调归成不同数量的明度块，辨认轮廓。", "p10"],
+];
+const outfitCuts = [
+  ["肩部轮廓", "观察肩线离开身体的位置，比较肩宽和下摆。", "f0"],
+  ["领口留白", "把脸周围的明暗单独拿出来，看有没有抢眼的边线。", "f6"],
+  ["袖口收束", "上衣在手腕附近收紧还是继续向外展开？", "f0"],
+  ["腰线高度", "以腰部为中心，比较上短下长的视觉比例。", "f8"],
+  ["上下装交界", "沿衣摆找一条清楚的边界，注意内搭有没有露出。", "f9"],
+  ["下摆落点", "观察膝下布料是贴身、散开还是被风抬起。", "f11"],
+  ["鞋口衔接", "检查裤脚或裙摆与鞋之间有没有空白。", "f7"],
+  ["两侧体积", "左右各看一遍，配饰和袖子把重量放在哪侧？", "f1"],
+  ["背光纹理", "提亮和压暗时，哪一版能辨认织物纹理？", "f2"],
+  ["上装肌理", "看胸前的细密线条和大色块如何分布。", "f2"],
+  ["下装褶线", "沿腿部找一明一暗，判断体积感是从哪里来的。", "f3"],
+  ["色彩主次", "降低整体饱和度，判断最跳的色块还在不在。", "f1"],
+  ["深浅分层", "转成灰度，检查上下装有没有粘在一起。", "f5"],
+  ["明暗节奏", "增强反差，观察身上哪条分界线最先跳出来。", "f4"],
+  ["冷暖光源", "对比两种环境色下白衣和肤色的偏移。", "f12"],
+  ["配饰呼应", "同时看头部和脚部，是否存在相近的颜色？", "f7"],
+  ["花纹面积", "只看衣服中段，图案和纯色各占多少？", "f10"],
+  ["取景范围", "全身关系和腰部局部各能说清什么？", "f6"],
+  ["背景干扰", "减少两侧背景的亮度，看看衣服轮廓是否更清楚。", "f4"],
+  ["比例参照", "用二等分和三等分线看衣摆、腰部的位置。", "f8"],
+];
+const spaceCuts = [
+  ["靠近活动区", "从整体到细节，找出坐下或操作的位置。", "h4"],
+  ["左侧通路", "左边的家具是否挡住进出路线？", "h0"],
+  ["右侧通路", "沿画面右边追踪行走时要绕开的物体。", "h0"],
+  ["地面开口", "只看下方，判断哪里可以落脚。", "h0"],
+  ["垂直利用", "对比上方和下方，区分频繁和偶尔使用的区域。", "h5"],
+  ["视平线", "对照横向参照线，判断家具的高度差。", "h3"],
+  ["主光范围", "缩小亮区，让光覆盖一项具体活动。", "h4"],
+  ["冷暖氛围", "相同家具在两种色温倾向下有什么变化？", "h1"],
+  ["白天与傍晚", "降低整体亮度，找出最先看不清的位置。", "h6"],
+  ["深处亮度", "降低边缘亮度，观察视线是否会走向深处。", "h11"],
+  ["明度关系", "去掉颜色，看地面与家具能否分开。", "h6"],
+  ["光线软硬", "观察明暗对比改变后，哪些材质细节消失了。", "h9"],
+  ["中心与两侧", "对照轴线和三分线，检查左右重量是否相近。", "h3"],
+  ["视线遮挡", "遮去画面边缘，比较开口大小与围合感。", "h11"],
+  ["上下分区", "用两个色区分开高处与低处，检视收纳和活动范围。", "h7"],
+];
+const films = all
+  .filter((x) => x.d === 2)
+  .map((x) => [x.name, x.img, 0.5, 0.5, x.id]);
+// 输入输出都是片长中的归一化位置，时间轴和播放共享映射。
+const timeCuts = [
+  ["慢入", "比较起步和中段的速度。", (t) => t * t],
+  ["慢出", "观察到达目标前是否有减速。", (t) => 1 - (1 - t) ** 2],
+  ["两端缓动", "检查开始和收尾的速度有没有突变。", (t) => t * t * (3 - 2 * t)],
+  ["末段冲刺", "哪一刻开始突然加速？", (t) => t ** 3],
+  ["起步冲刺", "把大部分距离提前完成，给结尾留时间。", (t) => 1 - (1 - t) ** 3],
+  ["反向播放", "从结果倒推过程，哪些变化仍符合直觉？", (t) => 1 - t],
+  ["折返循环", "终点折回，检查循环接口。", (t) => 1 - Math.abs(2 * t - 1)],
+  [
+    "往返缓动",
+    "让掉头更柔和，比较转折处。",
+    (t) => (1 - Math.cos(t * Math.PI * 2)) / 2,
+  ],
+  ["双次重复", "六秒内完成两圈，注意重启点。", (t) => (2 * t) % 1],
+  ["错开起点", "把入点挪到全程的五分之一。", (t) => (t + 0.2) % 1],
+  [
+    "开场停留",
+    "留出一秒读懂起点，再触发动作。",
+    (t) => Math.max(0, (t * 6 - 1) / 5),
+  ],
+  ["尾帧停留", "提前到达终点，再停留一秒。", (t) => Math.min(1, t * 1.2)],
+  [
+    "中场冻结",
+    "在中点停一秒，找出最适合讲解的细节。",
+    (t) => (t < 5 / 12 ? t * 1.2 : t < 7 / 12 ? 0.5 : t * 1.2 - 0.2),
+  ],
+  [
+    "抽帧节拍",
+    "采样为十二个台阶，和连续运动比较。",
+    (t) => Math.floor(t * 12) / 12,
+  ],
+  ["去掉头尾", "只用中段，检查铺垫和收尾是否必需。", (t) => 0.2 + 0.6 * t],
+  [
+    "跳切",
+    "在中点跳过一段，观察位置突变。",
+    (t) => (t < 0.5 ? t * 0.7 : 0.3 + t * 0.7),
+  ],
+  [
+    "后半段回看",
+    "重放后半段，强调结果形成的瞬间。",
+    (t) => (t < 2 / 3 ? t * 1.5 : 0.5 + (t - 2 / 3) * 1.5),
+  ],
+  [
+    "节奏起伏",
+    "在推进中两次减速，感受速度变化。",
+    (t) => t - 0.066 * Math.sin(t * 4 * Math.PI),
+  ],
+  ["倒序慢出", "先倒回大半，再接近起点。", (t) => (1 - t) ** 2],
+  [
+    "逐渐停稳",
+    "用余弦曲线平滑到达两端。",
+    (t) => (1 - Math.cos(Math.PI * t)) / 2,
+  ],
+].map(([name, why, fn]) => [name, why, "v10", fn]);
+async function opticalPair(card, canvases) {
+  const { scene, d, i } = card,
+    [, asset, x, y, id] = scene;
+  const img = preload(asset);
+  await Promise.all([img.decode(), preload(5).decode()]);
+  if (d === 2)
+    return (t) =>
+      canvases.forEach((canvas, j) =>
+        paint(
+          canvas,
+          find(id),
+          68,
+          j ? Math.min(1, Math.max(0, timeCuts[i][3](t))) : t,
+          true,
+        ),
+      );
+  canvases.forEach((canvas, j) => {
+    const c = canvas.getContext("2d"),
+      s = canvas.width,
+      clamp = (n) => Math.max(0, Math.min(1, n));
+    c.save();
+    c.scale(s, s);
+    const crop = (z = 1, u = x, v = y) => {
+      const w = img.naturalWidth,
+        h = img.naturalHeight,
+        len = Math.min(w, h) / z;
+      c.drawImage(
+        img,
+        Math.max(0, Math.min(w - len, w * u - len / 2)),
+        Math.max(0, Math.min(h - len, h * v - len / 2)),
+        len,
+        len,
+        0,
+        0,
+        1,
+        1,
+      );
+    };
+    const wash = (color, a = 0.2) => {
+      c.fillStyle = color;
+      c.globalAlpha = a;
+      c.fillRect(0, 0, 1, 1);
+      c.globalAlpha = 1;
+    };
+    const k =
+      d === 0
+        ? i
+        : d === 6
+          ? [0, 1, 2, 21, 3, 22, 11, 6, 9, 10, 7, 8, 18, 16, 12][i]
+          : [
+              23, 24, 25, 26, 27, 28, 29, 30, 9, 31, 32, 33, 7, 8, 6, 34, 35, 0,
+              10, 18,
+            ][i];
+    const warm = "#ffa249",
+      cool = "#407ccc";
+    if (k <= 3)
+      crop(
+        k === 0 ? (j ? 2.35 : 1.04) : j ? 1.95 : 1.28,
+        k === 1 ? 0.15 : k === 2 ? 0.85 : x,
+        k === 3 ? (j ? 0.24 : 0.78) : y,
+      );
+    else if (k === 4 || k === 5) {
+      crop(1.03);
+      c.fillStyle = "#14131b";
+      const a = j ? 0.22 : 0.1;
+      if (k === 4) {
+        c.fillRect(0, 0, 1, a);
+        c.fillRect(0, 1 - a, 1, a);
+      } else {
+        c.fillRect(0, 0, a, 1);
+        c.fillRect(1 - a, 0, a, 1);
+      }
+    } else if (k === 6) {
+      crop();
+      wash(j ? warm : cool, 0.23);
+    } else if ([7, 8, 9, 33].includes(k)) {
+      c.filter =
+        k === 7
+          ? j
+            ? "grayscale(100%)"
+            : "saturate(115%)"
+          : k === 8
+            ? j
+              ? "contrast(142%)"
+              : "contrast(78%)"
+            : k === 9
+              ? j
+                ? "brightness(128%)"
+                : "brightness(72%)"
+              : j
+                ? "saturate(32%)"
+                : "saturate(148%)";
+      crop();
+    } else if (k === 10 || k === 11) {
+      crop();
+      const u = k === 10 ? 0.5 : j ? x : 0.5,
+        v = k === 10 ? 0.5 : j ? y : 0.5,
+        g = c.createRadialGradient(
+          u,
+          v,
+          0.08,
+          u,
+          v,
+          k === 10 ? 0.7 : j ? 0.43 : 0.65,
+        );
+      g.addColorStop(0, "#11132100");
+      g.addColorStop(1, k === 10 && !j ? "#11132132" : "#111321da");
+      wash(g, 1);
+    } else if (k === 12) {
+      crop();
+      const g = c.createLinearGradient(0, 0, 0, 1);
+      g.addColorStop(0, j ? warm : cool);
+      g.addColorStop(1, j ? cool : warm);
+      wash(g, 0.36);
+    } else if (k === 13 || k === 14) {
+      crop();
+      c.beginPath();
+      c.rect(0, k === 13 ? 0.68 : 0, 1, 0.32);
+      c.clip();
+      c.filter = "blur(" + (j ? 9 : 2) + "px)";
+      crop();
+    } else if (k === 15) {
+      c.filter = "grayscale(100%)";
+      crop();
+      c.filter = "none";
+      c.beginPath();
+      c.arc(x, y, j ? 0.3 : 0.13, 0, Math.PI * 2);
+      c.clip();
+      crop();
+    } else if (k === 16) {
+      crop();
+      c.strokeStyle = "#191321c0";
+      c.lineWidth = j ? 0.33 : 0.095;
+      c.strokeRect(0, 0, 1, 1);
+    } else if (k === 17) {
+      c.translate(0.5, 0.5);
+      c.rotate(j ? 0.09 : -0.09);
+      c.translate(-0.5, -0.5);
+      crop(1.12, 0.5, 0.5);
+    } else if (k === 18 || k === 22) {
+      crop();
+      c.strokeStyle = "#ffffffea";
+      c.lineWidth = 0.005;
+      c.shadowColor = "#202239";
+      c.shadowBlur = 3;
+      for (const q of j ? [1 / 3, 2 / 3] : [0.5]) {
+        c.beginPath();
+        c.moveTo(0, q);
+        c.lineTo(1, q);
+        if (k === 18) {
+          c.moveTo(q, 0);
+          c.lineTo(q, 1);
+        }
+        c.stroke();
+      }
+    } else if (k === 19) {
+      crop();
+      const data = c.getImageData(0, 0, s, s),
+        a = data.data,
+        n = j ? 6 : 2;
+      for (let p = 0; p < a.length; p += 4) {
+        a[p] =
+          a[p + 1] =
+          a[p + 2] =
+            (Math.round(
+              (n * (a[p] * 0.3 + a[p + 1] * 0.59 + a[p + 2] * 0.11)) / 255,
+            ) *
+              255) /
+            n;
+      }
+      c.putImageData(data, 0, 0);
+    } else if (k === 21) crop(j ? 2 : 1.3, 0.5, 0.96);
+    else if (k === 34) crop(2.8, x, j ? 0.92 : 0.09);
+    else {
+      const [du, dv] = {
+        23: [0, -0.22],
+        24: [0, -0.29],
+        25: [0.14, 0.042],
+        26: [0, -0.035],
+        27: [0, 0.04],
+        28: [0, 0.24],
+        29: [0, 0.43],
+        30: [j ? 0.2 : -0.2, 0],
+        31: [0, -0.14],
+        32: [0, 0.15],
+        35: [0, 0],
+      }[k];
+      crop(j ? 3.65 : 1.48, clamp(x + du), clamp(y + dv));
+    }
+    c.restore();
+  });
+  return null;
+}
+
+;
+
+
+
+
+
+
+
+const shelves = [
+  photos,
+  plots,
+  films,
+  errands,
+  errands,
+  outfits,
+  spaces,
+  briefs,
+  datasets,
+].map((scenes, d) => ({
+  d,
+  scenes,
+  cuts: [
+    photoCuts,
+    storyCuts,
+    timeCuts,
+    interfaceCuts,
+    productCuts,
+    outfitCuts,
+    spaceCuts,
+    copyCuts,
+    dataCuts,
+  ][d],
+}));
+const lessonKey = (d, s, i) => "pnvubfhcs"[d] + "-" + s + "-" + i;
+function lessonAt(key) {
+  if (typeof key !== "string" || !/^([pnvubfhcs])-\d{1,2}-\d{1,2}$/.test(key))
+    return null;
+  const [prefix, sceneNo, opNo] = key.split("-"),
+    d = "pnvubfhcs".indexOf(prefix),
+    s = +sceneNo,
+    i = +opNo;
+  const { scenes, cuts } = shelves[d],
+    scene = scenes[s],
+    cut = cuts[i];
+  if (!scene || !cut || key !== lessonKey(d, s, i)) return null;
+  const [name, goal, method] = cut;
+  const anchor = [0, 2, 5, 6].includes(d) ? scene[4] : method;
+  const ids = [...new Set([anchor, method])];
+  const base = find(method),
+    branchInfo = subjectOf.get(method);
+  return {
+    key,
+    d,
+    i,
+    s,
+    name,
+    scene,
+    ids,
+    goal,
+    topic: scene[0],
+    branch: branchInfo.name,
+    principle: base.why,
+    make: recipe(method).make,
+    trap: base.risk,
+    transfer: recipe(method).transfer,
+  };
+}
+function* courseList(d) {
+  const { scenes, cuts } = shelves[d];
+  for (let s = 0; s < scenes.length; s++)
+    for (let i = 0; i < cuts.length; i++) yield lessonAt(lessonKey(d, s, i));
+}
+function lessonSearch(q) {
+  const term = q.trim().toLowerCase();
+  if (term.length < 2) return [];
+  const results = [];
+  for (const { d, scenes, cuts } of shelves) {
+    const s = scenes.findIndex(
+      (scene) =>
+        scene[0].toLowerCase().includes(term) ||
+        term.includes(scene[0].toLowerCase()),
+    );
+    const i = cuts.findIndex(
+      (cut) =>
+        cut[0].toLowerCase().includes(term) ||
+        term.includes(cut[0].toLowerCase()),
+    );
+    if (s >= 0 || i >= 0)
+      results.push(lessonAt(lessonKey(d, Math.max(0, s), Math.max(0, i))));
+  }
+  return results;
+}
+function letterPair({ scene, i, d }) {
+  return d === 1 ? storyPair(scene, i) : copyPair(scene, i);
+}
+function sampleFor(card, side, practice = {}) {
+  const { scene, d, i } = card;
+  if ([1, 7].includes(d)) return letterPair(card)[side];
+  if ([3, 4].includes(d))
+    return simulateChoice(scene, d, i, side, practice.state).description;
+  if (d === 8) {
+    const rows = practice.rows ?? sampleData(scene, i);
+    return side
+      ? runLesson(i, rows, practice.needle).join("\n") || "没有匹配项"
+      : rows;
+  }
+  return (
+    card.topic +
+    " · " +
+    card.name +
+    " · " +
+    (side ? "B" : "A") +
+    "\n" +
+    card.goal +
+    (d === 2 ? "\n观察位置 " + (practice.at ?? 35) + "%" : "")
+  );
+}
+function validPractice(p) {
+  if (p === undefined) return true;
+  if (!p || !lessonAt(p.key) || ![0, 1].includes(p.side)) return false;
+  const st = p.state;
+  return (
+    (p.at === undefined ||
+      (Number.isFinite(p.at) && p.at >= 0 && p.at <= 100)) &&
+    (p.rows === undefined ||
+      (typeof p.rows === "string" && p.rows.length <= 4000)) &&
+    (p.needle === undefined ||
+      (typeof p.needle === "string" && p.needle.length <= 40)) &&
+    (st === undefined ||
+      (!!st &&
+        Array.isArray(st.chosen) &&
+        st.chosen.length <= 3 &&
+        st.chosen.every((v) => [0, 1, 2].includes(v)) &&
+        typeof st.alt === "boolean" &&
+        typeof st.sent === "boolean" &&
+        [0, 1, 2].includes(st.count) &&
+        [-1, 0, 1, 2].includes(st.removed) &&
+        typeof st.note === "string" &&
+        st.note.length <= 80))
+  );
+}
+// 增量内容包只接受纯文本导读与练习索引，不加载脚本或外部资源。
+function checkPack(p) {
+  return (
+    !!p &&
+    p.format === "findmind.lessons/1" &&
+    typeof p.id === "string" &&
+    /^[a-z0-9-]{1,42}$/.test(p.id) &&
+    typeof p.title === "string" &&
+    p.title.trim().length > 0 &&
+    p.title.length <= 60 &&
+    Number.isSafeInteger(p.version) &&
+    p.version > 0 &&
+    Array.isArray(p.entries) &&
+    p.entries.length > 0 &&
+    p.entries.length <= 350 &&
+    p.entries.every(
+      (x) =>
+        x &&
+        lessonAt(x.key) &&
+        typeof x.note === "string" &&
+        x.note.length <= 300,
+    ) &&
+    new Set(p.entries.map((x) => x.key)).size === p.entries.length
+  );
+}
+function mergePack(list, p) {
+  if (!checkPack(p)) throw Error("内容包格式或练习编号有误");
+  const previous = list.find((x) => x.id === p.id);
+  if (previous?.version >= p.version) throw Error("本机已有相同或更新的版本");
+  const result = [
+    ...list.filter((x) => x.id !== p.id),
+    {
+      id: p.id,
+      title: p.title,
+      version: p.version,
+      format: p.format,
+      entries: p.entries.map(({ key, note }) => ({ key, note })),
+    },
+  ];
+  if (result.length > 24 || JSON.stringify(result).length > 600000)
+    throw Error("内容包过多，请先移除不用的包");
+  return result;
+}
+function subjectPack(d) {
+  return {
+    format: "findmind.lessons/1",
+    id: "field-" + d,
+    version: 1,
+    title: domains[d] + "专题",
+    entries: Array.from(courseList(d), (t) => ({
+      key: t.key,
+      note: t.topic + " · " + t.goal,
+    })),
+  };
+}
+
+;
+
+
+
+
+
+
+const variations = [
+  [
+    "换个视角",
+    "从不被注意的一方开始",
+    "物件的近景",
+    "从角落细节拉到全貌",
+    "先给第一次使用的人一份可清空的示例",
+    "改从代办人接手的时刻开始",
+    "从袖口和领口选内搭，再确定外套长度",
+    "坐下后观察窗外，倒推椅子朝向",
+    "先提供结果样例，再反推需要的输入",
+  ],
+  [
+    "倒转因果",
+    "先展示结果，再让原因浮现",
+    "背景清楚，主体只留影子",
+    "从完成状态逐帧倒回起点",
+    "先给最终结果，再允许展开修改条件",
+    "让用户先看到一次失误，再演示撤销",
+    "让鞋子的颜色决定上衣的一处呼应",
+    "从夜间灯区倒推白天的座位",
+    "先显示异常输出，再定位出错行",
+  ],
+  [
+    "重排时间",
+    "压缩过程，保留相同的参照",
+    "同机位两次曝光的时间差",
+    "第一秒和第六秒做相同动作",
+    "让历史状态和当前状态并排出现",
+    "把最后一次设置带入下一次任务",
+    "用同一条裙子分别搭清晨和傍晚的外层",
+    "按早晚两次使用安排灯和收纳",
+    "按时间排序后保留最近一次有效记录",
+  ],
+  [
+    "换个现场",
+    "把熟悉的活动搬到陌生场所",
+    "隔着雨窗的街景",
+    "从室内声音切入户外画面",
+    "把常用按钮移到单手可达的底部",
+    "改为在路上、中断后仍可继续的流程",
+    "把室内针织层换成户外防风层",
+    "把阅读区移到原本只用来通行的转角",
+    "切换离线状态，保留暂存内容",
+  ],
+  [
+    "对调身份",
+    "让原来被动的一方发起行动",
+    "把配角放到画面中央",
+    "正反打交换观察者",
+    "发起人和接收人看到各自的下一步",
+    "让服务接收方发起确认",
+    "让配饰成为主角，服装只衬托其轮廓",
+    "让客人自己选择座位和光线",
+    "交换两份名单，再检查新增与移除方向",
+  ],
+  [
+    "改变规则",
+    "每次获得都要有所付出",
+    "只让一种颜色通过的黑白背景",
+    "每次触碰只改变接触区域",
+    "只在满足条件后开放下一步并给出原因",
+    "限制可选数量，超限时允许替换",
+    "每加一个图案就撤掉一处装饰",
+    "每添一件家具就让出等大的空地",
+    "增加输入格式约束，逐行展示失败原因",
+  ],
+  [
+    "混合媒介",
+    "借用另一种表达方式",
+    "手稿线条叠上实景",
+    "沿同一轮廓由草图转实拍",
+    "把清单与地图绑定选中状态",
+    "把纸面凭证和线上进度用同一编号连接",
+    "用粗针织衬轻薄裙料",
+    "让粗糙木面紧邻光滑金属",
+    "先解析文本，再输出可勾选的清单",
+  ],
+  [
+    "只留一件事",
+    "去掉次要线索，保留一次决定",
+    "大面积空白里的一处主体",
+    "固定机位，只让一个物件动",
+    "只保留完成任务所需的一个按钮",
+    "取消可选步骤，保留一次撤销",
+    "保留一件有纹理的单品，其余用素色",
+    "只移动一把椅子，让出主通道",
+    "先做单行输入和结果预览，不写回原文",
+  ],
+  [
+    "反差表达",
+    "让形式和情绪朝不同方向走",
+    "冷光中的暖色物件",
+    "平静长镜头里突然停下一处动作",
+    "异常用平静文字说明处置动作",
+    "等待最长的一步提供明确进度",
+    "低饱和底色加一个明亮的小配件",
+    "用暖色小灯打破大范围冷色",
+    "用普通输入分别触发成功和失败分支",
+  ],
+  [
+    "改变尺度",
+    "让大小、长短或数量形成参照",
+    "远处的小人与巨大场景",
+    "从纹理微距连续退到远景",
+    "从一条记录扩到一千条，保留定位",
+    "让单件任务也能批量处理",
+    "宽松上装搭配收束的下摆",
+    "低矮家具衬出通高的书架",
+    "用空集合、单条和百条输入检查批处理",
+  ],
+  [
+    "借用机制",
+    "让同一规则换一种载体",
+    "重复图案中只打断一处",
+    "把翻页的动作变成场景揭示",
+    "借用车票的分区呈现信息",
+    "借用快递交接记录展示责任人",
+    "让鞋与帽像首尾两句一样呼应",
+    "用地毯像括号一样圈住谈话区",
+    "把撤销设计成历史快照回放",
+  ],
+  [
+    "重新定义目标",
+    "换一个成功标准",
+    "画外痕迹暗示刚刚离开的人",
+    "先让观众猜结果，结尾给相反答案",
+    "把完成率换成能否从错误中回来",
+    "从少点一次改为避免一次返工",
+    "从显眼改为走动时依然舒展",
+    "从放得更多改为每天少绕一次路",
+    "从最快处理改为每次更改都能核对",
+  ],
+];
+const approaches = [0, 1, 7, 2, 5, 9, 4, 6, 8, 3, 10, 11];
+const concrete = (topic, items) => items.find((x) => topic.includes(x[0]));
+const splitHints = (str) =>
+  str
+    .split(/[，、,；;\n]+/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+function conflict(w) {
+  const reserved = [
+    w.topic,
+    w.detail || "",
+    ...Object.values(w.slots || {}),
+    ...splitHints(w.keep),
+    ...w.locks.map((k) => find(k).name),
+  ];
+  return splitHints(w.avoid).filter((a) => reserved.some((k) => k.includes(a)));
+}
+function directionIndex(w, i = w.angle) {
+  return approaches[(w.round ?? 0) * 3 + i];
+}
+const voices = ["自然", "克制", "明快", "反差"];
+function personalAngle(index, db) {
+  const list = approaches.slice(index * 3, index * 3 + 3);
+  if (!db.personal || !db.tastes?.length) return 0;
+  const preferred = db.tastes.find((x) => list.includes(x));
+  return Math.max(0, list.indexOf(preferred));
+}
+const guidedPlots = `
+只响过一次的铃|绸缎庄|阿宁|铜铃|屏风后有东西落了地|阿宁握住了门上的铜铃|那扇门从未打开|人还在屋里。|捉到贼
+雨停后最后一次交钥匙|旧居门口|小周|钥匙|门缝里滑出一张退租单|小周握住了那串钥匙|阳台上连最后一盆薄荷都搬走了|花还要浇呢。|留住她
+学徒的最后一次试桥|河岸|阿梨|木楔|第三辆车已经上了桥|阿梨把一枚木楔钉进榫眼|绷紧的麻绳忽然松了|下一辆。|证明桥能承重
+父女之间的旧尺子|老屋|小芮|木尺|父亲在门框旁踮起了脚|小芮把木尺挪到父亲头顶|旧刻痕比他现在高出一寸|站直些。|记住父亲的身高
+没赶上的那趟车|站台|阿星|车票|广播里传来列车失联的消息|阿星摸出一张没剪过的票|那趟车上本该有他|妈，我还在车站。|赶回家
+走廊里的哭声|医院走廊|小志|门把手|门后响起短促的呜咽|小志拉开门|里面空无一人|再开一次。|查清声音的来处
+替人抹掉一段记忆|病房里|阿简|旧录音带|母亲问能不能替她忘掉那场雨|阿简按下了播放键|代价是忘掉母亲的声音|再放一遍吧。|帮母亲忘掉那场雨
+`
+  .trim()
+  .split("\n")
+  .map((x) => x.split("|"));
+const guidedAds = `
+周六清晨的河边散步|周六八点|南桥头|走到第一棵柳树|吹一会儿清晨的风|听鞋底擦过落叶
+刚出炉的栗子面包|早上七点|面包铺|掰开一块栗子面包|尝到刚出炉的栗子泥|听面包脆壳咔嚓一响
+留给远方的第二只杯子|天刚亮时|老茶馆|再倒一杯茶|想起一位老朋友|摸摸已经凉透的杯沿
+带一本书坐地铁|周一早上|地铁里|翻开第一页|读完第一章|听车轮碾过接缝
+周末的故事交换会|周六下午三点|老书店二楼|回个「来」|听见一个陌生人的故事|听椅子在木地板上轻响
+`
+  .trim()
+  .split("\n")
+  .map((x) => x.split("|"));
+function scenario(topic, keep, custom = "") {
+  const original = concrete(topic, guidedPlots);
+  if (original) return [...original];
+  const match =
+    concrete(topic, plots) ||
+    plots.find(
+      (x) => x[0].split("").length >= 4 && topic.includes(x[0].slice(0, 3)),
+    );
+  const hand = splitHints(keep)[0];
+  const hook = custom || hand || "纸条";
+  let scene = match
+    ? [...match]
+    : [
+        topic,
+        "门口",
+        "阿黎",
+        hook,
+        "门外有人叫出阿黎的小名",
+        "我把" + hook + "往身后藏了藏",
+        "阿黎从没向这里的人说过自己的小名",
+        "别开灯。",
+        "知道是谁在敲门",
+      ];
+  if (/师父|师傅|徒弟|封炉|炉火|铁匠/.test(topic)) scene = [...plots[1]];
+  else if (/重生|重来一世/.test(topic)) scene = [...plots[3]];
+  else if (/书店/.test(topic)) scene = [...plots[2]];
+  else if (/分手|分开|告别/.test(topic))
+    scene = [
+      "离开",
+      "楼梯间",
+      "阿宁",
+      "车票",
+      "楼下传来第二声喇叭",
+      "她把两张车票撕开，递过去一张",
+      "两张票的终点不一样",
+      "你先走吧。",
+      "留下他",
+    ];
+  else if (/渡船|渡口|渡轮/.test(topic)) scene = [...plots[0]];
+  else if (!match) {
+    const place = topic.match(
+      /[\u4e00-\u9fa5]{0,3}(?:街口|车站|码头|学校|教室|医院|客厅|山顶|村口|城门|码头|河边|咖啡馆|车厢|广场|巷子|厨房|小镇|书房)/,
+    )?.[0];
+    if (place) {
+      scene[1] = place;
+      scene[4] = "背后有人喊了一声阿黎";
+      scene[7] = "先别回头。";
+      scene[8] = "弄清身后是谁";
+    }
+    scene[5] = "阿黎低头看了一眼" + hook + "，上面写着“" + topic + "”";
+  }
+  if (custom) scene[3] = custom;
+  return scene;
+}
+const writingFields = {
+  1: [
+    ["role", "主角", "阿禾"],
+    ["place", "现场", "城南的铁匠铺"],
+    ["goal", "主角想做什么", "接下这间铺子"],
+    ["event", "突然发生的事", "炉火突然变蓝"],
+    ["turn", "还没人知道的事", "火里藏着一封信"],
+    ["act", "动作", "他把火钳递回师父手里"],
+    ["line", "一句对白", "您再教我一遍吧。"],
+  ],
+  7: [
+    ["place", "地点", "南桥头"],
+    ["time", "时间", "周六上午"],
+    ["action", "希望读者做什么", "带一本旧书来"],
+    ["gain", "读者能得到什么", "换到一本新书"],
+    ["sense", "具体感受", "闻到纸页的气味"],
+  ],
+};
+function writingScene(w, topic) {
+  const scene = scenario(topic, w.keep, w.detail);
+  if (
+    w.practice &&
+    w.topic === lessonAt(w.practice.key).topic &&
+    lessonAt(w.practice.key).d === 1
+  )
+    Object.assign(scene, lessonAt(w.practice.key).scene);
+  const slots = w.slots || {};
+  for (const [field, n] of Object.entries({
+    role: 2,
+    place: 1,
+    goal: 8,
+    event: 4,
+    turn: 6,
+    act: 5,
+    line: 7,
+  }))
+    if (slots[field]?.trim()) scene[n] = slots[field].trim();
+  if (slots.role)
+    for (const n of [4, 5, 6])
+      scene[n] = scene[n].replaceAll("阿黎", () => slots.role);
+  return scene;
+}
+function tuneStyle(w, text, d) {
+  if (!w.voice) return text;
+  if (d === 1 || d === 7) {
+    const lines = text
+      .split(/(?<=[。？！])(?=[^”])/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+    if (w.voice === 1)
+      return lines.length > 2
+        ? [lines[0], lines.at(-1)].join("\n")
+        : text.replaceAll("，", "。\n");
+    if (w.voice === 2)
+      return text
+        .replace(/([，。！？])(?=[^”])/g, "$1\n")
+        .replace(/\n+/g, "\n");
+    return lines.length > 1
+      ? [lines.at(-1), ...lines.slice(0, -1)].join("\n")
+      : text.replace("，", "。可偏偏，");
+  }
+  return (
+    text +
+    "。" +
+    [
+      [
+        "少一层装饰，主色不超过两种",
+        "把阴影提亮，切去多余的暗角",
+        "用小面积高饱和色打断灰调",
+      ],
+      [],
+      [
+        "延长开头停留，取消多余切点",
+        "缩短入点，在动作完成时立刻切走",
+        "以静止画面包住一次快速推进",
+      ],
+      [
+        "折叠帮助文字，保留状态",
+        "操作后立即显示简短回执",
+        "弱化次要按钮，只突出下一步",
+      ],
+      ["合并非必要确认", "用默认项提前完成第一步", "先展示失败后的恢复动作"],
+      [
+        "去掉一处饰物，保留面料差异",
+        "缩短外层，露出浅色内搭",
+        "用反差配件打断同色层次",
+      ],
+      ["撤掉非必要摆件", "用浅色窗帘增加散射光", "用单侧光源制造冷暖分区"],
+      [],
+      [
+        "输出只留结果与错误行",
+        "每完成一批立即呈现统计",
+        "并列保留原输入与处理结果",
+      ],
+    ][d][w.voice - 1]
+  );
+}
+function directionIdeas(w, topic) {
+  const main = find(w.chain[0]),
+    d = main.d;
+  return [0, 1, 2].map((i) => {
+    const j = directionIndex(w, i),
+      row = variations[j];
+    let plan = row[[2, 1, 3, 4, 5, 6, 7, 1, 8][d]];
+    if (d === 1) plan = storyPair(writingScene(w, topic), j)[1];
+    if (d === 7) plan = customCopy(w, topic, j);
+    plan = tuneStyle(w, plan, d);
+    for (const token of splitHints(w.avoid))
+      plan = plan.replaceAll(token, "〔另选细节〕");
+    return {
+      name: row[0],
+      body:
+        "《" +
+        topic +
+        "》 · " +
+        plan +
+        (w.chain.length > 1
+          ? "\n配合 " +
+            w.chain
+              .slice(1)
+              .map((k) => find(k).name)
+              .join("、")
+          : ""),
+      plan,
+      index: j,
+    };
+  });
+}
+function customCopy(w, topic, j) {
+  if (/延期|推迟|晚发/.test(topic)) {
+    const item =
+      w.detail || topic.replace(/延期.*|推迟.*|晚发.*/, "") || "这批订单";
+    const time = w.slots?.time || "明天下午四点前";
+    return (
+      [
+        "抱歉，让你等了。",
+        "先说结论，今天寄不出。",
+        "原定今天发货。刚才复核时，我们发现还要再等一天。",
+        "如果你正在等快递，这封信是写给你的。",
+        "我是负责发货的小夏。",
+        "这次我们把进度说清楚。",
+        "你不用反复刷新物流页面。",
+        "只记一个时间就好。",
+        "有一个坏消息，也有一件已经确定的事。",
+        "哪怕只晚一天，也可能耽误你的安排。",
+        "像查快递一样，我们会把处理进度逐项列出。",
+        "先确认你还赶不赶得上使用。",
+      ][j] +
+      item +
+      "将延后寄出。" +
+      time +
+      "，我们会主动更新进度。" +
+      (w.slots?.action || "不用重新下单。")
+    );
+  }
+  const seed = concrete(topic, guidedAds) || concrete(topic, briefs);
+  const action = w.detail || splitHints(w.keep)[0] || "试试「" + topic + "」";
+  const scene = seed
+    ? [...seed]
+    : [topic, "这个周末", "现场", action, "给自己留一段空闲", "听听身边的声音"];
+  const { time, place, action: next, gain, sense } = w.slots || {};
+  [time, place, next, gain, sense].forEach((value, i) => {
+    if (value?.trim()) scene[i + 1] = value.trim();
+  });
+  if (j === 10)
+    return (
+      "把「" + topic + "」写在日历上。\n" + scene[1] + "，" + scene[3] + "。"
+    );
+  if (j === 11)
+    return "这次「" + topic + "」，你可以只看五分钟，再决定要不要留下。";
+  return copyPair(scene, j)[1];
+}
+function composeTrial(w, idea, topic) {
+  const x = find(w.chain[0]),
+    d = x.d,
+    p = idea.plan;
+  const subject = w.detail || splitHints(w.keep)[0] || topic;
+  const voice = voices[w.voice ?? 0];
+  const rhythm = [
+    "按自然顺序展开",
+    "少解释，给关键处留出停顿",
+    "第一步就让变化发生",
+    "先压低预期，再突出一次反差",
+  ][w.voice ?? 0];
+  const scene = d === 1 ? writingScene(w, topic) : null;
+  const focus = topic === subject ? topic : topic + " · " + subject;
+  const target = [
+    "构图小稿 · " +
+      focus +
+      "\n" +
+      p +
+      "。先定位「" +
+      subject +
+      "」，再用" +
+      x.name +
+      "引导视线。缩小后检查能否第一眼认出主体。",
+    scene
+      ? "故事梗概 · " +
+        scene[2] +
+        "想" +
+        scene[8] +
+        "，但" +
+        scene[6] +
+        "。\n试读 · " +
+        topic +
+        "\n" +
+        p
+      : "",
+    "分镜 · " +
+      topic +
+      "\n0–2 秒　交代" +
+      subject +
+      "所在的位置。\n2–5 秒　" +
+      p +
+      "，让" +
+      x.name +
+      "发生在转折处。\n5–6 秒　停在" +
+      subject +
+      "变化后的状态。",
+    "交互流程 · " +
+      topic +
+      "\n打开「" +
+      subject +
+      "」 → " +
+      p +
+      " → 显示操作结果。失败时保留输入，提供重试入口。",
+    "任务 · " +
+      topic +
+      "\n用户要完成「" +
+      subject +
+      "」。" +
+      p +
+      "。用一次中途返回来验证选择能否保留。",
+    "穿搭 · " +
+      topic +
+      "\n围绕" +
+      subject +
+      "，" +
+      p +
+      "。分别在站立和行走时检查" +
+      x.name +
+      "。",
+    "摆放 · " +
+      topic +
+      "\n从入口走到" +
+      subject +
+      "，" +
+      p +
+      "。移动后复测原来的通路和开合空间。",
+    "发布主题 · " + topic + "\n" + p,
+    "验收场景 · " +
+      topic +
+      "\n输入「" +
+      subject +
+      "」作为第一条样例，" +
+      p +
+      "。用空输入和重复提交检查是否保留原数据。",
+  ][d];
+  let output = target + "\n表现 · " + voice + "，" + rhythm + "。";
+  if (w.keep) output += "\n不可删改 · " + w.keep + "。在交付前逐项核对。";
+  if (w.detail) output += "\n核心细节 · " + w.detail;
+  for (const token of splitHints(w.avoid))
+    output = output.replaceAll(token, "〔另选细节〕");
+  return output;
+}
+function currentSettings(w) {
+  return w.chain
+    .map((id) => {
+      const x = find(id),
+        a = w.states[id];
+      let hint =
+        x.name + " / " + (params[id] || "实验值") + " " + readingValue(x, a.v);
+      if ([3, 4].includes(x.d))
+        hint += " · " + (x.sample?.[+a.on] || (a.on ? "已启用" : "初始"));
+      if (x.d === 2)
+        hint +=
+          " · " + (a.time * 0.06).toFixed(2) + " 秒 / " + a.speed + " 倍速";
+      if (x.d === 8) hint = x.name + (a.q ? " · " + a.q : "");
+      return hint;
+    })
+    .join("、");
+}
+function creativePlan(w, idea, topic) {
+  const first = find(w.chain[0]),
+    lesson = lessonAt(w.practice?.key);
+  const trial = composeTrial(w, idea, topic);
+  const forbidden = splitHints(w.avoid);
+  let parts = [
+    domains[first.d] + "创作方案 · " + idea.name,
+    "题材 · " + topic,
+    w.slots &&
+      Object.entries(w.slots)
+        .filter(([, value]) => value)
+        .map(
+          ([key, value]) =>
+            writingFields[first.d]?.find((f) => f[0] === key)?.[1] +
+            " · " +
+            value,
+        )
+        .join("\n"),
+    trial,
+    "制作步骤",
+    !lesson && "实验设置 · " + currentSettings(w),
+    first.d === 8 &&
+      !lesson &&
+      "本机试跑（实验室数据）\n" +
+        processText(
+          first.id,
+          w.states[first.id].input,
+          w.states[first.id].q,
+        ).join("\n"),
+    ...w.chain.map(
+      (id, i) =>
+        i +
+        1 +
+        ". " +
+        find(id).name +
+        " · " +
+        (first.d === find(id).d ? recipe(id).make : recipe(id).transfer),
+    ),
+    lesson &&
+      "原练习 · " +
+        lesson.topic +
+        " / " +
+        lesson.name +
+        " / " +
+        (w.practice.side ? "B" : "A") +
+        "\n" +
+        lesson.goal,
+    lesson &&
+      w.topic === lesson.topic &&
+      "已选样例\n" + sampleFor(lesson, w.practice.side, w.practice),
+    w.evidence && "参考观察（用户选择） · " + w.evidence,
+    "验收 · " +
+      (lesson?.goal || first.risk) +
+      "。换回前一版，检查「" +
+      topic +
+      "」的变化是否符合目标。",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  for (const token of forbidden)
+    parts = parts.replaceAll(token, "〔另选细节〕");
+  return parts + (w.avoid ? "\n\n避开 · " + w.avoid : "");
+}
+
+;
+
+
 
 
 
@@ -3755,6 +5725,26 @@ function valid(db) {
     return (
       w &&
       arr(w.chain, 4) &&
+      (w.slots === undefined ||
+        (w.slots &&
+          w.chain.length > 0 &&
+          !Array.isArray(w.slots) &&
+          typeof w.slots === "object" &&
+          Object.entries(w.slots).every(
+            ([key, value]) =>
+              writingFields[find(w.chain[0]).d]?.some((f) => f[0] === key) &&
+              str(value) &&
+              value.length <= 140,
+          ))) &&
+      (w.round === undefined || [0, 1, 2, 3].includes(w.round)) &&
+      (w.voice === undefined || [0, 1, 2, 3].includes(w.voice)) &&
+      (w.detail === undefined || (str(w.detail) && w.detail.length <= 160)) &&
+      (w.evidence === undefined ||
+        (str(w.evidence) && w.evidence.length <= 900)) &&
+      validPractice(w.practice) &&
+      (!w.practice ||
+        (!w.direction &&
+          lessonAt(w.practice.key).ids.join() === w.chain.join())) &&
       (w.direction === undefined ||
         findDirection(w.direction)?.ids.join() === w.chain.join()) &&
       arr(w.locks, 4) &&
@@ -3789,6 +5779,14 @@ function valid(db) {
     db &&
     db.schema === 1 &&
     typeof db.personal === "boolean" &&
+    (db.tastes === undefined ||
+      (Array.isArray(db.tastes) &&
+        db.tastes.length <= 12 &&
+        db.tastes.every((i) => Number.isInteger(i) && i >= 0 && i < 12))) &&
+    (db.packs === undefined ||
+      (Array.isArray(db.packs) &&
+        db.packs.length <= 24 &&
+        db.packs.every(checkPack))) &&
     arr(db.likes) &&
     arr(db.seen) &&
     check(db.work) &&
@@ -3816,8 +5814,8 @@ function changeChain(w, kind) {
     return pick.id;
   });
   if (before !== w.chain.join()) {
-    w.done = [];
-    delete w.direction;
+    if (find(before.split(",")[0])?.d !== find(w.chain[0]).d) delete w.slots;
+    forgetTask(w);
   }
   for (let k of w.chain) w.states[k] ??= example(k);
 }
@@ -3891,58 +5889,29 @@ const starters = [
   "清晨的小店",
   "旅行素材整理",
 ];
+const topicFor = (w) => w.topic.trim() || starters[find(w.chain[0]).d];
 function concepts(w) {
-  let x = find(w.chain[0]),
-    topic = w.topic.trim() || starters[x.d],
-    idea = recipe(x.id).transfer;
-  let ideas = [
-    [
-      "换一个观看位置",
-      "从一个不起眼的细节进入，再看到全貌。",
-      "把结果放在第一句，再让旁观者拼回经过。",
-      "沿着一个角落出发，直到变化覆盖全屏。",
-      "从第一次打开的空状态开始，只露出最重要的动作。",
-      "把场景搬到只能单手操作的路上，删去一次确认。",
-      "先从局部纹理选定质感，再用全身比例收尾。",
-      "沿进门到落座的路径安排视觉重点。",
-      "用一个真实使用者的口吻讲出一个小麻烦。",
-      "先摆出期望结果，再让使用者填入一条原始数据。",
-    ],
-    [
-      "颠倒预期",
-      "让通常处于背景的物件成为唯一清晰的主体。",
-      "把帮手改成阻碍者，给他一个合理的秘密。",
-      "从完成状态倒放，直到只剩最初的触发点。",
-      "把展开变成主动收拢，保留一个随时恢复的入口。",
-      "先模拟做错一步，再把恢复放在手边。",
-      "让最不起眼的小配件决定整套衣服的颜色。",
-      "先布置夜间的一束光，再定白天的家具位置。",
-      "先告诉读者什么可以省掉，最后再点出产品。",
-      "先让程序处理空数据，再演示一键恢复。",
-    ],
-    [
-      "加入限制",
-      "只用两种主色，把环境压缩到一个边角。",
-      "限制在一分钟内，主角只能通过行动回答。",
-      "全片用一个固定镜头，让内部变化承担节奏。",
-      "不增加新页面，只在原位置切换反馈。",
-      "为第一次使用只保留一项预设和一个撤销。",
-      "限制为三件单品，用材质差制造层次。",
-      "不添新家具，只通过移动座位改善采光。",
-      "用不到二十个字给出一个具体邀请。",
-      "只保留本地处理与纯文本输入，列出两组边界样例。",
-    ],
-  ];
-  return ideas.map((a) => ({
-    name: a[0],
-    body: `《${topic}》 · ${a[1 + x.d]}${a === ideas[1] ? " " + idea + "。" : ""}${w.chain.length > 1 ? " 借用" + aName(w) + "。" : ""}`,
-  }));
+  return directionIdeas(w, topicFor(w));
 }
-function aName(w) {
-  return w.chain
-    .slice(1)
-    .map((k) => find(k).name)
-    .join("、");
+function trial(w) {
+  return composeTrial(w, concepts(w)[w.angle], topicFor(w));
+}
+function practiceWork(card, practice, states) {
+  const work = {
+    ...fresh(),
+    topic: card.topic,
+    mode: 1,
+    chain: card.ids.slice(),
+    states: { ...states },
+    practice,
+  };
+  for (const id of work.chain) work.states[id] ??= example(id);
+  return work;
+}
+function forgetTask(w) {
+  delete w.direction;
+  delete w.practice;
+  w.done = [];
 }
 function guidedWork(t, states) {
   const work = {
@@ -3966,6 +5935,22 @@ function brief(w) {
   const x = find(w.chain[0]),
     s = w.states[x.id],
     k = concepts(w)[w.angle];
+  const conflicts = conflict(w);
+  if (conflicts.length)
+    return "请先解决保留和排除条件的冲突 · " + conflicts.join("、");
+  if (
+    w.slots ||
+    w.practice ||
+    (lesson && w.topic.trim() !== lesson.topic) ||
+    w.detail ||
+    w.evidence ||
+    w.avoid ||
+    w.keep ||
+    w.voice ||
+    w.round ||
+    (!lesson && w.topic.trim())
+  )
+    return creativePlan(w, k, topicFor(w));
   let sample = [
     "用光与构图参考",
     "试读样例",
@@ -4005,6 +5990,7 @@ function brief(w) {
   return [
     domains[x.d] + "创作方案 · " + k.name,
     k.body,
+    "试作建议 · " + trial(w),
     lesson?.key &&
       "参考方向 · " +
         lesson.title +
@@ -4075,6 +6061,513 @@ function brief(w) {
   ]
     .filter(Boolean)
     .join("\n\n");
+}
+
+;
+
+
+
+
+
+
+const picker = (label, field, options, selected) =>
+  `<label>${label}<select data-field="${field}">${options.map((x, i) => `<option value="${i}" ${i === selected ? "selected" : ""}>${escape(x)}</option>`).join("")}</select></label>`;
+const goCourse = (d, s = 0, i = 0) => "#course/" + lessonKey(d, s, i);
+function courseView(card, db) {
+  const { d, i, s, scene, topic, goal, name, ids } = card,
+    shelf = shelves[d];
+  const media = [0, 2, 5, 6].includes(d);
+  const rows = d === 8 ? sampleData(scene, i) : "";
+  const current = db.work.practice?.key === card.key ? db.work.practice : null;
+  const next = (s + 1) % shelf.scenes.length;
+  const pairs = [0, 1]
+    .map((j) => {
+      let body = media
+        ? `<canvas data-art="${j}" width="560" height="560" aria-label="${topic} ${name} ${j ? "B" : "A"}"></canvas>`
+        : [1, 7].includes(d)
+          ? `<blockquote>${escape(letterPair(card)[j])}</blockquote>`
+          : d === 8
+            ? j
+              ? '<pre id="course-result" aria-live="polite"></pre>'
+              : '<label>每行一项<textarea id="course-input" maxlength="4000">' +
+                escape(current?.rows ?? rows) +
+                "</textarea></label>" +
+                ([7, 8].includes(i)
+                  ? '<label>查找<input id="course-needle" maxlength="40" value="' +
+                    escape(current?.needle ?? "1") +
+                    '"></label>'
+                  : "")
+            : `<div data-choice="${j}"></div>`;
+      return `<article><small>${j ? "B · " + name : "A · " + (d === 8 ? "输入" : d === 2 ? "正常速度" : "对照")}</small>${body}<div class="wrap">${media ? '<button data-png="' + j + '">保存画面</button>' : ""}${d === 8 && !j ? "" : '<button class="' + (j ? "primary" : "outline") + '" data-op="take" data-val="' + j + '">用 ' + (j ? "B" : "A") + " 创作</button>"}</div></article>`;
+    })
+    .join("");
+  const notes = (db.packs || [])
+    .flatMap((p) =>
+      p.entries
+        .filter((e) => e.key === card.key)
+        .map((e) => "<p>" + escape(p.title) + " · " + escape(e.note) + "</p>"),
+    )
+    .join("");
+  return `<section class="course" data-course="${card.key}">
+ <div class="spread"><h1>换题练习</h1><button data-op="bundles">专题包</button></div>
+ <div class="tabs">${domains.map((l, k) => `<a class="btn ${d === k ? "active" : ""}" href="${goCourse(k)}">${l}</a>`).join("")}</div>
+ <div class="course-select">${picker(
+   "题材",
+   "scene",
+   shelf.scenes.map((a) => a[0]),
+   s,
+ )}${picker(
+   "想试的变化",
+   "cut",
+   shelf.cuts.map((a) => a[0]),
+   i,
+ )}</div>
+ <h2>${topic} · ${name}</h2><p>${goal}</p>
+ ${d === 2 ? '<div class="row"><button id="course-play">同步播放</button><input type="range" aria-label="两版进度" id="course-clock" min="0" max="100" step="0.1" value="' + (current?.at ?? 35) + '"><output id="course-time"></output></div>' : ""}
+ <div class="course-pair ${media ? "pictorial" : ""}">${pairs}</div>
+ <p class="muted">${["同一张照片的取景、调色或标记实验。", "由原创情境与叙事结构组合的短例。", "程序动画 · 六秒一轮，两版共用进度。", "点选并比较操作后的反馈。", "可操作的模拟流程，数据不会提交。", "同一套穿搭的观察示意，不模拟换装。", "用照片观察布局与光线，尺寸需现场复核。", "同一活动的两种表达。", "在本机处理文本，不写入磁盘。"][d]}</p>
+ <div class="wrap course-actions"><a class="btn outline" href="${goCourse(d, s, (i + 1) % shelf.cuts.length)}">换一种变化</a><a class="btn active" href="${goCourse(d, next, i)}">同一手法换题材</a></div>
+ ${notes}
+ <div class="panel"><b>${card.branch} · ${find(ids.at(-1)).name}</b><p>${card.principle}。</p><h3>原手法怎么做</h3><p>${card.make}</p><p class="callout">留意 · ${card.trap}</p><p>换个领域试试 · ${card.transfer}</p>
+ <div class="wrap">${ids.map((id) => '<a class="btn outline" href="#case/' + id + '">' + find(id).name + " ↗</a>").join("")}<a class="btn outline" href="#tree/${subjectOf.get(ids.at(-1)).key}">回到知识树</a></div></div></section>`;
+}
+let cancelPlayback = () => {},
+  collectPractice;
+function chosenPractice(side) {
+  return collectPractice(side);
+}
+function activateCourse(container, db, report) {
+  cancelPlayback();
+  collectPractice = null;
+  const el = container.querySelector(".course");
+  if (!el) return;
+  const card = lessonAt(el.dataset.course),
+    { d, s, i, scene, key } = card;
+  const q = (sel) => el.querySelector(sel);
+  const current = db.work.practice?.key === key ? db.work.practice : null;
+  let states = [{}, {}],
+    clock = q("#course-clock"),
+    tick = 0;
+  const pause = () => {
+    cancelAnimationFrame(tick);
+    tick = 0;
+    if (clock) q("#course-play").textContent = "同步播放";
+  };
+  cancelPlayback = pause;
+  collectPractice = (side) => ({
+    key,
+    side,
+    ...(clock ? { at: +clock.value } : {}),
+    ...(d === 8
+      ? {
+          rows: q("#course-input").value,
+          needle: q("#course-needle")?.value ?? "1",
+        }
+      : {}),
+    ...([3, 4].includes(d) ? { state: states[side] } : {}),
+  });
+  el.onchange = (ev) => {
+    const field = ev.target.dataset.field,
+      n = Number(ev.target.value);
+    if (field)
+      location.hash = goCourse(
+        d,
+        field === "scene" ? n : s,
+        field === "cut" ? n : i,
+      );
+  };
+  if (d === 8) {
+    el.oninput = () =>
+      (q("#course-result").textContent = sampleFor(
+        card,
+        1,
+        collectPractice(1),
+      ));
+    el.oninput();
+  }
+  if ([3, 4].includes(d)) {
+    if (current?.state) states[current.side] = current.state;
+    const render = (side, action) => {
+      const result = simulateChoice(scene, d, i, side, states[side], action);
+      states[side] = result.state;
+      const zone = q('[data-choice="' + side + '"]');
+      zone.innerHTML = result.html;
+      if (action)
+        Array.from(zone.querySelectorAll("button"))
+          .find((b) => b.dataset.demo === action)
+          ?.focus({ preventScroll: true });
+    };
+    render(0);
+    render(1);
+    el.onclick = (ev) => {
+      const btn = ev.target.closest("[data-demo]");
+      if (btn)
+        render(+btn.closest("[data-choice]").dataset.choice, btn.dataset.demo);
+    };
+  }
+  const canvases = Array.from(el.querySelectorAll("[data-art]"));
+  if (!canvases.length) return;
+  for (const btn of el.querySelectorAll(
+    "[data-png],[data-op=take],#course-play",
+  ))
+    btn.disabled = true;
+  opticalPair(card, canvases)
+    .then((draw) => {
+      if (!el.isConnected) return;
+      const paintAt = () => {
+        draw(+clock.value / 100);
+        q("#course-time").textContent =
+          (+clock.value * 0.06).toFixed(2) + " 秒";
+      };
+      if (draw) {
+        paintAt();
+        clock.oninput = () => {
+          pause();
+          paintAt();
+        };
+        q("#course-play").onclick = () => {
+          if (tick) return pause();
+          const start = performance.now() - Number(clock.value) * 60;
+          q("#course-play").textContent = "暂停";
+          function advance(now) {
+            clock.value = (Math.max(0, now - start) % 6000) / 60;
+            paintAt();
+            tick = requestAnimationFrame(advance);
+          }
+          tick = requestAnimationFrame(advance);
+        };
+      }
+      el.dataset.ready = "true";
+      for (const btn of el.querySelectorAll(
+        "[data-png],[data-op=take],#course-play",
+      ))
+        btn.disabled = false;
+      el.onclick = (ev) => {
+        const btn = ev.target.closest("[data-png]");
+        if (!btn) return;
+        pause();
+        const link = document.createElement("a");
+        link.href = canvases[+btn.dataset.png].toDataURL();
+        link.download =
+          card.topic +
+          "-" +
+          card.name +
+          "-" +
+          (btn.dataset.png === "1" ? "B" : "A") +
+          ".png";
+        link.click();
+      };
+    })
+    .catch(() => {
+      if (el.isConnected) report("素材无法绘制，请重新打开这项练习");
+    });
+}
+function packView(packs, d) {
+  return `<p>专题包只保存导读和练习链接，使用本机内置素材。导入同名包的新版本会更新导读，不改动作品。</p><div class="wrap"><button data-op="packout" data-val="${d}">导出${domains[d]}练习包</button></div><label>导入专题 JSON<input type="file" id="packin" accept=".json"></label>${packs.map((p, j) => `<h3>${escape(p.title)} · v${p.version}</h3><button data-op="forgetpack" data-val="${j}">移除本地导读</button><details><summary>${p.entries.length} 项练习</summary>${p.entries.map((t) => '<p><a href="#course/' + t.key + '">' + escape(t.note || lessonAt(t.key).topic) + "</a></p>").join("")}</details>`).join("")}`;
+}
+
+;
+
+
+
+
+
+const choicesForFeedback = [
+  ["都不喜欢", "batch"],
+  ["接近了，少改一点", "near"],
+  ["太普通了", "contrast"],
+  ["太复杂了", "simple"],
+  ["上一步更好", "back"],
+];
+function craftBar(w, db, undo) {
+  const j = directionIndex(w),
+    liked = db.tastes?.includes(j);
+  const problem = conflict(w);
+  const preview = problem.length
+    ? "保留项与排除项有冲突 · " + problem.join("、")
+    : trial(w);
+  return `<div class="craft-tools">
+ <small>方向 ${(w.round || 0) + 1} / 4 · 每次只改你选的部分</small>
+ <div class="wrap">${choicesForFeedback.map(([label, k]) => '<button data-op="feedback" data-val="' + k + '" ' + (k === "back" && !undo ? "disabled" : "") + ">" + label + "</button>").join("")}</div>
+ <div class="wrap">${voices.map((label, i) => '<button data-op="tone" data-val="' + i + '" aria-pressed="' + (i === (w.voice ?? 0)) + '" class="' + (i === (w.voice ?? 0) ? "active" : "") + '">' + label + "</button>").join("")}</div>
+ <div class="wrap"><button data-op="duel">说不上来，比较两版</button>
+ ${db.personal ? '<button data-op="taste" data-val="' + j + '">' + (liked ? "忘记这个偏好" : "记住「" + variations[j][0] + "」") + "</button>" : ""}</div></div>
+ <h3>当前试作 · 本机规则</h3>
+ <div class="trial">${escape(preview)}</div>
+ ${w.practice && w.topic === lessonAt(w.practice.key).topic ? "<details><summary>查看选中的练习结果</summary><pre>" + escape(sampleFor(lessonAt(w.practice.key), w.practice.side, w.practice)) + "</pre></details>" : ""}`;
+}
+function feedbackView(w) {
+  const alt = (w.angle + 1) % 3;
+  return (
+    '<p>保持题材和手法不变，只换构思。选择会更新试作，原草稿保留到你确认替换。</p><div class="duals">' +
+    [w.angle, alt]
+      .map((angle, i) => {
+        const item = { ...w, angle };
+        return (
+          "<article><b>" +
+          ["A", "B"][i] +
+          " · " +
+          variations[directionIndex(item)][0] +
+          "</b><pre>" +
+          escape(trial(item)) +
+          '</pre><button data-op="prefer" data-val="' +
+          angle +
+          '">更喜欢这一版</button></article>'
+        );
+      })
+      .join("") +
+    '</div><button data-op="feedback" data-val="batch">这两版都不喜欢</button>'
+  );
+}
+function tasteSettings(db) {
+  return (
+    '<h3>常用创意方向</h3><p>只记住主动标记的方向，换一批时优先选用。关闭推荐也会暂停偏好。当前题材、保留与排除项仅随作品保存。</p><div class="wrap">' +
+    (db.tastes || [])
+      .map(
+        (i) =>
+          '<button data-op="taste" data-val="' +
+          i +
+          '">' +
+          variations[i][0] +
+          " ×</button>",
+      )
+      .join("") +
+    '</div><button data-op="forgettastes">清空方向偏好</button>'
+  );
+}
+function selection(w) {
+  return { angle: w.angle, voice: w.voice ?? 0, round: w.round ?? 0 };
+}
+function assessReference(text, samples, grid, d, baseline) {
+  const ids = new Set(),
+    facts = [baseline.facts],
+    reasons = [];
+  const offer = (id, why) => {
+    if (!ids.has(id)) {
+      ids.add(id);
+      reasons.push(why);
+    }
+  };
+  if (text) {
+    const quoted = (text.match(/[“「]/g) || []).length;
+    const jumps = (
+      text.match(/从前|后来|那年|多年|之前|之后|翌日|当年|曾经|小时候/g) || []
+    ).length;
+    const prompts = (
+      text.match(/点击|报名|订阅|转发|下单|回复|领取|参加|预约/g) || []
+    ).length;
+    const lines = text.split(/\n|[。！？]/).filter((s) => s.trim());
+    const short = lines.filter((l) => l.trim().length <= 8).length;
+    facts.push(
+      "引号开头 " +
+        quoted +
+        " 处，时间提示 " +
+        jumps +
+        " 处，行动提示 " +
+        prompts +
+        " 处。" +
+        lines.length +
+        " 个片段中有 " +
+        short +
+        " 个不超过八字。",
+    );
+    if (quoted) offer("n11", "有引语，比较不同人物的说话习惯");
+    if (jumps) offer("n12", "找出时间跳跃前后的同一物件");
+    if (prompts) offer("c2", "检查结尾有没有多个行动要求");
+    if (short > 1) offer("n3", "把短句接成长句比较速度");
+  }
+  if (grid?.length) {
+    const zones = grid[0],
+      range = Math.max(...zones) - Math.min(...zones);
+    const where = [
+      "左上",
+      "上方",
+      "右上",
+      "左侧",
+      "中央",
+      "右侧",
+      "左下",
+      "下方",
+      "右下",
+    ][zones.indexOf(Math.max(...zones))];
+    facts.push(
+      "首帧九宫格最亮处在" +
+        where +
+        "，最亮和最暗区域相差 " +
+        range +
+        " 级。最亮处不一定是主体。",
+    );
+    if (range > 50) offer("h6", "分区亮度不同，可试着沿亮度梯度观察空间");
+    if (where !== "中央") offer("p9", "亮区偏离中心，比较取景时保留多少空白");
+    if (samples.length > 1) {
+      const diff = grid
+        .slice(1)
+        .map((g, i) =>
+          Math.round(
+            g.reduce((n, x, j) => n + Math.abs(x - grid[i][j]), 0) / 9,
+          ),
+        );
+      facts.push(
+        "相邻取样的分区平均亮度变化 " +
+          diff.join("、") +
+          "。仅据三帧无法确认剪辑点或运镜。",
+      );
+      offer(
+        Math.max(...diff) > 40 ? "v8" : "v7",
+        "把画面变化作为比较剪辑与连续运动的起点",
+      );
+    }
+  }
+  if (d >= 0) {
+    const anchors = [
+      ["p8", "p5", "p7"],
+      ["n5", "n13", "n9"],
+      ["v10", "v8", "v7"],
+      ["u7", "u8", "u5"],
+      ["b7", "b12", "b6"],
+      ["f0", "f2", "f7"],
+      ["h0", "h4", "h1"],
+      ["c7", "c10", "c12"],
+      ["s5", "s8", "s12"],
+    ][d];
+    const related = baseline.ids.filter((id) => find(id).d === d);
+    for (const id of [...related, ...anchors])
+      offer(id, "按所选领域，试试" + find(id).title);
+  }
+  for (const id of baseline.ids)
+    offer(id, "根据文字或取样特征联想，需对照确认");
+  const list = [...ids]
+    .map((id, i) => ({ id, why: reasons[i] }))
+    .filter((a) => d < 0 || find(a.id).d === d)
+    .slice(0, 5);
+  return { facts: facts.join("\n"), items: list };
+}
+function lightZones(data) {
+  const totals = Array(9).fill(0),
+    counts = Array(9).fill(0);
+  for (let i = 0; i < 4096; i++) {
+    const j =
+      Math.floor(((i % 64) * 3) / 64) +
+      3 * Math.floor((Math.floor(i / 64) * 3) / 64);
+    totals[j] +=
+      data[4 * i] * 0.3 + data[4 * i + 1] * 0.59 + data[4 * i + 2] * 0.11;
+    counts[j]++;
+  }
+  return totals.map((n, j) => Math.round(n / counts[j]));
+}
+function analysisPrompt(d) {
+  return (
+    (d < 0
+      ? "自行判断作品类型"
+      : domains[d] +
+        " · " +
+        [
+          "构图、光色、主体、动作和景别",
+          "叙述视角、节奏、动机、伏笔与声口",
+          "事件、分镜、运镜和节奏，缺帧时列为未知",
+          "阅读顺序、组件、状态和反馈",
+          "人群、场景、核心任务与功能取舍",
+          "版型、配色、纹理和层次",
+          "空间、动线、灯光及材质",
+          "受众、开场、语气和行动",
+          "输入、功能流程、异常与验收条件",
+        ][d]) +
+    "。逐项引用证据，说明不确定性。每项给出可复现步骤和可单独改变的一处变量。"
+  );
+}
+
+;
+
+// 每个实验室都可直接比较自己的主手法，展示同帧、同输入或同一场景。
+// 用户明确采纳后才把试验值写入项目。软件的输入侧只供核对。
+function labOptions(x, current) {
+  return [0, 1].map((side) => {
+    const s = { ...current, v: side ? 98 : 2 };
+    if ([3, 4].includes(x.d)) {
+      s.on = Boolean(side);
+      s.v = current.v;
+    }
+    if (x.d === 8) s.v = current.v;
+    if ([1, 7].includes(x.d)) delete s.studyCopy;
+    return s;
+  });
+}
+function labPanel(x, state) {
+  const film = x.d === 2,
+    visual = [0, 2, 5, 6].includes(x.d);
+  const pair = labOptions(x, state)
+    .map((s, i) => {
+      let content;
+      if (visual)
+        content =
+          '<canvas data-lab-side="' +
+          i +
+          '" width="440" height="440" aria-label="' +
+          x.name +
+          (i ? " B" : " A") +
+          '"></canvas>';
+      else if (x.d === 8)
+        content =
+          "<pre>" +
+          escape(
+            i
+              ? processText(x.id, s.input, s.q).join("\n") || "没有结果"
+              : s.input,
+          ) +
+          "</pre>";
+      else if ([1, 7].includes(x.d))
+        content = "<blockquote>" + escape(read(x.id, s.v)) + "</blockquote>";
+      else content = "<div inert>" + prototype(x, s, true) + "</div>";
+      const label = x.d === 8 ? ["原始输入", "运行结果"][i] : ["A", "B"][i];
+      return (
+        "<article><b>" +
+        label +
+        "</b>" +
+        content +
+        (x.d === 8 && !i
+          ? ""
+          : '<button data-op="usepair" data-val="' +
+            i +
+            '">采用' +
+            label +
+            "</button>") +
+        "</article>"
+      );
+    })
+    .join("");
+  return (
+    "<p>" +
+    escape(x.how) +
+    "</p>" +
+    (film
+      ? '<label>同一时刻<input type="range" id="pairclock" min="0" max="100" step="0.1" value="' +
+        state.time +
+        '" aria-label="对照时间"></label>'
+      : "") +
+    '<div class="course-pair ' +
+    (visual ? "pictorial" : "") +
+    '">' +
+    pair +
+    "</div><p>容易出错 · " +
+    escape(x.risk) +
+    "</p>"
+  );
+}
+async function activateLabPanel(dlg, x, state) {
+  const surfaces = Array.from(dlg.querySelectorAll("[data-lab-side]"));
+  if (!surfaces.length) return;
+  const clock = dlg.querySelector("#pairclock");
+  await Promise.all([preload(x.img).decode(), preload(5).decode()]);
+  if (!surfaces[0].isConnected) return;
+  const options = labOptions(x, state);
+  function redraw() {
+    surfaces.forEach((c, i) =>
+      paint(c, x, options[i].v, (clock ? +clock.value : state.time) / 100),
+    );
+  }
+  if (clock) clock.oninput = redraw;
+  redraw();
+  surfaces[0].dataset.ready = "true";
 }
 
 ;
@@ -4249,6 +6742,12 @@ const e=escape;
 
 
 
+
+
+
+
+
+
 const $ = (s) => document.querySelector(s),
   root = $("main"),
   dlg = $("dialog"),
@@ -4314,6 +6813,10 @@ function save() {
     toast("未能写入浏览器，请在我的页面导出备份。");
   }
 }
+let undoPick = null,
+  referenceFacts = "",
+  grids = [],
+  pendingPractice = null;
 let w = db.work,
   route,
   id,
@@ -4351,8 +6854,7 @@ function add(k) {
       toast("已选满四种，请先移除一个");
       return false;
     }
-    delete w.direction;
-    w.done = [];
+    forgetTask(w);
     w.chain.push(k);
   }
   w.states[k] ??= example(k);
@@ -4438,7 +6940,7 @@ function home() {
     list.sort((a, b) => score(b) - score(a));
   }
   let offset = (shuffle * (list.length > 10 ? 7 : 1)) % list.length;
-  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#search/我不知道我要什么">还没想法？先挑一个</a><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
+  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#search/我不知道我要什么">还没想法？先挑一个</a><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="${goCourse(suggestionDomain)}">换题练习 ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
 }
 const trailChoice = new Map();
 function trail(d) {
@@ -4494,7 +6996,7 @@ function wiki() {
     () => studyView(wd, knowledgeSelection, mini),
   ];
   return (
-    "<h1>创作百科</h1>" +
+    `<div class="spread"><h1>创作百科</h1><a class="btn active" href="${goCourse(wd)}">换题练习 ↗</a></div>` +
     tabs(domains, "wd", wd) +
     tabs(
       ["效果图鉴", "知识树", "知识关系", "创作流程", "风格与对照"],
@@ -4583,6 +7085,7 @@ function lab() {
   return `<div class="spread">${a("返回" + (oldRoute.startsWith("studio") ? "创作" : "列表"), oldRoute || "discover")}<div class="wrap">${button(db.likes.includes(id) ? "已收藏" : "收藏", "like", id)}${button("用这个创作", "use", id, "primary")}</div></div>
 <div class="split"><div><div class="stage">${stage(x, original && text ? { ...s, v: 0 } : s)}</div>${filmstrip}${film && markers[id] ? '<div class="wrap moments">' + markers[id].map(([at, label]) => button(label, "moment", at, "outline")).join("") + "</div>" : ""}${control}
 ${text && currentTrail(w)?.key && id === w.chain[0] ? '<p class="muted">这里是同一手法的另一篇例文。调整写法后，生成的草稿会附上你选的版本，并保留对照 B 版供参考。</p>' : ""}
+${button("左右对照", "labpair", "", "active")}
 ${text ? button("对照三版", "compare", "", "outline") : ""}
 <div class="wrap">${art || text ? button(original ? "看调整后" : film ? "同帧对比" : "看原始状态", "original") : ""}${button("复位", "reset")}${art ? button("放大", "zoom") : ""}${art ? button("保存画面", "still") : ""}${film ? button("录制一轮", "record") : ""}</div>
 <p class="muted">${["同图处理演示，亮度变化模拟曝光。", "同一场景的三种原创写法。", "原创程序动画 · 一轮 6 秒，可拖动时间轴。", "可操作的界面模型。", "模拟任务，不会执行真实设备操作。", "穿搭参考图 · 可调整观察方式，不提供虚拟试衣。", ["h0", "h2"].includes(id) ? "平面图示意 · 棕色为家具，绿色为通道。" : "照片与布局、光照示意，以现场尺寸和光线为准。", "拖动切换三个文案版本。", "本机运行，不修改任何真实文件。"][x.d]}</p></div>
@@ -4624,11 +7127,15 @@ ${
 ${w.mode === 1 ? (lesson ? [...lesson.actions, lesson.check] : steps[t.d]).map((v, i) => `<label><input type="checkbox" data-progress="${i}" ${w.done?.[i] ? "checked" : ""}> ${i + 1}. ${v}</label>`).join("") : ""}
 ${w.chain.map((k, i) => `<div class="panel spacer"><div class="spread"><b>${i ? "借鉴" : "主手法"} · ${find(k).name}</b><div class="wrap">${button(w.locks.includes(k) ? "解锁" : "锁定", "lock", k, w.locks.includes(k) ? "active" : "")}${w.locks.includes(k) ? "" : button("移除", "remove", k)}</div></div><p>${find(k).why}</p>${a("查看与调整", "case/" + k, "outline")}</div>`).join("")}
 ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余方法放到细节，避免争抢注意。</p>' : ""}
-<label>希望保留<input id="keep" maxlength="240" value="${e(w.keep)}"></label><label>想避开<input id="avoid" maxlength="240" value="${e(w.avoid)}"></label>`
+${writingFields[t.d] ? '<details class="spacer"><summary>补几处细节，自定义试作内容</summary>' + writingFields[t.d].map(([key, name, example]) => "<label>" + name + '<input maxlength="140" data-slot="' + key + '" value="' + e(w.slots?.[key]) + '" placeholder="例如，' + example + '"></label>').join("") + "</details>" : ""}
+<label>核心细节 · 可选<input id="detail" maxlength="160" placeholder="一件道具、一个动作或使用场景" value="${e(w.detail)}"></label>
+<label>希望保留<input id="keep" maxlength="240" value="${e(w.keep)}"></label><label>想避开<input id="avoid" placeholder="多个词用顿号分隔" maxlength="240" value="${e(w.avoid)}"></label>`
 }
 </section><section>${
     t
-      ? `<h2>换个想法</h2><div id="angles">${angles()}</div>
+      ? `${w.practice ? '<a class="btn active" href="#course/' + w.practice.key + '">回看换题练习 · ' + lessonAt(w.practice.key).name + "</a>" : ""}
+${w.evidence ? '<div class="callout">' + e(w.evidence) + button("移除参考观察", "clearref") + "</div>" : ""}
+<h2>换个想法</h2><div id="angles">${angles()}</div><div id="craftbar">${craftBar(w, db, undoPick)}</div>
 <div class="wrap">${button("生成方案", "generate", "", "primary")}${button("用 Codex 创作", "ai")}</div>
 <label>创作稿 · 可直接修改<textarea class="edit" id="draft" placeholder="生成后可修改，保存版本后可继续探索。">${e(w.draft)}</textarea></label>
 <div class="wrap">${button("保存版本", "version", "", "primary")}${button("复制", "copy")}${button("导出文本", "export")}${button("检查作品", "review")}</div>
@@ -4637,7 +7144,9 @@ ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余�
   }</section></div>`;
 }
 function beginTrail(t) {
+  undoPick = null;
   db.work = w = guidedWork(t, w.states);
+  w.angle = personalAngle(0, db);
   save();
   go("studio");
 }
@@ -4670,7 +7179,7 @@ function render() {
       route = "wiki";
     }
   }
-  if (!routes.includes(route) && !["case", "search"].includes(route))
+  if (!routes.includes(route) && !["case", "search", "course"].includes(route))
     route = "discover";
   if (route === "wiki" && k && find(k) && lastHash !== location.hash) {
     wd = find(k).d;
@@ -4710,11 +7219,26 @@ function render() {
     lab,
     studio,
     mine,
+    course: () => courseView(lessonAt(k) || lessonAt("p-0-0"), db),
     search: () => {
       const choices = ideaChoices(query.value, shuffle, preview);
       if (choices) return choices;
       const matches = search(query.value),
-        links = searchLinks(query.value);
+        links =
+          searchLinks(query.value) +
+          lessonSearch(query.value)
+            .slice(0, 3)
+            .map(
+              (c) =>
+                '<a class="btn active" href="#course/' +
+                c.key +
+                '">换题练习 · ' +
+                c.topic +
+                " · " +
+                c.name +
+                "</a>",
+            )
+            .join("");
       return (
         `<h1>搜索结果</h1>${links}<p class="spacer">${e(query.value)} · ${matches.length} 个相关案例</p>` +
         (links && !matches.length ? "" : wall(matches))
@@ -4739,6 +7263,7 @@ function render() {
         (area.clientWidth - selected.offsetWidth) / 2;
   }
   prepareStudy(root, toast);
+  activateCourse(root, db, toast);
   startFrames();
 }
 function modal(title, content) {
@@ -4775,9 +7300,11 @@ function newVersion() {
 }
 function reference() {
   clearMedia();
+  referenceFacts = "";
   modal(
     "识别作品",
     `<p>本机查看颜色、文字和取样差异。结果是候选思路，不能据此确定制作软件。</p>
+<label>准备借鉴到<select id="ref-d"><option value="-1">自动推荐</option>${domains.map((n, i) => '<option value="' + i + '">' + n + "</option>").join("")}</select></label>
 <label>图片或短视频 · 最大 32 MB<input type="file" id="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"></label><div id="media"></div>
 <label>或者粘贴文字<textarea id="reftext" maxlength="6000"></textarea></label><div class="wrap">${button("本机分析", "inspect", "", "primary")}${button("用 Codex 拆解", "vision")}</div><div id="evidence"></div>`,
   );
@@ -4790,6 +7317,7 @@ function clearMedia() {
   URL.revokeObjectURL(sourceURL);
   sourceURL = "";
   samples = [];
+  grids = [];
   refFile = null;
   reading = false;
   runId++;
@@ -4873,7 +7401,9 @@ async function inspectFile(file) {
       }
       if (seq !== runId) return;
       c.drawImage(m, 0, 0, 64, 64);
-      samples.push(pixels(c.getImageData(0, 0, 64, 64).data));
+      const data = c.getImageData(0, 0, 64, 64).data;
+      grids.push(lightZones(data));
+      samples.push(pixels(data));
     }
     if (!v && file.size < 4 * 1024 * 1024) refFile = file;
   } catch {
@@ -4895,20 +7425,36 @@ function inspect() {
   if (reading) return toast("正在解码，请稍候");
   let text = $("#reftext").value.trim();
   if (!samples.length && !text) return toast("请先上传作品或输入文字");
-  let r = text ? observations(text) : analyse(samples);
+  const suggestion = assessReference(
+    text,
+    samples,
+    grids,
+    +$("#ref-d").value,
+    text ? observations(text) : analyse(samples),
+  );
+  referenceFacts = suggestion.facts;
   $("#evidence").innerHTML =
-    `<h3>观察依据</h3><p>${e(r.facts)}</p><h3>可以尝试 · 点击确认</h3>${r.ids.map((k) => button(find(k).name + " · " + find(k).why, "refpick", k, "step")).join("")}${button("自行选择", "choose")}`;
+    `<h3>观察依据</h3><p>${e(suggestion.facts)}</p><h3>可以尝试 · 选择将带入观察摘要</h3>${suggestion.items.map(({ id, why }) => button(find(id).name + " · " + e(why), "refpick", id, "step")).join("")}${button("自行选择", "choose")}`;
 }
 async function requestAI(ref) {
   if (!window.studio)
     return toast("请在寻意桌面版使用 Codex，本机功能仍可使用。");
   if (ref && reading) return toast("正在取样");
+  if (!ref && conflict(w).length) return toast("请先解决保留与排除的冲突");
   let text = ref
     ? $("#reftext").value.trim() ||
       (samples.length ? analyse(samples).facts : "")
     : brief(w) +
       (w.draft ? "\n已有草稿，按以上最新要求重写：\n" + w.draft : "");
   if (!text) return toast("请先提供参考");
+  if (ref)
+    text =
+      analysisPrompt(+$("#ref-d").value) +
+      "\n" +
+      text +
+      (samples.length && $("#reftext").value.trim()
+        ? "\n" + analyse(samples).facts
+        : "");
   let payload = { text, kind: ref ? "analyse" : "create" };
   if (ref && refFile) {
     payload.image = await new Promise((ok, no) => {
@@ -5013,18 +7559,28 @@ function toggle(list, k) {
   return list.includes(k) ? list.filter((t) => t !== k) : [k, ...list];
 }
 function review() {
-  let text = w.draft,
+  let text = w.draft
+      .split("\n")
+      .filter(
+        (line) =>
+          !/^(避开|保留|不可删改|题材|实验设置|验收|参考方向|对照观察|原练习|制作步骤|核心细节) · /.test(
+            line,
+          ),
+      )
+      .join("\n"),
     check = [
+      text.includes("〔另选细节〕") ? "有排除项需要替换，请补入合适的细节" : "",
       w.topic && !text.includes(w.topic) ? "请检查是否偏离主题 " + w.topic : "",
-      w.keep && !text.includes(w.keep) ? "请复核保留项 " + w.keep : "",
-      w.avoid &&
-      text
-        .split("\n")
-        .filter((line) => !line.startsWith("避开"))
-        .join("")
-        .includes(w.avoid)
-        ? "正文含避开项 " + w.avoid
-        : "",
+      ...w.keep
+        .split(/[，、,；;]/)
+        .map((v) => v.trim())
+        .filter((v) => v && !text.includes(v))
+        .map((v) => "请复核保留项 " + v),
+      ...w.avoid
+        .split(/[，、,；;]/)
+        .map((v) => v.trim())
+        .filter((v) => v && text.includes(v))
+        .map((v) => "正文含避开项 " + v),
     ].filter(Boolean);
   modal(
     "作品自查",
@@ -5043,7 +7599,76 @@ document.addEventListener("click", async (ev) => {
   let el = ev.target.closest("[data-op]");
   if (!el) return;
   let { op, val: k } = el.dataset;
+  if (["generate", "replace", "duel"].includes(op) && conflict(w).length)
+    return toast("保留与排除有冲突，请先修改");
+  if (["angle", "tone", "prefer", "feedback"].includes(op)) {
+    if (op === "feedback" && k === "back") {
+      if (undoPick) Object.assign(w, undoPick);
+      undoPick = null;
+    } else {
+      undoPick = selection(w);
+      if (op === "angle" || op === "prefer") w.angle = +k;
+      if (op === "tone") w.voice = +k;
+      if (op === "feedback") {
+        if (k === "batch") {
+          w.round = ((w.round || 0) + 1) % 4;
+          w.angle = personalAngle(w.round, db);
+        }
+        if (k === "near") w.voice = ((w.voice || 0) + 1) % 4;
+        if (k === "contrast") {
+          w.round = 2;
+          w.angle = 2;
+          w.voice = 3;
+        }
+        if (k === "simple") {
+          w.round = 0;
+          w.angle = 2;
+          w.voice = 1;
+        }
+      }
+    }
+    if (dlg.open) dlg.close();
+    save();
+    refreshIdeas();
+    return;
+  }
   switch (op) {
+    case "bundles": {
+      const d =
+        lessonAt(root.querySelector("[data-course]")?.dataset.course)?.d ?? 0;
+      return modal("专题包", packView(db.packs || [], d));
+    }
+    case "packout":
+      return output(domains[+k] + "专题.json", JSON.stringify(subjectPack(+k)));
+    case "forgetpack":
+      db.packs.splice(+k, 1);
+      dlg.close();
+      break;
+    case "take":
+      pendingPractice = chosenPractice(+k);
+      if (w.chain.length || w.topic || w.draft)
+        return modal(
+          "开始换题练习",
+          "已保存版本会保留，当前未保存的草稿和选择会被替换。" +
+            button("开始练习", "takestart", "", "primary"),
+        );
+      return applyPractice();
+    case "takestart":
+      dlg.close();
+      return applyPractice();
+    case "duel":
+      return modal("哪一版更接近？", feedbackView(w));
+    case "clearref":
+      delete w.evidence;
+      break;
+    case "taste":
+      db.tastes = toggle(db.tastes || [], +k);
+      if (dlg.open) dlg.close();
+      break;
+    case "forgettastes":
+      db.tastes = [];
+      dlg.close();
+      break;
     case "close":
       return dlg.close();
     case "shuffle":
@@ -5080,6 +7705,26 @@ document.addEventListener("click", async (ev) => {
     case "switch":
       current().on = el.dataset.set != null ? !!+el.dataset.set : !current().on;
       break;
+    case "labpair":
+      if (x.d === 2) {
+        paused = true;
+        render();
+      }
+      modal(x.name + " · 左右对照", labPanel(x, current()));
+      try {
+        await activateLabPanel(dlg, x, current());
+      } catch {
+        toast("请重新打开对照加载素材");
+      }
+      return;
+    case "usepair": {
+      const s = labOptions(x, current())[+k];
+      if ($("#pairclock")) s.time = +$("#pairclock").value;
+      w.states[id] = s;
+      original = false;
+      dlg.close();
+      break;
+    }
     case "compare":
       return modal(
         "同一题材，三种写法",
@@ -5203,8 +7848,12 @@ document.addEventListener("click", async (ev) => {
       );
     case "pick":
     case "refpick":
-      if (op === "refpick") w.mode = 2;
       if (add(k)) {
+        if (op === "refpick") {
+          w.mode = 2;
+          w.evidence = referenceFacts.slice(0, 900);
+          save();
+        }
         dlg.close();
         go("studio");
       }
@@ -5219,6 +7868,7 @@ document.addEventListener("click", async (ev) => {
           button("开始新创作", "fresh", "", "primary"),
       );
     case "fresh":
+      undoPick = null;
       db.work = w = fresh();
       dlg.close();
       break;
@@ -5226,9 +7876,10 @@ document.addEventListener("click", async (ev) => {
       w.locks = toggle(w.locks, k);
       break;
     case "remove":
-      delete w.direction;
-      w.done = [];
+      forgetTask(w);
+      const oldField = find(w.chain[0]).d;
       w.chain = w.chain.filter((t) => t !== k);
+      if (oldField !== find(w.chain[0])?.d) delete w.slots;
       break;
     case "random":
     case "similar":
@@ -5236,11 +7887,6 @@ document.addEventListener("click", async (ev) => {
       if (op === "random" && w.chain.length === 1) add(find(w.chain[0]).link);
       changeChain(w, op === "random" ? "far" : "near");
       break;
-    case "angle":
-      w.angle = +k;
-      save();
-      $("#angles").innerHTML = angles();
-      return;
     case "generate":
       if (w.draft && w.draft !== brief(w))
         return modal(
@@ -5276,6 +7922,7 @@ document.addEventListener("click", async (ev) => {
       break;
     case "restore": {
       let z = db.history.find((t) => t.id === k);
+      undoPick = null;
       db.work = w = { ...structuredClone(z), parent: k };
       save();
       return go("studio");
@@ -5283,7 +7930,8 @@ document.addEventListener("click", async (ev) => {
     case "settings":
       return modal(
         "数据与偏好",
-        `<p>收藏和版本保存在当前项目或浏览器，换设备前请导出备份。</p>${button(db.personal ? "关闭收藏推荐" : "启用收藏推荐", "personal")} ${button("导出备份", "backup")}<label>恢复 JSON 备份<input type="file" id="restore" accept=".json"></label>`,
+        tasteSettings(db) +
+          `<p>收藏和版本保存在当前项目或浏览器，换设备前请导出备份。</p>${button(db.personal ? "关闭收藏推荐" : "启用收藏推荐", "personal")} ${button("导出备份", "backup")}<label>恢复 JSON 备份<input type="file" id="restore" accept=".json"></label>`,
       );
     case "personal":
       db.personal = !db.personal;
@@ -5295,6 +7943,7 @@ document.addEventListener("click", async (ev) => {
       try {
         storage.setItem("xy.v1", JSON.stringify(backup));
         writeOK = true;
+        undoPick = null;
         db = backup;
         w = db.work;
         dlg.close();
@@ -5320,17 +7969,60 @@ document.addEventListener("click", async (ev) => {
   }
   update();
 });
-document.addEventListener("input", (ev) => {
+function refreshIdeas() {
+  if (!$("#angles")) return;
+  $("#angles").innerHTML = angles();
+  $("#craftbar").innerHTML = craftBar(w, db, undoPick);
+}
+function applyPractice() {
+  if (!pendingPractice) return;
+  undoPick = null;
+  db.work = w = practiceWork(
+    lessonAt(pendingPractice.key),
+    pendingPractice,
+    w.states,
+  );
+  w.angle = personalAngle(0, db);
+  pendingPractice = null;
+  save();
+  go("studio");
+}
+document.addEventListener("input", async (ev) => {
   let { id: key, value, files } = ev.target;
+  if (ev.target.dataset.slot) {
+    w.slots ??= {};
+    w.slots[ev.target.dataset.slot] = value;
+    refreshIdeas();
+    save();
+    return;
+  }
   if (ev.target.dataset.progress != null) {
     if (!Array.isArray(w.done)) w.done = [];
     w.done[+ev.target.dataset.progress] = ev.target.checked;
     save();
     return;
   }
-  if (["draft", "topic", "keep", "avoid"].includes(key)) {
+  if (key === "packin" && files[0]) {
+    try {
+      if (files[0].size > 500000) throw Error("专题文件超过 500 KB");
+      const updated = mergePack(
+        db.packs || [],
+        JSON.parse(await files[0].text()),
+      );
+      if (!writeOK) throw Error("本机记录不可写");
+      storage.setItem("xy.v1", JSON.stringify({ ...db, packs: updated }));
+      db.packs = updated;
+      dlg.close();
+      render();
+      toast("专题包已更新");
+    } catch (ex) {
+      toast(ex.message);
+    }
+    return;
+  }
+  if (["draft", "topic", "keep", "avoid", "detail"].includes(key)) {
     w[key] = value;
-    if (key === "topic" && $("#angles")) $("#angles").innerHTML = angles();
+    if (key !== "draft") refreshIdeas();
     save();
     return;
   }

@@ -1,6 +1,6 @@
 # 2027-01-02 · 桌面版与效果库验收
 
-本轮使用 Linux x64、Node.js 24.24、Playwright 1.62.1、Chromium 和 Electron 45.8.3。测试数据与登录目录均隔离。
+以下为 v2.1.0 发布基线，后续变化见[创作流程验收](creative-workflow.md)。本轮使用 Linux x64、Node.js 24.24、Playwright 1.62.1、Chromium 和 Electron 45.8.3。测试数据与登录目录均隔离。
 
 |检查|实际结果|
 |---|---|

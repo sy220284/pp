@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['web/**','desktop/**','tests/**','package*.json','build.mjs','.github/workflows/desktop.yml']
+    paths: ['web/**','desktop/**','tests/**','tools/**','package*.json','build.mjs','.github/workflows/desktop.yml']
 permissions:
   contents: read
 jobs:
@@ -22,6 +22,9 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm test
+      - name: 生成并校验九领域专题包
+        if: runner.os == 'Linux'
+        run: npm run content -- tests/speech.json
       - run: npm run desktop:pack
       - name: 运行桌面端回归
         if: runner.os == 'Linux'
@@ -34,6 +37,13 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:ui
           cmp dist/FindMind.html offline/FindMind.html
+      - name: 保存可选的离线专题导读
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Topics
+          path: dist/topics/
+          if-no-files-found: error
       - if: runner.os != 'Windows'
         run: tar -czf FindMind-${{ runner.os }}.tar.gz -C release .
       - uses: actions/upload-artifact@v4
