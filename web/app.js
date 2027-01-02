@@ -1,3 +1,4 @@
+import { fields, readingValue, markers } from "./tasks.js";
 import { trails, currentTrail } from "./trails.js";
 import { recipe } from "./recipes.js";
 import { all, domains, find, steps, same, search } from "./catalog.js";
@@ -166,7 +167,7 @@ function card(t, i) {
   }
   if ([3, 8].includes(t.d) || (t.d === 4 && t.sample)) {
     bg = t.d === 3 ? "#e5dfff" : "#d9e8ff";
-    art = `<div class="mock">${{ u0: "夏日阅读清单", u1: "每日推荐", u2: "正在读 · 已读完", s0: "小满　阿望　小满", s1: "查找「海」", s2: "IMG_992.jpg" }[t.id] || (t.d !== 8 ? t.sample[0] : example(t.id).input)}<b>${{ u0: "♥ 已收藏", u1: "展开更多设置", u2: "海边的车站 32%", s0: "小满　阿望", s1: "山海来信", s2: "夏日-001.jpg" }[t.id] || (t.d !== 8 ? t.sample[1] : processText(t.id, example(t.id).input, "").join(" · "))}</b></div>`;
+    art = `<div class="mock">${{ u0: "夏日阅读清单", u1: "每日推荐", u2: "正在读 · 已读完", s0: "小满　阿望　小满", s1: "查找「海」", s2: "IMG_992.jpg" }[t.id] || (t.d !== 8 ? t.sample[0] : example(t.id).input)}<b>${{ u0: "♥ 已收藏", u1: "展开更多设置", u2: "海边的车站 32%", s0: "小满　阿望", s1: "山海来信", s2: "夏日-001.jpg" }[t.id] || (t.d !== 8 ? t.sample[1] : processText(t.id, example(t.id).input, example(t.id).q).join(" · "))}</b></div>`;
   }
   return `<div class="tile"><a href="#case/${t.id}"><div class="cover" style="--ar:${t.d === 5 ? 1 : [0.87, 1.14, 0.93, 1.08][i % 4]};background:${bg}">${art}</div><h3>${t.title}</h3><small>${domains[t.d]} · ${t.group}</small></a>${like(t)}</div>`;
 }
@@ -191,7 +192,7 @@ function wall(list) {
   return `<div class="wall">${Array.from({ length: col }, (_, i) => `<div class="col">${list.map((t, j) => (j % col === i ? card(t, j) : "")).join("")}</div>`).join("")}</div>`;
 }
 const order =
-  "p3 v3 n7 h3 f3 u0 p0 b1 p1 s2 v1 h2 n1 p2 c1 f0 v2 p5 v5 n6 h4 c4 s3 p6 u3 v0".split(
+  "p9 v7 n8 f11 h10 u11 p10 b12 f7 s8 v8 h7 n9 p13 c10 f9 v12 p5 v5 n6 h4 c4 s3 p6 u3 v0".split(
     " ",
   );
 function home() {
@@ -206,9 +207,13 @@ function home() {
   let offset = (shuffle * (list.length > 10 ? 7 : 1)) % list.length;
   return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
 }
+const trailChoice = new Map();
 function trail(d) {
-  const l = trails[d];
-  return `<section class="lesson"><div class="spread"><div><span class="badge">跟做一次 · ${domains[d]}</span><h2>${l.title}</h2></div>${button("带进工作台", "trail", d, "primary")}</div>
+  const choices = trails.filter((t) => t.domain === d);
+  const l = choices[trailChoice.get(d) ?? 0];
+  const index = trails.indexOf(l);
+  return `<section class="lesson"><div class="spread"><div><span class="badge">跟做一次 · ${domains[d]}</span><h2>${l.title}</h2></div>${button("带进工作台", "trail", index, "primary")}</div>
+ <div class="wrap lesson-choices">${choices.map((a, i) => button("练习 " + (i + 1), "lesson", i, l === a ? "active" : "outline")).join("")}</div>
  <div class="tiles">${l.ids.map((k, i) => `<div><b>${i + 1}. ${l.actions[i]}</b>${mini(find(k))}</div>`).join("")}</div>
  <p>做完看一眼 · ${l.check}</p></section>`;
 }
@@ -251,7 +256,7 @@ function stage(t, s) {
     return `<blockquote>${read(t.id, s.v)}</blockquote>`;
   if ([3, 4].includes(t.d)) return prototype(t, s);
   if (t.d === 8)
-    return `<div class="console">${["s1", "s2"].includes(t.id) ? `<label>${t.id === "s1" ? "关键词" : "文件名前缀"}<input id="q" maxlength="90" value="${e(s.q)}"></label>` : ""}<label>每行一项 · 仅处理文本<textarea id="input" maxlength="8000">${e(s.input)}</textarea></label><pre id="result">${e(processText(t.id, s.input, s.q).join("\n") || "没有结果")}</pre>${button("导出结果", "out")}</div>`;
+    return `<div class="console">${fields[t.id] ? `<label>${fields[t.id][0]}<input id="q" maxlength="90" value="${e(s.q)}"></label>` : ""}<label>每行一项 · 忽略空行和两端空白<textarea id="input" maxlength="8000">${e(s.input)}</textarea></label><pre id="result">${e(processText(t.id, s.input, s.q).join("\n") || "没有结果")}</pre>${button("导出结果", "out")}</div>`;
   return `<canvas width="640" height="640" aria-label="${t.title}"></canvas>`;
 }
 function current() {
@@ -318,14 +323,15 @@ function lab() {
   let control =
     x.d === 8
       ? ""
-      : `<label for="v">${params[id] || (text ? "原句 · 改写 · 再变一次" : "控件间距")} <output>${s.v}</output></label><input type="range" id="v" value="${s.v}">`;
+      : `<label for="v">${params[id] || (text ? "原句 · 改写 · 再变一次" : "控件间距")} <output>${readingValue(x, s.v)}</output></label><input type="range" id="v" aria-valuetext="${readingValue(x, s.v)}" value="${s.v}">`;
   let filmstrip = film
     ? `<div class="row">${button(paused ? "播放" : "暂停", "play")}<input id="time" min="0" max="100" aria-label="时间轴" type="range" step=".1" value="${s.time}"><select aria-label="速度" id="speed">${[0.5, 1, 2].map((a) => `<option value="${a}" ${a === s.speed ? "selected" : ""}>${a}×</option>`).join("")}</select></div>`
     : "";
   return `<div class="spread">${a("返回" + (oldRoute.startsWith("studio") ? "创作" : "列表"), oldRoute || "discover")}<div class="wrap">${button(db.likes.includes(id) ? "已收藏" : "收藏", "like", id)}${button("用这个创作", "use", id, "primary")}</div></div>
-<div class="split"><div><div class="stage">${stage(x, original && text ? { ...s, v: 0 } : s)}</div>${filmstrip}${control}
+<div class="split"><div><div class="stage">${stage(x, original && text ? { ...s, v: 0 } : s)}</div>${filmstrip}${film && markers[id] ? '<div class="wrap moments">' + markers[id].map(([at, label]) => button(label, "moment", at, "outline")).join("") + "</div>" : ""}${control}
+${text ? button("对照三版", "compare", "", "outline") : ""}
 <div class="wrap">${art || text ? button(original ? "看调整后" : film ? "同帧对比" : "看原始状态", "original") : ""}${button("复位", "reset")}${art ? button("放大", "zoom") : ""}${art ? button("保存画面", "still") : ""}${film ? button("录制一轮", "record") : ""}</div>
-<p class="muted">${["同图处理演示，亮度变化模拟曝光。", "同一场景的三种原创写法。", "原创程序动画 · 一轮 6 秒，可拖动时间轴。", "可操作的界面模型。", "模拟任务，不会执行真实设备操作。", "穿搭参考图 · 放大或调色，非虚拟试衣。", ["h0", "h2"].includes(id) ? "平面图示意 · 棕色为家具，绿色为通道。" : "照片与布局、光照示意，以现场尺寸和光线为准。", "拖动切换三个文案版本。", "本机运行，不修改任何真实文件。"][x.d]}</p></div>
+<p class="muted">${["同图处理演示，亮度变化模拟曝光。", "同一场景的三种原创写法。", "原创程序动画 · 一轮 6 秒，可拖动时间轴。", "可操作的界面模型。", "模拟任务，不会执行真实设备操作。", "穿搭参考图 · 可调整观察方式，不提供虚拟试衣。", ["h0", "h2"].includes(id) ? "平面图示意 · 棕色为家具，绿色为通道。" : "照片与布局、光照示意，以现场尺寸和光线为准。", "拖动切换三个文案版本。", "本机运行，不修改任何真实文件。"][x.d]}</p></div>
 <div class="detail"><div class="badge">${domains[x.d]} / ${x.group}</div><h1>${x.title}</h1><h2>这叫「${x.name}」</h2><p>${x.why}。</p><p class="muted">适合用在${recipe(id).usage}</p><h2>怎么做出来？</h2><p>${recipe(id).make}</p><div class="panel spacer"><b>亲手试一试</b><p>${x.how}。</p><p class="callout">容易踩坑 · ${x.risk}。</p></div>
 <div class="wrap">${button("加入组合", "join", id)}${button("换个例子", "next")}${a("查看关系", "wiki/" + id)}</div>
 <h2>同类手法</h2><div class="compact">${same(x)
@@ -769,6 +775,9 @@ document.addEventListener("click", async (ev) => {
     case "tab":
       tab = +k;
       break;
+    case "lesson":
+      trailChoice.set(wd, +k);
+      return render();
     case "wd":
       wd = +k;
       branch = "";
@@ -789,6 +798,31 @@ document.addEventListener("click", async (ev) => {
     case "switch":
       current().on = el.dataset.set != null ? !!+el.dataset.set : !current().on;
       break;
+    case "compare":
+      return modal(
+        "同一题材，三种写法",
+        "<p>" +
+          e(x.how) +
+          '</p><div class="compare">' +
+          [10, 55, 95]
+            .map(
+              (value, i) =>
+                "<article><b>" +
+                ["第一版", "第二版", "第三版"][i] +
+                "</b><p>" +
+                e(read(id, value)) +
+                "</p>" +
+                button("选用这版", "variant", value, "active") +
+                "</article>",
+            )
+            .join("") +
+          "</div>",
+      );
+    case "variant":
+      current().v = +k;
+      original = false;
+      dlg.close();
+      break;
     case "original":
       original = !original;
       if (x.d === 2) paused = true;
@@ -802,6 +836,11 @@ document.addEventListener("click", async (ev) => {
       let arr = all.filter((t) => t.d === x.d);
       return go("case/" + arr[(arr.indexOf(x) + 1) % arr.length].id);
     }
+    case "moment":
+      paused = true;
+      original = false;
+      current().time = Number(k);
+      break;
     case "play":
       original = false;
       paused = !paused;
@@ -1011,7 +1050,11 @@ document.addEventListener("input", (ev) => {
       paused = true;
       $("[data-op=play]").textContent = "播放";
     }
-    if (key === "v") $("output").textContent = value;
+    if (key === "v") {
+      const label = readingValue(x, s.v);
+      $("output").textContent = label;
+      ev.target.setAttribute("aria-valuetext", label);
+    }
     if ([1, 3, 4, 7].includes(x.d)) $(".stage").innerHTML = stage(x, s);
     else draw();
   }

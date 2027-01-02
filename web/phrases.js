@@ -1,3 +1,4 @@
+import { workshops } from "./workshops.js";
 // 从用户实际看见或想改变的现象反查。每条可以继续增加说法。
 export const phrases = {
   p0: "黑白里只有一个东西有颜色 其他地方都变灰",
@@ -137,3 +138,7 @@ export const contexts = {
   s5: "格式 检查 错误 数据清洗",
   s6: "序号 行号 编号 加上数字 每段",
 };
+for (const t of workshops) {
+  phrases[t.id] = t.spoken;
+  contexts[t.id] = t.tags;
+}

@@ -1,3 +1,4 @@
+import { simulate, readingValue, fields, markers } from "./tasks.js";
 import { currentTrail } from "./trails.js";
 import { recipe } from "./recipes.js";
 import { all, find, domains, steps, search } from "./catalog.js";
@@ -235,7 +236,13 @@ export function brief(w) {
   let specific = [
     x.how,
     () => read(x.id, s.v),
-    `0–2 秒建立起点，2–5 秒展示${x.name}，5–6 秒停留在完成状态。播放 ${s.speed} 倍。`,
+    () =>
+      markers[x.id]
+        .map(([at, label]) => (at * 0.06).toFixed(2) + " 秒 · " + label)
+        .join("\n") +
+      "\n播放 " +
+      s.speed +
+      " 倍。",
     x.how + "，每次操作后更新可见反馈。",
     x.how + "。异常时保留上一次选择。",
     x.how + "，同时检查整体轮廓。",
@@ -243,6 +250,10 @@ export function brief(w) {
     () => read(x.id, s.v),
     () => processText(x.id, s.input, s.q).join("\n"),
   ][x.d];
+  if (x.spoken && [3, 4].includes(x.d))
+    specific = [x.how, x.sample[+s.on], ...simulate(x.id, s.v, s.on)].join(
+      "\n",
+    );
   return [
     domains[x.d] + "创作方案 · " + k.name,
     k.body,
@@ -272,12 +283,27 @@ export function brief(w) {
       w.chain
         .map((id) => {
           let a = w.states[id];
+          if (find(id).d === 8)
+            return (
+              find(id).name +
+              (fields[id] ? " / " + fields[id][0] + " " + a.q : "")
+            );
+          if (find(id).spoken && [3, 4].includes(find(id).d))
+            return (
+              find(id).name +
+              " / " +
+              params[id] +
+              " " +
+              readingValue(find(id), a.v) +
+              " · " +
+              find(id).sample[+a.on]
+            );
           return (
             find(id).name +
             " / " +
             (params[id] || "变体") +
             " " +
-            a.v +
+            readingValue(find(id), a.v) +
             (a.on ? "，已触发" : "")
           );
         })

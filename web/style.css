@@ -845,3 +845,125 @@ button span {
     padding-block: 12px;
   }
 }
+.exercise {
+  background: #eeecf9;
+  padding: 22px;
+  gap: 18px;
+}
+.exercise button {
+  padding: 12px 18px;
+}
+.example-card {
+  width: min(100%, 360px);
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  line-height: 1.7;
+  color: #47465c;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.example-card strong {
+  display: block;
+  line-height: 1.35;
+  font-size: 20px;
+  color: #20213b;
+  margin-bottom: 14px;
+}
+.example-card section {
+  background: #f3f3fb;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.example-card section + section {
+  margin-top: 6px;
+}
+.example-card progress {
+  width: 100%;
+  height: 14px;
+  accent-color: #5c41ec;
+}
+.gallery {
+  display: grid;
+  gap: 6px;
+}
+.gallery > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+.gallery .selected {
+  border-color: #6145e5;
+  color: #4936b5;
+  background: #f0edff;
+}
+.gallery img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.gridview {
+  grid-template-columns: 1fr 1fr;
+}
+.gridview > div {
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+.gridview img {
+  width: 100%;
+  height: 72px;
+}
+.glass {
+  margin: 12px auto;
+  width: 68px;
+  height: 94px;
+  border: 4px solid #55546b;
+  border-top: none;
+  border-radius: 3px 3px 18px 18px;
+  background: linear-gradient(
+    to top,
+    #e3a55e var(--level),
+    #fbf6ed var(--level)
+  );
+}
+.lesson-choices button {
+  padding: 7px 14px;
+  font-size: 14px;
+}
+.compare {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.compare article {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: #faf5ea;
+  border-radius: 14px;
+}
+.compare article p {
+  font: 18px/1.8 serif;
+  white-space: pre-line;
+  flex: 1;
+}
+dialog:has(.compare) {
+  width: min(1050px, 95vw);
+}
+.moments {
+  margin: 8px 0;
+  gap: 6px;
+}
+.moments button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+output {
+  color: #5a36c8;
+  font-weight: 600;
+}

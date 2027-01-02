@@ -71,9 +71,12 @@ test("口语索引 · 每种说法首位命中，口语长句能找到对应案�
       q,
     );
 });
-test("九条练习 · 步骤生成、进度往返、替换后清空和坏数据拦截", () => {
-  assert.equal(trails.length, domains.length);
-  for (const [d, t] of trails.entries()) {
+test("全部跟做练习 · 步骤生成、进度往返、替换后清空和坏数据拦截", () => {
+  domains.forEach((_, d) =>
+    assert.equal(trails.filter((t) => t.domain === d).length, 3),
+  );
+  for (const t of trails) {
+    const d = t.domain;
     const db = initial(),
       w = db.work;
     assert.equal(new Set(t.ids).size, 3);
@@ -112,4 +115,74 @@ import { queries } from "./queries.js";
 test("口语长句回归 · 过滤泛词，保留场景、动作与具体效果", () => {
   for (const [q, ids] of queries)
     assert.ok(ids.split(" ").includes(search(q)[0]?.id), q);
+});
+
+import { simulate, readingValue, markers } from "../web/tasks.js";
+import { workshops } from "../web/workshops.js";
+test("九领域新增内容完整，示例与参数匹配", () => {
+  for (let d = 0; d < 9; d++)
+    assert.equal(workshops.filter((t) => t.d === d).length, 6);
+  for (const t of workshops) {
+    assert.ok(all.includes(t));
+    assert.ok(t.param.trim());
+    assert.ok(t.spoken.split(" ").length >= 2);
+    assert.ok(t.sample.every((val) => !val.includes("undefined")));
+    if ([3, 4].includes(t.d)) {
+      for (let v of [0, 55, 100])
+        for (let on of [true, false]) {
+          const w = initial().work;
+          w.chain = [t.id];
+          w.states[t.id] = { ...example(t.id), v, on };
+          assert.ok(brief(w).includes(readingValue(t, v)));
+          assert.ok(brief(w).includes(simulate(t.id, v, on).join("\n")));
+        }
+    }
+  }
+});
+test("导出、计价和路线决策覆盖临界值", () => {
+  assert.ok(simulate("u9", 100, true).join("").includes("剩余 0 张"));
+  assert.match(simulate("u12", 0, true).join(""), /0 项/);
+  assert.match(simulate("u12", 0, false).join(""), /1 项/);
+  assert.ok(simulate("b8", 0, true).includes("不足两杯"));
+  assert.equal(readingValue(find("b12"), 55), "30 分钟");
+  assert.match(simulate("b12", 55, false).join(""), /迟到 5 分钟/);
+  assert.match(simulate("b12", 55, true).join(""), /余 12 分钟/);
+});
+test("新软件工具按原文替换、核对名单、分组、金额、待办和尾批", () => {
+  assert.deepEqual(processText("s7", "a.b\naxb", ".→$&"), ["a$&b", "axb"]);
+  assert.match(processText("s7", "one", "→")[0], /旧词/);
+  assert.deepEqual(processText("s8", "甲\n甲\n乙\n---\n乙\n丙"), [
+    "新增 · 丙",
+    "移除 · 甲",
+  ]);
+  assert.deepEqual(processText("s9", "素材.JPG\na.b.jpg\n.hidden"), [
+    "jpg · 素材.JPG、a.b.jpg",
+    "无后缀 · .hidden",
+  ]);
+  assert.deepEqual(processText("s10", "0.1\n0.2"), ["合计 0.30 元"]);
+  assert.deepEqual(processText("s10", "0.1\n2.345"), ["第 2 项格式有误"]);
+  assert.deepEqual(processText("s11", "[x] 已读\n[ ] 待办\n无标记"), [
+    "[ ] 待办",
+    "无标记",
+  ]);
+  assert.deepEqual(processText("s12", "甲\n乙\n丙", "2"), [
+    "第 1 组\n1. 甲\n2. 乙",
+    "第 2 组\n3. 丙",
+  ]);
+  assert.match(processText("s12", "甲", "0")[0], /整数/);
+});
+test("所有短片都有按时间排序的观察点和对应导出说明", () => {
+  for (const x of all.filter((t) => t.d === 2)) {
+    const w = initial().work;
+    w.chain = [x.id];
+    w.states[x.id] = example(x.id);
+    const draft = brief(w);
+    assert.equal(markers[x.id].length, 3);
+    let prev = -1;
+    for (const [at, label] of markers[x.id]) {
+      assert.ok(at > prev && at <= 100);
+      prev = at;
+      assert.ok(draft.includes(label));
+    }
+  }
 });

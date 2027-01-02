@@ -53,9 +53,19 @@ const { readFile } = require("node:fs/promises");
       assert.ok((await loc("main h1").innerText()).includes(x.title));
       await fits(x.id);
       if (x.d === 8) {
+        if (x.id === "s7") {
+          await loc("#q").fill("小雨→阿南");
+          assert.match(await loc("#result").innerText(), /阿南走过桥/);
+        }
+        if (x.id === "s12") {
+          await loc("#q").fill("3");
+          assert.doesNotMatch(await loc("#result").innerText(), /第 3 组/);
+        }
         await loc("#input").fill("a\na");
         assert.ok(await loc("#result").innerText());
       } else if ([3, 4].includes(x.d)) {
+        if (x.id === "b12")
+          assert.equal(await loc("output").innerText(), "30 分钟");
         let old = await loc(".proto").innerText();
         await loc("[data-op=switch]").last().click();
         assert.notEqual(old, await loc(".proto").innerText());
@@ -70,12 +80,30 @@ const { readFile } = require("node:fs/promises");
           await op("play");
           await loc("#time").fill("61");
           await loc("#speed").selectOption("2");
+          const stops = loc("[data-op=moment]");
+          assert.equal(await stops.count(), 3);
+          for (const j of [0, 1, 2]) {
+            let target = Number(await stops.nth(j).getAttribute("data-val"));
+            await stops.nth(j).click();
+            assert.ok(
+              Math.abs(Number(await loc("#time").inputValue()) - target) < 0.11,
+              x.id,
+            );
+          }
+          await loc("#time").fill("61");
         }
         await loc("#v").fill("10");
         await p.waitForTimeout(60);
         let first = await read();
         await loc("#v").fill("99");
         assert.ok((await read()) !== first, "参数未生效 " + x.id);
+        if ([1, 7].includes(x.d)) {
+          await op("compare");
+          assert.equal(await loc(".compare article").count(), 3);
+          const chosen = await loc(".compare article p").first().innerText();
+          await op("variant");
+          assert.equal(await loc("blockquote").innerText(), chosen);
+        }
         await op("original");
         await op("reset");
       }
@@ -127,11 +155,15 @@ const { readFile } = require("node:fs/promises");
     await loc("[data-op=tab]").first().click();
     const { trails } = await import("../web/trails.js");
     for (const [i, t] of trails.entries()) {
-      await loc("[data-op=wd]").nth(i).click();
+      await loc("[data-op=wd]").nth(t.domain).click();
+      await loc("[data-op=lesson]")
+        .nth(trails.filter((a) => a.domain === t.domain).indexOf(t))
+        .click();
       await loc(".lesson").getByText(t.title).waitFor();
       await fits(t.title);
       await op("trail");
       await op("begin");
+      await loc("#topic").waitFor();
       assert.equal(await loc("#topic").inputValue(), t.topic);
       assert.equal(await loc("[data-progress]").count(), 4);
       await loc('[data-progress="2"]').check();
@@ -141,7 +173,7 @@ const { readFile } = require("node:fs/promises");
       assert.ok((await loc("#draft").inputValue()).includes(t.check));
       await path("wiki");
     }
-    console.log("九条练习与进度恢复");
+    console.log("全部练习与进度恢复");
     await loc("[data-op=wd]").nth(1).click();
     await op("trail");
     await op("begin");
@@ -210,7 +242,10 @@ const { readFile } = require("node:fs/promises");
         return imgs.length > 0 && imgs.every((i) => i.naturalWidth > 0);
       }),
     );
-    await loc(".tile a").first().click();
+    await loc('.tile a[href="#case/u12"]').click();
+    await loc("#v").fill("0");
+    await op("switch");
+    await loc(".proto").getByText(/0 项/).waitFor();
     await op("use");
     await op("generate");
     assert.ok((await loc("#draft").inputValue()).includes("制作步骤"));

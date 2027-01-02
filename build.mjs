@@ -3,9 +3,12 @@ import { readdir, mkdir, readFile, writeFile } from "node:fs/promises";
 const load = (name) =>
   readFile(new URL("./web/" + name, import.meta.url), "utf8");
 const names = [
+  "workshops",
   "phrases",
   "trails",
   "collection",
+  "studies",
+  "tasks",
   "effects",
   "catalog",
   "lab",

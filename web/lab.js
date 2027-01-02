@@ -1,3 +1,4 @@
+import { fields, runRows, workshopPrototype } from "./tasks.js";
 import { extra, batch } from "./collection.js";
 import { renderStudy } from "./effects.js";
 export const escape = (s) =>
@@ -51,6 +52,8 @@ export function processText(id, input, query) {
     .split(/\r?\n/)
     .map((v) => v.trim())
     .filter(Boolean);
+  if (extra[id]?.spoken)
+    return runRows(id, rows, query ?? fields[id]?.[1] ?? "");
   if (id === "s3")
     return rows.sort((a, b) => a.localeCompare(b, "zh", { numeric: true }));
   if (id === "s4") {
@@ -90,13 +93,14 @@ export function example(id) {
       }[id] ||
       extra[id]?.sample[0]?.replaceAll("~", "\n") ||
       "",
-    q: id === "s1" ? "海" : id === "s2" ? "夏日" : "",
+    q: fields[id]?.[1] ?? "",
     on: false,
     time: 35,
     speed: 1,
   };
 }
 export function prototype(x, s) {
+  if (x.spoken) return workshopPrototype(x, s, picture);
   const label =
     {
       u0: ["♡  收藏", "♥  已收藏"],

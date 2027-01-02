@@ -1,3 +1,4 @@
+import { visualStudy } from "./studies.js";
 // 按归一化时间采样。拖动、实时播放和录制共用同一帧计算。
 export function renderStudy(c, id, m, r, t, next) {
   const size = c.canvas.width;
@@ -195,6 +196,6 @@ export function renderStudy(c, id, m, r, t, next) {
       break;
     }
     default:
-      throw Error("缺少演示 " + id);
+      return visualStudy(c, id, m, r, t);
   }
 }

@@ -1,3 +1,4 @@
+import { workshops } from "./workshops.js";
 // 每行是一套教材。末尾的三段可选示例为文字对照、原型状态或软件输入。
 const lessons = `
 p5|为什么视线会自己沿着街道走？|透视|消失点|电车 线条 引导 深度|平行的街沿在远方趋近，引导视线走向同一处|滑动显示轨道与屋檐的延长线|把杂乱的路牌也当引导线会分散注意|h3|18|街道与长廊|站在通道轴线上，找两组方向一致的边缘，把主体安排在交会附近。|让多条支线在同一地点汇合|引导线可见度
@@ -77,4 +78,5 @@ export const batch = lessons
       sample,
     };
   });
+batch.push(...workshops);
 export const extra = Object.fromEntries(batch.map((row) => [row.id, row]));
