@@ -19,3 +19,7 @@ Electron 承载本机项目，React 与 TypeScript 管理项目、素材与账�
 ## 测试
 
 `npm test` 包括 SQLite 隔离、协议模拟和数据测试。安装对应 Chromium 后运行 `npm run test:ui`。在有桌面的环境执行 `npm run test:desktop`。桌面测试使用隔离临时账户和项目，检查真实 Codex 握手、文件导入与项目切换，不发送生成请求。
+
+## 获取构建包
+
+在 [GitHub Actions](https://github.com/sy220284/pp/actions/workflows/desktop.yml) 选择成功的运行，登录 GitHub 后从 Artifacts 下载对应系统的压缩包。Windows 解压后打开 FindMind.exe。Linux 和 macOS 解开外层 ZIP 后再解压内部 tar.gz，分别打开 FindMind 和 FindMind.app。系统架构以包内目录为准。构建产物有保存期限，未签名，暂无商店版安装器。三个系统分别执行测试和打包，Linux 额外运行桌面及浏览器交互回归。

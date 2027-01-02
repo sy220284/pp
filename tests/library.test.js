@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { all, domains, find, search } from "../web/catalog.js";
-import { phrases } from "../web/phrases.js";
+import { phrases, contexts } from "../web/phrases.js";
 import { trails, currentTrail } from "../web/trails.js";
 import { recipe } from "../web/recipes.js";
 import { example, processText, prototype } from "../web/lab.js";
@@ -51,9 +51,11 @@ test("扩库校验 · 编号、素材、做法与跨领域引用", () => {
 });
 test("口语索引 · 每种说法首位命中，口语长句能找到对应案例", () => {
   assert.deepEqual(Object.keys(phrases).sort(), all.map((t) => t.id).sort());
-  for (const x of all)
+  for (const x of all) {
+    assert.ok(contexts[x.id]?.trim(), x.id);
     for (const q of phrases[x.id].split(" "))
       assert.equal(search(q)[0]?.id, x.id, q);
+  }
   for (const [q, id] of [
     ["我想写两个人话里有话的那种感觉", "n7"],
     ["要那种踩到哪里就变彩色的效果", "v0"],
@@ -104,4 +106,10 @@ test("软件实操 · 自然排序、频次、格式和编号", () => {
     "检查 · A12",
   ]);
   assert.deepEqual(processText("s6", "a\n \nb"), ["01　a", "02　b"]);
+});
+
+import { queries } from "./queries.js";
+test("口语长句回归 · 过滤泛词，保留场景、动作与具体效果", () => {
+  for (const [q, ids] of queries)
+    assert.ok(ids.split(" ").includes(search(q)[0]?.id), q);
 });

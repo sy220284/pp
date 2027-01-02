@@ -978,6 +978,76 @@ const phrases = {
   s6: "每一行前面加序号 自动加行号",
 };
 
+// 场景与常见替换词，补足文字表面差异。与整句说法分开维护。
+const contexts = {
+  p0: "黑白 灰度 单色 抽色 局部彩色",
+  p1: "阳光 发丝 金灿灿 金色 头顶 光晕",
+  p2: "群山 山脚 小人 大景 远景 显得小 特别小 辽阔 壮阔 空旷 渺小 微小 庞大",
+  p3: "蓝天 白云 海水 晴朗 日系",
+  p4: "隔着 玻璃 车窗 窥视 取景框",
+  p5: "路口 轨道 街巷 延伸 远方",
+  p6: "对称 平静 湖泊 镜面 反射",
+  p7: "虚焦 朦胧 模糊 清楚",
+  p8: "清晨 黄昏 日出 傍晚 冷暖",
+  n0: "揪心 干着急 捏把汗 着急 小说开头",
+  n1: "小说开头 引人入胜 卖关子 吸引人",
+  n2: "描写 发抖 出汗 慌张 恐惧",
+  n3: "追逐 逃跑 加速 断句 紧迫",
+  n4: "故事 重现 回到 开场 起点 最开始 结尾 首尾",
+  n5: "双方 误会 证词 说法 不一致",
+  n6: "异能 超能力 牺牲 失去 交换",
+  n7: "对话 说破 挑明 心照不宣 含蓄 言外之意 弦外之音 不明说 没说 嘴硬 暗示 都懂",
+  v0: "脚印 足迹 行走 蔓延 上色",
+  v1: "穿越 没有尽头 无穷 走不完",
+  v2: "圆形 洞口 揭开 月食 过渡",
+  v3: "光斑 合成 花形 凝聚 散开 光粒 一粒 星光 拼成 汇集 碎片 聚拢",
+  v4: "波浪 水波 荡开 扩散 波动 雨滴",
+  v5: "橡皮球 触地 反弹 变形 拉长",
+  v6: "分条 竖条 依次 落下 幕布",
+  u0: "爱心 记住 收藏夹 喜欢",
+  u1: "设置项 选项太多 高级选项 展开",
+  u2: "页签 分类 列表 切页 导航",
+  u3: "输入框 表单 错误位置 纠正 昵称",
+  u4: "加载中 占位 等待 闪动 跳动",
+  u5: "保存 保存了 确认 反馈 按钮 成功 没反应 有反馈",
+  u6: "开关 色盲 提醒 状态",
+  b0: "闹铃 贪睡 赖床 推迟",
+  b1: "一键 回购 再买 常用 记住偏好",
+  b2: "不小心 恢复 删了",
+  b3: "排队 叫号 等待 进度",
+  b4: "断网 没信号 重连 上传",
+  b5: "总价 一共多少钱 单价 购买数量",
+  b6: "订座 改签 修改信息 局部修改",
+  f0: "版型 身形 体积 松紧 比例",
+  f1: "点缀 亮眼 提亮 太素 配饰",
+  f2: "柔软 细腻 布料 触感 质感",
+  f3: "百褶裙 裙摆 褶皱 立体感",
+  f4: "条纹衫 花色 素色 内搭",
+  f5: "层次 穿得 简约 简单 素净",
+  f6: "半身 全身 截图 穿搭照 重点",
+  h0: "沙发 客厅 过道 拥挤 走路",
+  h1: "夜晚 太暗 温馨 阅读灯 灯光",
+  h2: "角落 看书 读书 阅读区 客厅 房子 小空间 书房 隔出 卧室",
+  h3: "对称 双窗 左右 居中",
+  h4: "餐厅 桌子 吊灯 光斑",
+  h5: "房子 小空间 书桌 书房",
+  h6: "明暗 亮度 采光 日照",
+  c0: "香气 听觉 触觉 味觉 感官",
+  c1: "标题 提问 反问 开场白",
+  c2: "参加 加入 立刻 立马 马上 报名 参与 号召",
+  c3: "说服力 具体 使用情景 空话",
+  c4: "朗朗上口 节奏 韵律 句式",
+  c5: "惦记 思念 物件 寄托",
+  c6: "出错 失败 报错 提示语 重试",
+  s0: "名字 重复 多余 多遍",
+  s1: "关键字 检索 过滤 匹配",
+  s2: "文件名 整理 文件夹",
+  s3: "顺序 乱序 章节 从小到大",
+  s4: "频率 统计 次数 多少次",
+  s5: "格式 检查 错误 数据清洗",
+  s6: "序号 行号 编号 加上数字 每段",
+};
+
 ;
 // 三个实验解决一个实际创作问题。顺序与领域目录一致。
 const trails = [
@@ -1430,9 +1500,20 @@ const lookup = new Map(all.map((x) => [x.id, x]));
 const find = (id) => lookup.get(id);
 const same = (x) => all.filter((t) => t.d === x.d && t.id !== x.id);
 const clean = (v) => v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
-const indexed = all.map((x) => ({
-  x,
-  fields: [
+// 倒排表只在启动时建立。短语仅在字段内部切分，避免把无关词拼成命中。
+const postings = new Map(),
+  literal = new Map();
+const commonPairs = new Set(
+  "不知道 知道 整个 画面 都是 东西 怎么 为什么 什么 这个 那个 想要 一个 看着 让人 看到 的人 里的 那种 感觉 起来 这种 特别".split(
+    " ",
+  ),
+);
+const grams = (word, n) =>
+  Array.from({ length: Math.max(0, word.length - n + 1) }, (_, i) =>
+    word.slice(i, i + n),
+  );
+for (const x of all) {
+  const fields = [
     x.name,
     x.title,
     ...phrases[x.id].split(" "),
@@ -1440,31 +1521,53 @@ const indexed = all.map((x) => ({
     x.group,
     domains[x.d],
     x.why,
-  ].map(clean),
-}));
+    ...(contexts[x.id] || "").split(" "),
+  ]
+    .map(clean)
+    .filter(Boolean);
+  literal.set(x, fields);
+  for (const field of fields) {
+    for (const length of [1, 2, 3])
+      for (const term of grams(field, length)) {
+        if (!postings.has(term)) postings.set(term, new Set());
+        postings.get(term).add(x);
+      }
+  }
+}
 const search = (q) => {
-  let key = clean(q);
+  const key = clean(q);
   if (!key) return all;
-  let pairs = [
-    ...new Set(
-      key.length > 1
-        ? [...key].slice(1).map((_, i) => key.slice(i, i + 2))
-        : [key],
-    ),
-  ];
-  return indexed
-    .map(({ x, fields }) => {
-      const matches = pairs.filter((p) =>
-        fields.some((word) => word.includes(p)),
-      ).length;
-      const direct = fields.some((word) => word === key)
+  const scores = new Map();
+  for (const n of key.length === 1 ? [1] : [2, 3]) {
+    for (const term of new Set(grams(key, n))) {
+      const hits = postings.get(term);
+      if (!hits) continue;
+      if (
+        key.length > 3 &&
+        (commonPairs.has(term) ||
+          grams(term, 2).some((part) => commonPairs.has(part)))
+      )
+        continue;
+      const weight =
+        (n === 3 ? 1.25 : 1) * Math.log(1 + all.length / hits.size);
+      for (const x of hits)
+        scores.set(
+          x,
+          (scores.get(x) || 0) +
+            weight * (literal.get(x).includes(term) ? 1.9 : 1),
+        );
+    }
+  }
+  return [...scores]
+    .map(([x, score]) => {
+      const fields = literal.get(x);
+      const boost = fields.includes(key)
         ? 100
         : fields.some((word) => word.includes(key))
           ? 50
           : 0;
-      return [x, direct + matches];
+      return [x, boost + score];
     })
-    .filter((a) => a[1] > 0)
     .sort((a, b) => b[1] - a[1])
     .map((a) => a[0]);
 };

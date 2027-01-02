@@ -1,4 +1,4 @@
-import { phrases } from "./phrases.js";
+import { phrases, contexts } from "./phrases.js";
 import { extra, batch } from "./collection.js";
 export const domains = [
   "图片",
@@ -81,9 +81,20 @@ const lookup = new Map(all.map((x) => [x.id, x]));
 export const find = (id) => lookup.get(id);
 export const same = (x) => all.filter((t) => t.d === x.d && t.id !== x.id);
 const clean = (v) => v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
-const indexed = all.map((x) => ({
-  x,
-  fields: [
+// 倒排表只在启动时建立。短语仅在字段内部切分，避免把无关词拼成命中。
+const postings = new Map(),
+  literal = new Map();
+const commonPairs = new Set(
+  "不知道 知道 整个 画面 都是 东西 怎么 为什么 什么 这个 那个 想要 一个 看着 让人 看到 的人 里的 那种 感觉 起来 这种 特别".split(
+    " ",
+  ),
+);
+const grams = (word, n) =>
+  Array.from({ length: Math.max(0, word.length - n + 1) }, (_, i) =>
+    word.slice(i, i + n),
+  );
+for (const x of all) {
+  const fields = [
     x.name,
     x.title,
     ...phrases[x.id].split(" "),
@@ -91,31 +102,53 @@ const indexed = all.map((x) => ({
     x.group,
     domains[x.d],
     x.why,
-  ].map(clean),
-}));
+    ...(contexts[x.id] || "").split(" "),
+  ]
+    .map(clean)
+    .filter(Boolean);
+  literal.set(x, fields);
+  for (const field of fields) {
+    for (const length of [1, 2, 3])
+      for (const term of grams(field, length)) {
+        if (!postings.has(term)) postings.set(term, new Set());
+        postings.get(term).add(x);
+      }
+  }
+}
 export const search = (q) => {
-  let key = clean(q);
+  const key = clean(q);
   if (!key) return all;
-  let pairs = [
-    ...new Set(
-      key.length > 1
-        ? [...key].slice(1).map((_, i) => key.slice(i, i + 2))
-        : [key],
-    ),
-  ];
-  return indexed
-    .map(({ x, fields }) => {
-      const matches = pairs.filter((p) =>
-        fields.some((word) => word.includes(p)),
-      ).length;
-      const direct = fields.some((word) => word === key)
+  const scores = new Map();
+  for (const n of key.length === 1 ? [1] : [2, 3]) {
+    for (const term of new Set(grams(key, n))) {
+      const hits = postings.get(term);
+      if (!hits) continue;
+      if (
+        key.length > 3 &&
+        (commonPairs.has(term) ||
+          grams(term, 2).some((part) => commonPairs.has(part)))
+      )
+        continue;
+      const weight =
+        (n === 3 ? 1.25 : 1) * Math.log(1 + all.length / hits.size);
+      for (const x of hits)
+        scores.set(
+          x,
+          (scores.get(x) || 0) +
+            weight * (literal.get(x).includes(term) ? 1.9 : 1),
+        );
+    }
+  }
+  return [...scores]
+    .map(([x, score]) => {
+      const fields = literal.get(x);
+      const boost = fields.includes(key)
         ? 100
         : fields.some((word) => word.includes(key))
           ? 50
           : 0;
-      return [x, direct + matches];
+      return [x, boost + score];
     })
-    .filter((a) => a[1] > 0)
     .sort((a, b) => b[1] - a[1])
     .map((a) => a[0]);
 };
