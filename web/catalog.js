@@ -1,3 +1,4 @@
+import { commonPairs, directions, knowledgeWords } from "./knowledge.js";
 import { phrases, contexts } from "./phrases.js";
 import { extra, batch } from "./collection.js";
 export const domains = [
@@ -84,11 +85,6 @@ const clean = (v) => v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
 // 倒排表只在启动时建立。短语仅在字段内部切分，避免把无关词拼成命中。
 const postings = new Map(),
   literal = new Map();
-const commonPairs = new Set(
-  "不知道 知道 整个 画面 都是 东西 怎么 为什么 什么 这个 那个 想要 一个 看着 让人 看到 的人 里的 那种 感觉 起来 这种 特别".split(
-    " ",
-  ),
-);
 const grams = (word, n) =>
   Array.from({ length: Math.max(0, word.length - n + 1) }, (_, i) =>
     word.slice(i, i + n),
@@ -97,6 +93,7 @@ for (const x of all) {
   const fields = [
     x.name,
     x.title,
+    ...directions.filter((t) => t.ids[0] === x.id).flatMap(knowledgeWords),
     ...phrases[x.id].split(" "),
     ...x.tags.split(" "),
     x.group,
@@ -139,16 +136,23 @@ export const search = (q) => {
         );
     }
   }
-  return [...scores]
-    .map(([x, score]) => {
-      const fields = literal.get(x);
-      const boost = fields.includes(key)
-        ? 100
-        : fields.some((word) => word.includes(key))
-          ? 50
-          : 0;
-      return [x, boost + score];
-    })
-    .sort((a, b) => b[1] - a[1])
-    .map((a) => a[0]);
+  return (
+    [...scores]
+      .map(([x, score]) => {
+        const fields = literal.get(x);
+        const boost = fields.includes(key)
+          ? 100
+          : fields.some((word) => word.includes(key))
+            ? 50
+            : 0;
+        return [x, boost + score];
+      })
+      .sort((a, b) => b[1] - a[1])
+      // 长句有明确命中时，去掉仅碰巧重合一两个字的尾部结果。
+      .filter(
+        ([, score], _, ranked) =>
+          key.length <= 3 || score >= Math.min(8, ranked[0][1] * 0.22),
+      )
+      .map((a) => a[0])
+  );
 };

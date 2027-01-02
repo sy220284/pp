@@ -1,6 +1,7 @@
 import { branches, directions, findDirection, subjectOf } from "./knowledge.js";
 import {
   caseLinks,
+  ideaChoices,
   searchLinks,
   treeView,
   studyView,
@@ -222,7 +223,7 @@ function home() {
     list.sort((a, b) => score(b) - score(a));
   }
   let offset = (shuffle * (list.length > 10 ? 7 : 1)) % list.length;
-  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
+  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#search/我不知道我要什么">还没想法？先挑一个</a><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
 }
 const trailChoice = new Map();
 function trail(d) {
@@ -495,6 +496,8 @@ function render() {
     studio,
     mine,
     search: () => {
+      const choices = ideaChoices(query.value, shuffle, preview);
+      if (choices) return choices;
       const matches = search(query.value),
         links = searchLinks(query.value);
       return (

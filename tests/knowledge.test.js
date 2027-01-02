@@ -9,7 +9,7 @@ import {
   preset,
 } from "../web/knowledge.js";
 import { relatedDirections, outputFor } from "../web/atlas.js";
-import { find, all, domains } from "../web/catalog.js";
+import { find, all, domains, search } from "../web/catalog.js";
 import { currentTrail, trails } from "../web/trails.js";
 import {
   guidedWork,
@@ -100,4 +100,28 @@ test("每个手法至少用进一个实际创作任务", () => {
   );
   for (let d = 0; d < domains.length; d++)
     assert.ok(directions.filter((t) => t.domain === d).length >= 5);
+});
+
+test("口语搜索 · 对照和案例用同一组题目与别名", () => {
+  for (const t of directions)
+    for (const q of [t.title, t.topic, ...t.tags.split(" ")])
+      assert.equal(search(q)[0]?.id, t.ids[0], q);
+  for (const [q, key] of [
+    ["为什么筛选后什么都没了", "filter"],
+    ["我想写那种明明在分手却没有人哭的情节", "porch"],
+    ["湖里只留一条小船", "lake"],
+    ["想看太阳变成橙子的效果", "citrus"],
+    ["想让人知道快递到哪了", "parcel"],
+    ["温柔穿搭", "berry"],
+    ["小房间想要床下放个书桌", "loft"],
+    ["不要把这段通知写得那么冷冰冰", "delay"],
+    ["章节第10章排在了第2章前面", "chapters"],
+  ]) {
+    const t = exploreKnowledge(q)[0];
+    assert.equal(t?.key, key, q);
+    assert.equal(search(q)[0]?.id, t.ids[0], q);
+  }
+  assert.deepEqual(exploreKnowledge("为什么我不知道想要什么"), []);
+  assert.ok(search("为什么筛选后什么都没了").every((x) => x.d === 3));
+  assert.ok(search("小说").length >= 14);
 });

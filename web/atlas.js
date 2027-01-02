@@ -27,6 +27,28 @@ export function relatedDirections(b) {
 function directionLink(t) {
   return `<a class="direction-link" href="#study/${t.key}"><small>${domains[t.domain]} · ${t.title}</small><strong>${t.topic}</strong><span>${t.ids.map((k) => find(k).name).join(" ＋ ")}</span></a>`;
 }
+// 仅在整句没有给出具体方向时推荐。保留“没想法，想写小说”里的领域线索。
+export function ideaChoices(q, round, preview) {
+  const request = q.replace(/[，。！？、,.!?\s]/g, "");
+  if (
+    !/^(?:为什么)?(?:我(?:也)?(?:还)?)?(?:不知道(?:自己|我)?(?:想要|要|想做|想写|想画|该做|做|写|画)(?:点|些)?什么|没(?:有)?(?:什么)?(?:想法|灵感|思路)|没想好|随便看看|给点灵感)(?:呢|啊|了)?$/.test(
+      request,
+    )
+  )
+    return "";
+  const ideas = Array.from({ length: 3 }, (_, i) => {
+    const d = (round * 3 + i) % domains.length;
+    const list = directions.filter((t) => t.domain === d);
+    const t = list[Math.floor(round / 3) % list.length];
+    const first = find(t.ids[0]);
+    const sample = comparisons[t.key].copy?.[1];
+    const art = sample
+      ? '<span class="snippet">' + escape(sample.slice(0, 11)) + "…</span>"
+      : preview(first);
+    return `<a class="item" href="#study/${t.key}">${art}<div><small>${domains[d]} · ${t.topic}</small><br><b>${t.check}</b></div></a>`;
+  });
+  return `<div class="spread"><h1>哪一个让你好奇？</h1><button data-op="shuffle" class="outline">换一组</button></div><p>点开看两版，挑一个你想试的变化。</p><div class="tiles idea-choices">${ideas.join("")}</div><p class="spacer"><a href="#discover">浏览全部领域 ↗</a></p>`;
+}
 export function searchLinks(q) {
   const hits = exploreKnowledge(q).slice(0, 4);
   return hits.length

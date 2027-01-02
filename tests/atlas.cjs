@@ -19,6 +19,25 @@ module.exports = async function checkAtlas(page, base) {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(base + "#discover");
   await q(".study-prompt").waitFor();
+  await q('.study-prompt [href^="#search/"]').click();
+  await q(".idea-choices").waitFor();
+  const offered = new Set();
+  for (let i = 0; i < 3; i++) {
+    const ids = await q(".idea-choices a").evaluateAll((links) =>
+      links.map((a) => a.hash.split("/")[1]),
+    );
+    assert.equal(ids.length, 3);
+    for (const id of ids)
+      offered.add(directions.find((t) => t.key === id).domain);
+    await fits("idea choices");
+    await op("shuffle");
+  }
+  assert.equal(offered.size, 9);
+  await q(".idea-choices a").first().click();
+  await q(".study").waitFor();
+  await q("#query").fill("我不知道怎么写分手");
+  await q("#query").press("Enter");
+  await q('.knowledge-links [href="#study/porch"]').waitFor();
   for (const b of branches) {
     await page.goto(base + "#tree/" + b.key);
     await q(".knowledge-body").getByText(b.goal, { exact: true }).waitFor();

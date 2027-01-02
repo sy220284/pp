@@ -1367,11 +1367,11 @@ const subjectOf = new Map(
 
 // 场景卡以稳定短码关联主手法、辅助动作和具体对照。作品与语气可独立于题材复用。
 const directionSource = `
-lake|极简风景|一条船和一整片湖|画面干净 有呼吸感 孤独感|p9 p2 p0|给船头留一段水路/把船留作衡量湖面的参照/只让红船跳出冷色水面|取景太紧，先看见船板。|退远让湖面占大头，船成了一个小小的红点。|缩成指甲大小，既能看到船，又能感觉到湖的宽吗？
+lake|极简风景|一条船和一整片湖|画面干净 有呼吸感 孤独感 一条小船|p9 p2 p0|给船头留一段水路/把船留作衡量湖面的参照/只让红船跳出冷色水面|取景太紧，先看见船板。|退远让湖面占大头，船成了一个小小的红点。|缩成指甲大小，既能看到船，又能感觉到湖的宽吗？
 neon|霓虹夜景|入夜后岸边的灯|电影夜色 水面拉丝 流光溢彩|p11 p3 p9|把岸上灯点稳住/保留橙灯和蓝水的对照/给倒影留下向下延伸的空间|快门很短，反光碎成点。|把水面上的碎光连成线，岸边仍清楚。|遮住岸线再看，还能读到水在流动吗？
 garden|柔焦田园|穿过花田看小屋|朦胧梦幻 治愈感 花海写真|p7 p4 p8|贴近花，把焦点交给房子/让花枝只包围画面下缘/保留墙面的浅暖色|前景太抢眼，小屋成了陪衬。|只柔化近处花丛，让视线越过它落到屋顶。|屋檐还清楚，花丛也能辨认吗？
 bell|公平推理|只响过一次的铃|悬疑推理 读者也能破案 反转有依据|n9 n5 n8|让铃在日常开门时响一次/只写守夜人听到的动静/让答案引出下一位嫌疑人|真相靠结尾突然补充的道具。|先让读者听见铃，再让一次沉默成为证据。|揭晓前，读者已经拿到了同一条线索吗？
-porch|克制白描|雨停后最后一次交钥匙|含蓄 留白感 虐心但不煽情|n7 n2 n11|让两人只讨论钥匙/用交接的动作透露犹豫/给两个人不同的说话习惯|旁白把两人的关系和心情一次说完。|不解释关系，只让钥匙在手里多停一秒。|去掉分手两个字，读者还能看出谁不舍吗？
+porch|克制白描|雨停后最后一次交钥匙|含蓄 留白感 虐心但不煽情 分手|n7 n2 n11|让两人只讨论钥匙/用交接的动作透露犹豫/给两个人不同的说话习惯|旁白把两人的关系和心情一次说完。|不解释关系，只让钥匙在手里多停一秒。|去掉分手两个字，读者还能看出谁不舍吗？
 bridge|成长逆袭|学徒的最后一次试桥|爽文 出一口气 靠实力翻盘|n10 n13 n6|用公开标准回应当初的质疑/让主角在撤回和继续之间选/先写清失败会失去什么|临时有人来帮忙，赢得太轻松。|把机会、代价和兑现都交回学徒手里。|胜利是否由主角之前学会的本领带来？
 ride|旅行长镜头|从车窗看傍晚的群山|坐车窗边 移动有层次 公路片|v7 v10 v9|先把近树和远山分开/车启动后平稳加速/接近目的地再收紧画面|近处和远处一起滑动。|树迅速掠过，远山留在视线里。|暂停在同一时刻，前后景相对位置变了吗？
 citrus|图形匹配转场|把落日切进早餐盘|太阳变水果 创意转场 无缝衔接|v8 v2 v10|在切点对齐太阳和橙子的圆心/用同一圆形安排后续揭示/在切换附近减慢运动|橙子在切换后跳到一侧。|两枚圆重合，视线可以留在原处。|来回拖过第三秒，圆心还在同一处吗？
@@ -1380,7 +1380,7 @@ ticket|信息优先布局|周六集合提醒|一眼看到重点 活动卡片 层
 shelf|图片优先布局|旅拍选片台|相册风 看图选片 缩略图网格|u11 u2 u0|在网格里比较构图/用分段切换查看已选项/收藏后保留选中记号|紧凑列表便于读名字，构图却被压扁。|切到网格，选中位置不丢，照片更容易辨认。|换布局后能马上找到原来那张吗？
 progress|透明进度反馈|交付二十张照片|上传进度 明确剩余量 心里有底|u9 u4 u3|用实际完成量计算/预留结果的位置/有失败时指向具体一项|百分比有了，还得自己算剩几张。|在同一进度下补上总张数和剩余量。|无需心算就能说出还差几张吗？
 brew|目标导向配置|早晨的一杯手冲|怕太淡 新手冲咖啡 选择浓淡|b7 b8 b1|先让用户选浓淡/根据杯量显示所需用粉量/把试过的配方留给明天|想喝浓一点，但沿用清淡配方。|保持水量不变，按目标增加粉量。|只改浓淡时，杯量还和原来一致吗？
-parcel|服务追踪|印好的书送到哪里了|查订单 谁在负责 物流追踪|b9 b3 b6|先显示本步的负责人/给出当前队列位置/地址有误时只改地址|看得到步骤数，却不知道在等谁。|同一阶段补出负责人和下一步。|收到一张状态截图就能判断该找谁吗？
+parcel|服务追踪|印好的书送到哪里了|查订单 谁在负责 物流追踪 快递到哪了|b9 b3 b6|先显示本步的负责人/给出当前队列位置/地址有误时只改地址|看得到步骤数，却不知道在等谁。|同一阶段补出负责人和下一步。|收到一张状态截图就能判断该找谁吗？
 trip|多方案决策|半小时内去车站|赶车 快和省怎么选 赶时间|b12 b5 b10|先给出剩余时间/把费用差和时间差同时列出/单独设置出门提醒|便宜的方案赶不上约定。|拿相同的时间预算比较，明确多花的钱能换回几分钟。|时间充裕时还会选同一条路线吗？
 berry|法式日常配色|奶油裙和莓红配件|红帽子 复古甜美 温柔穿搭|f7 f1 f10|在帽子和鞋子之间重复莓红/控制红色只占小面积/中间留出素色裙身|亮色都堆在头顶，视线停在帽子上。|让鞋子也带一点红，把视线带回全身。|拿掉一件配饰，还能找到第二个呼应点吗？
 blue|清爽蓝白搭配|晴天散步的蓝衬衫|夏日清爽 海盐蓝 蓝白层次|f12 f5 f8|用白色内搭隔开深浅蓝/退掉颜色检查明度差/把下摆收在腰线附近|弱化蓝色后，主要靠深浅分层。|适度恢复蓝色，白色间隔仍然清楚。|远看时深蓝、白色和浅蓝能各占一个区域吗？
@@ -1390,8 +1390,8 @@ window|自然借景|把院子带进客厅|自然系 原木风 客厅有绿意|h1
 island|围合式客厅|围坐在一张茶几旁|围坐聊天 客厅聚拢 沙发地毯|h8 h0 h2|让地毯接住两侧座位/给路过的人留出通道/用椅背划出聊天区|示意地毯只托住茶几。|扩大覆盖范围，把座位连成一组。|从入口走到座位是否需要绕开茶几？
 invite|生活化邀请|周六清晨的河边散步|邻居口吻 轻松邀约 不像广告|c10 c7 c12|把时间地点放在前面/用邻居之间的口吻/把第一次参与缩短到一小段路|气氛写得很满，读者却不知道怎么参加。|说清时间、地点和随时能离开的条件。|只读前两句就能决定要不要去吗？
 taste|感官短文案|刚出炉的栗子面包|有食欲 食物特写 闻得到香味|c11 c0 c3|用一个有方向的动作/带出声音或温度/放回真实的早餐场景|只有形容词，很难想象入口的样子。|让声音和温度跟着动作出来。|去掉好吃两个字，还会想掰开尝一口吗？
-delay|坦诚服务通知|一批画册延期寄出|不敷衍 延迟发货 售后安抚|c9 c6 c2|先承认延期/解释已完成和待处理的部分/只留下必要的行动|顾客不知道有没有人跟进。|把下一次回复的时间和责任人写出来。|对方还需要再追问一次什么时候有消息吗？
-chapters|先排序后编号|整理第一、第二和第十章|章节顺序乱 批量排好 章节归档|s3 s0 s6|按章节数字重排/核对重复项的内容/最后再生成连续编号|按字面排列，第十章跑到了第二章前。|把连续数字当作数值，核对首尾两项。|插入第十二章还会排到第二章之前吗？
+delay|坦诚服务通知|一批画册延期寄出|不敷衍 延迟发货 售后安抚 通知太冷冰冰|c9 c6 c2|先承认延期/解释已完成和待处理的部分/只留下必要的行动|顾客不知道有没有人跟进。|把下一次回复的时间和责任人写出来。|对方还需要再追问一次什么时候有消息吗？
+chapters|先排序后编号|整理第一、第二和第十章|章节顺序乱 第10章排在第2章前面 批量排好 章节归档|s3 s0 s6|按章节数字重排/核对重复项的内容/最后再生成连续编号|按字面排列，第十章跑到了第二章前。|把连续数字当作数值，核对首尾两项。|插入第十二章还会排到第二章之前吗？
 names|先预览再修改|统一角色称呼|批量改人名 不要误替换 核对角色|s7 s1 s8|从完整姓名开始试替换/筛出仍含旧称的行/比较改前改后的名单|只匹配一个姓，另一位角色也被改了。|改用完整名字作匹配条件，再逐行核对。|同姓的其他人物还保持原名吗？
 batch|分批交付|五张图分批送审|分小组 逐批审核 整理交付|s12 s9 s11|按每次能看完的数量分批/给每批标出文件类型/隐藏已审项目|五张图挤在同一批，无法分次确认。|每批两张，最后一张独立成组。|把每批的数量加起来，仍是五张吗？
 still|秩序静物|一杯咖啡和四块柑橘|整齐摆拍 桌面有秩序|p14 p12 p3|把果肉切面围在杯子四周/用唯一的深色杯子打破重复/保留橙子和蓝桌布的冷暖对照|先看原图，试着说出视线的路线。|显示辅助线，检查果肉是否把视线围回杯子。|关掉线以后，还能找到画面中心吗？
@@ -1403,7 +1403,7 @@ receipt|可核查计算|核对三笔模拟小票|金额算错 小票对账|s10 s
 mirror|对称风光|湖面另一棵树|镜面感 倒影完整 平静湖水|p6 p1 p10|先把树和倒影都框进来/借逆光勾出枝叶边缘/让树冠在亮处保留完整外形|切掉水面，倒影只剩半截。|退回全景，树影与树冠上下呼应。|把照片翻过来，是否还能认出同一棵树？
 lastpage|倒叙开场|没赶上的那趟车|先看结局 再说原因 开头有疑问|n1 n0 n3|先交代错过列车的结果/让读者先知道车上发生了什么/用短句倒回上车前的选择|从出门讲起，冲突到最后才出现。|先写没上车的后果，再用一件小事改变命运。|第一段留下的疑问，下一段有新的线索吗？
 tunnel|百叶窗转场|从海边小镇切到雪山|一条条展开 翻百叶窗 机械转场|v6 v1 v9|用条带依次揭开雪山/试着把山峰套进重复缩小的边框/最后推向山顶的亮点|条带少，每一块都会挡住很大一片画面。|增加窄条，画面沿斜向连续展开。|同一时刻看，新画面的边缘是大台阶还是细台阶？
-filter|条件可撤回|给朋友订一个靠窗座位|筛选无结果 订座没位置|u12 u3 u10|展示价格和位置条件/指出两者为什么冲突/给出恢复到有结果的入口|预算只有二十元，要求靠窗就没有座位。|保留预算，撤掉靠窗条件，恢复大厅选项。|能看出是哪条要求排除了最后一个选项吗？
+filter|条件可撤回|给朋友订一个靠窗座位|筛选无结果 筛选后没了 订座没位置|u12 u3 u10|展示价格和位置条件/指出两者为什么冲突/给出恢复到有结果的入口|预算只有二十元，要求靠窗就没有座位。|保留预算，撤掉靠窗条件，恢复大厅选项。|能看出是哪条要求排除了最后一个选项吗？
 resume|离线优先流程|路上写的稿子何时交上去|断网写作 联网重试 草稿丢了|b4 b2 b6|离线时先保留待提交稿/允许撤销误操作/联网后只重交失败的那份|离线编辑只代表保存在本机。|联网后明确标出已确认提交的份数。|从回执中能区分留在本机和已经交付吗？
 quiet|低干扰提醒|开会前别打断我|安静模式 分开提醒 减少打扰|b10 b0 b1|把会议与喝水分开/给临时静音一个默认时长/保留用户上次的饮水间隔|两种提醒同时开着。|仅关闭会议提醒，喝水间隔保留不动。|把会议提醒再打开，原先的间隔会改变吗？
 pleats|轻柔百褶|阳光下的裙摆|柔软裙子 褶子立体 轻盈感|f3 f11 f2|先找裙摆上的一明一暗/迈步时观察回落方向/与平整上衣比较反光|先看原来的柔和光线。|适度增加明暗反差，观察褶纹间距。|压暗后还能看到暗侧的纹理吗？
@@ -1434,29 +1434,37 @@ const directions = directionSource
     };
   });
 const findDirection = (key) => directions.find((t) => t.key === key);
+const commonPairs = new Set(
+  "不知道 知道 整个 画面 都是 东西 怎么 为什么 什么 这个 那个 想要 一个 看着 让人 看到 的人 里的 那种 感觉 起来 这种 特别".split(
+    " ",
+  ),
+);
+const knowledgeWords = (t) =>
+  t.title ? [t.title, t.topic, ...t.tags.split(" ")] : [t.name, t.goal];
+
+const normalizeKnowledge = (s) =>
+  s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
+const knowledgeIndex = [...directions, ...branches].map((t) => ({
+  t,
+  words: knowledgeWords(t).map(normalizeKnowledge),
+}));
+
 function exploreKnowledge(q) {
-  const normalize = (s) =>
-    s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
-  const term = normalize(q);
-  if (term.length < 2) return [];
-  return [...directions, ...branches]
-    .map((t) => {
-      const words = (
-        t.title ? [t.title, t.topic, ...t.tags.split(" ")] : [t.name, t.goal]
-      ).map(normalize);
+  const term = normalizeKnowledge(q);
+  if (term.length < 2 || commonPairs.has(term)) return [];
+  const pairs = [
+    ...new Set(
+      Array.from({ length: term.length - 1 }, (_, i) => term.slice(i, i + 2)),
+    ),
+  ].filter((p) => !commonPairs.has(p));
+  return knowledgeIndex
+    .map(({ t, words }) => {
       let score = 0;
       for (const word of words) {
         if (word === term) score += 100;
-        else if (word.includes(term) || term.includes(word))
-          score += word.length;
+        else if (term.includes(word)) score += 10 + word.length;
+        else if (word.includes(term)) score += term.length;
         else if (term.length >= 4) {
-          const pairs = [
-            ...new Set(
-              Array.from({ length: term.length - 1 }, (_, i) =>
-                term.slice(i, i + 2),
-              ),
-            ),
-          ];
           const hits = pairs.filter((p) => word.includes(p)).length;
           if (hits >= 2) score += hits;
         }
@@ -3127,6 +3135,7 @@ function renderStudy(c, id, m, r, t, next) {
 ;
 
 
+
 const domains = [
   "图片",
   "小说",
@@ -3211,11 +3220,6 @@ const clean = (v) => v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
 // 倒排表只在启动时建立。短语仅在字段内部切分，避免把无关词拼成命中。
 const postings = new Map(),
   literal = new Map();
-const commonPairs = new Set(
-  "不知道 知道 整个 画面 都是 东西 怎么 为什么 什么 这个 那个 想要 一个 看着 让人 看到 的人 里的 那种 感觉 起来 这种 特别".split(
-    " ",
-  ),
-);
 const grams = (word, n) =>
   Array.from({ length: Math.max(0, word.length - n + 1) }, (_, i) =>
     word.slice(i, i + n),
@@ -3224,6 +3228,7 @@ for (const x of all) {
   const fields = [
     x.name,
     x.title,
+    ...directions.filter((t) => t.ids[0] === x.id).flatMap(knowledgeWords),
     ...phrases[x.id].split(" "),
     ...x.tags.split(" "),
     x.group,
@@ -3266,18 +3271,25 @@ const search = (q) => {
         );
     }
   }
-  return [...scores]
-    .map(([x, score]) => {
-      const fields = literal.get(x);
-      const boost = fields.includes(key)
-        ? 100
-        : fields.some((word) => word.includes(key))
-          ? 50
-          : 0;
-      return [x, boost + score];
-    })
-    .sort((a, b) => b[1] - a[1])
-    .map((a) => a[0]);
+  return (
+    [...scores]
+      .map(([x, score]) => {
+        const fields = literal.get(x);
+        const boost = fields.includes(key)
+          ? 100
+          : fields.some((word) => word.includes(key))
+            ? 50
+            : 0;
+        return [x, boost + score];
+      })
+      .sort((a, b) => b[1] - a[1])
+      // 长句有明确命中时，去掉仅碰巧重合一两个字的尾部结果。
+      .filter(
+        ([, score], _, ranked) =>
+          key.length <= 3 || score >= Math.min(8, ranked[0][1] * 0.22),
+      )
+      .map((a) => a[0])
+  );
 };
 
 ;
@@ -4081,6 +4093,28 @@ function relatedDirections(b) {
 function directionLink(t) {
   return `<a class="direction-link" href="#study/${t.key}"><small>${domains[t.domain]} · ${t.title}</small><strong>${t.topic}</strong><span>${t.ids.map((k) => find(k).name).join(" ＋ ")}</span></a>`;
 }
+// 仅在整句没有给出具体方向时推荐。保留“没想法，想写小说”里的领域线索。
+function ideaChoices(q, round, preview) {
+  const request = q.replace(/[，。！？、,.!?\s]/g, "");
+  if (
+    !/^(?:为什么)?(?:我(?:也)?(?:还)?)?(?:不知道(?:自己|我)?(?:想要|要|想做|想写|想画|该做|做|写|画)(?:点|些)?什么|没(?:有)?(?:什么)?(?:想法|灵感|思路)|没想好|随便看看|给点灵感)(?:呢|啊|了)?$/.test(
+      request,
+    )
+  )
+    return "";
+  const ideas = Array.from({ length: 3 }, (_, i) => {
+    const d = (round * 3 + i) % domains.length;
+    const list = directions.filter((t) => t.domain === d);
+    const t = list[Math.floor(round / 3) % list.length];
+    const first = find(t.ids[0]);
+    const sample = comparisons[t.key].copy?.[1];
+    const art = sample
+      ? '<span class="snippet">' + escape(sample.slice(0, 11)) + "…</span>"
+      : preview(first);
+    return `<a class="item" href="#study/${t.key}">${art}<div><small>${domains[d]} · ${t.topic}</small><br><b>${t.check}</b></div></a>`;
+  });
+  return `<div class="spread"><h1>哪一个让你好奇？</h1><button data-op="shuffle" class="outline">换一组</button></div><p>点开看两版，挑一个你想试的变化。</p><div class="tiles idea-choices">${ideas.join("")}</div><p class="spacer"><a href="#discover">浏览全部领域 ↗</a></p>`;
+}
 function searchLinks(q) {
   const hits = exploreKnowledge(q).slice(0, 4);
   return hits.length
@@ -4404,7 +4438,7 @@ function home() {
     list.sort((a, b) => score(b) - score(a));
   }
   let offset = (shuffle * (list.length > 10 ? 7 : 1)) % list.length;
-  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
+  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#search/我不知道我要什么">还没想法？先挑一个</a><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
 }
 const trailChoice = new Map();
 function trail(d) {
@@ -4677,6 +4711,8 @@ function render() {
     studio,
     mine,
     search: () => {
+      const choices = ideaChoices(query.value, shuffle, preview);
+      if (choices) return choices;
       const matches = search(query.value),
         links = searchLinks(query.value);
       return (
