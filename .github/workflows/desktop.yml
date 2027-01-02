@@ -43,3 +43,66 @@ jobs:
             release/FindMind-win32-*/
             FindMind-*.tar.gz
           if-no-files-found: error
+
+  publish:
+    name: 发布正式版并核对下载文件
+    needs: desktop
+    if: github.event_name == 'push' && startsWith(github.event.head_commit.message, '发布寻意 v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: FindMind-*
+          path: packages
+      - name: 整理发布文件
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(jq -r .version package.json)"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(git log -1 --format=%s)" == "发布寻意 $tag" ]]
+          test -s "docs/releases/$tag.md"
+          mkdir publish
+          cp offline/FindMind.html publish/
+          win=$(find packages/FindMind-Windows -name FindMind.exe -type f -printf '%h\n')
+          test -f "$win/resources/app/package.json"
+          test "v$(jq -r .version "$win/resources/app/package.json")" = "$tag"
+          case "$(file -b "$win/FindMind.exe")" in
+            *x86-64*) arch=x64 ;;
+            *Aarch64*|*ARM64*|*aarch64*) arch=arm64 ;;
+            *) exit 1 ;;
+          esac
+          archive="$PWD/publish/FindMind-$tag-Windows-$arch.zip"
+          (cd "$win" && zip -qr -1 "$archive" .)
+          unzip -tq "$archive"
+          for os in Linux macOS; do
+            package="packages/FindMind-$os/FindMind-$os.tar.gz"
+            tar -tzf "$package" > contents.txt
+            arch=$(sed -nE 's#^(\./)?FindMind-(darwin|linux)-(x64|arm64)/.*#\3#p' contents.txt | sort -u)
+            [[ "$arch" == x64 || "$arch" == arm64 ]]
+            if [[ "$os" == macOS ]]; then
+              grep -q '/FindMind.app/Contents/MacOS/FindMind$' contents.txt
+            else
+              grep -q "/FindMind-linux-$arch/FindMind$" contents.txt
+            fi
+            mv "$package" "publish/FindMind-$tag-$os-$arch.tar.gz"
+          done
+          (cd publish && sha256sum FindMind* > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: 全部文件上传后公开版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" publish/* --draft --target "$GITHUB_SHA" \
+            --title "寻意 $TAG · 九领域知识树与同题对照" --notes-file "docs/releases/$TAG.md"
+          gh release view "$TAG" --json assets --jq '.assets[].name' | sort > uploaded.txt
+          ls -1 publish | sort | diff - uploaded.txt
+          gh release edit "$TAG" --draft=false --latest
+          gh release view "$TAG" --json url,isDraft,assets --jq '{url,isDraft,assets:[.assets[]|{name,size}]}'

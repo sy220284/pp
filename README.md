@@ -6,6 +6,8 @@
 
 ## 怎么用
 
+- **正式版下载**　[GitHub Releases](https://github.com/sy220284/pp/releases/latest) 提供 Windows、macOS、Linux 未签名解压包和独立 HTML。按文件名选择系统和架构。
+
 - **直接体验**　下载 [FindMind.html](https://github.com/sy220284/pp/raw/refs/heads/main/offline/FindMind.html)，保存后用现代浏览器打开。所有案例和图片都内嵌，断网可用。部分手机文件预览器无法执行脚本。换设备、路径或浏览器前，在「我的 → 数据与偏好」导出备份。
 - **桌面工作台**　安装 Node.js 24，执行 `npm ci` 和 `npm run desktop`。用侧栏管理项目、导入素材和登录 Codex。执行 `npm run desktop:pack` 生成当前平台应用目录，复制时保留整个目录。详见[启动和数据迁移说明](docs/desktop.md)。
 - **本机网页**　执行 `npm start`，访问 [本机工作台](http://127.0.0.1:4170)。网页不需要安装依赖。执行 `npm run build` 可重新生成 dist/FindMind.html。
