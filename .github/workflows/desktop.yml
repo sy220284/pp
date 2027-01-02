@@ -1,0 +1,45 @@
+name: 桌面端构建和验收
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['web/**','desktop/**','tests/**','package*.json','build.mjs','.github/workflows/desktop.yml']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run desktop:pack
+      - name: 运行桌面端回归
+        if: runner.os == 'Linux'
+        run: xvfb-run -a node tests/desktop.cjs
+        env:
+          PP_TEST_NO_SANDBOX: '1'
+          PP_PACKAGED: ${{ github.workspace }}/release/FindMind-linux-x64/FindMind
+      - if: runner.os == 'Linux'
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:ui
+          cmp dist/FindMind.html offline/FindMind.html
+      - if: runner.os != 'Windows'
+        run: tar -czf FindMind-${{ runner.os }}.tar.gz -C release .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FindMind-${{ runner.os }}
+          path: |
+            release/FindMind-win32-*/
+            FindMind-*.tar.gz
+          if-no-files-found: error
