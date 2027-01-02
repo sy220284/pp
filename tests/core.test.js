@@ -97,8 +97,11 @@ async function launch(s, t) {
   });
   return "http://127.0.0.1:" + s.address().port;
 }
-test("网页仅开放静态资源",async t=>{
-const u=await launch(server(),t)
-assert.equal((await fetch(u+'/api/generate',{method:'POST'})).status,405)
-assert.equal((await fetch(u+'/server.mjs')).status,404)
-})
+test("网页仅开放静态资源", async (t) => {
+  const u = await launch(server(), t);
+  assert.equal(
+    (await fetch(u + "/api/generate", { method: "POST" })).status,
+    405,
+  );
+  assert.equal((await fetch(u + "/server.mjs")).status, 404);
+});

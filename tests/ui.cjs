@@ -38,7 +38,7 @@ const { readFile } = require("node:fs/promises");
     for (let width of [360, 820, 1366]) {
       await p.setViewportSize({ width, height: 800 });
       await path("discover");
-      assert.equal(await loc(".tile").count(), 30);
+      assert.equal(await loc(".tile").count(), all.length);
       await fits("home");
       for (let key of ["wiki", "lab", "studio", "mine"]) {
         await path(key);
@@ -80,7 +80,7 @@ const { readFile } = require("node:fs/promises");
         await op("reset");
       }
     }
-    console.log("30 个案例交互");
+    console.log(all.length, "个案例交互");
     await path("wiki");
     for (let i = 0; i < 4; i++) {
       await loc("[data-op=tab]").nth(i).click();
@@ -93,7 +93,9 @@ const { readFile } = require("node:fs/promises");
     await op("generate");
     assert.match(await loc("#draft").inputValue(), /初雪/);
     await op("ai");
-    await loc("#notice").getByText(/桌面版/).waitFor()
+    await loc("#notice")
+      .getByText(/桌面版/)
+      .waitFor();
     await op("version");
     await op("restore");
     await loc("#topic").fill("暮色");
@@ -121,9 +123,35 @@ const { readFile } = require("node:fs/promises");
     });
     await op("import");
     console.log("生成、模型降级、分支与备份");
+    await path("wiki");
+    await loc("[data-op=tab]").first().click();
+    const { trails } = await import("../web/trails.js");
+    for (const [i, t] of trails.entries()) {
+      await loc("[data-op=wd]").nth(i).click();
+      await loc(".lesson").getByText(t.title).waitFor();
+      await fits(t.title);
+      await op("trail");
+      await op("begin");
+      assert.equal(await loc("#topic").inputValue(), t.topic);
+      assert.equal(await loc("[data-progress]").count(), 4);
+      await loc('[data-progress="2"]').check();
+      await p.reload();
+      assert.ok(await loc('[data-progress="2"]').isChecked());
+      await op("generate");
+      assert.ok((await loc("#draft").inputValue()).includes(t.check));
+      await path("wiki");
+    }
+    console.log("九条练习与进度恢复");
+    await loc("[data-op=wd]").nth(1).click();
+    await op("trail");
+    await op("begin");
+    await loc('[data-progress="0"]').check();
+    await p.reload();
+    assert.ok(await loc('[data-progress="0"]').isChecked());
+    assert.equal(await loc("[data-op=lock]").count(), 3);
     await loc("#query").fill("走过");
     await loc("#query").press("Enter");
-    await loc(".tile a").first().click();
+    await loc('.tile a[href="#case/v0"]').click();
     await op("like");
     await loc("[data-op=record]").waitFor();
     let video = p.waitForEvent("download", { timeout: 12000 });
@@ -135,12 +163,22 @@ const { readFile } = require("node:fs/promises");
       await p.waitForFunction(
         () => document.querySelector("#media").firstChild,
       );
-      await p.waitForTimeout(350);
+      await loc("#evidence")
+        .getByText(/已完成取样/)
+        .waitFor({ timeout: 15000 });
       await op("inspect");
       await loc("#evidence")
         .getByText(new RegExp("取样 " + n + " 帧"))
         .waitFor();
     };
+    await loc("#file").setInputFiles({
+      name: "broken.webp",
+      mimeType: "image/webp",
+      buffer: Buffer.from("broken"),
+    });
+    await loc("#evidence")
+      .getByText(/无法解码/)
+      .waitFor();
     await check("web/assets/2.webp", 1);
     await check(
       {
@@ -160,11 +198,17 @@ const { readFile } = require("node:fs/promises");
     ).href;
     await p.goto(offline);
     await loc(".tile").first().waitFor();
-    assert.equal(await loc(".tile").count(), 30);
+    assert.equal(await loc(".tile").count(), all.length);
     assert.ok(
-      await loc(".cover img").evaluateAll(
-        (imgs) => imgs.length > 0 && imgs.every((i) => i.naturalWidth > 0),
-      ),
+      await loc(".cover img").evaluateAll(async (imgs) => {
+        await Promise.all(
+          imgs.map((i) => {
+            i.loading = "eager";
+            return i.decode();
+          }),
+        );
+        return imgs.length > 0 && imgs.every((i) => i.naturalWidth > 0);
+      }),
     );
     await loc(".tile a").first().click();
     await op("use");

@@ -30,6 +30,8 @@ const assert = require("node:assert/strict");
     p.setDefaultTimeout(18000);
     await p.getByText("Codex · 未登录").waitFor();
     await p.locator(".tile").first().waitFor();
+    const { all } = await import("../web/catalog.js");
+    assert.equal(await p.locator(".tile").count(), all.length);
     assert.equal(await p.evaluate(() => typeof window.require), "undefined");
     let old = await p.locator("select").first().inputValue();
     await p.locator("[data-op=like]").first().click();
@@ -50,7 +52,7 @@ const assert = require("node:assert/strict");
     await p.getByText("导入图片或短片").click();
     await p.getByText("1.webp").click();
     await p.locator("#media img").waitFor();
-    await p.getByText("本机分析").click();
+    await p.getByRole("button", { name: "本机分析", exact: true }).click();
     await p.getByText(/取样 1 帧/).waitFor();
     await p.keyboard.press("Escape");
     if (process.env.PP_SCREEN)

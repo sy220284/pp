@@ -1,3 +1,5 @@
+import { phrases } from "./phrases.js";
+import { extra, batch } from "./collection.js";
 export const domains = [
   "图片",
   "小说",
@@ -73,24 +75,45 @@ export const all = source
       d: "pnvubfhcs".indexOf(id[0]),
     };
   });
-export const find = (id) => all.find((x) => x.id === id);
+all.push(...batch);
+
+const lookup = new Map(all.map((x) => [x.id, x]));
+export const find = (id) => lookup.get(id);
 export const same = (x) => all.filter((t) => t.d === x.d && t.id !== x.id);
+const clean = (v) => v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
+const indexed = all.map((x) => ({
+  x,
+  fields: [
+    x.name,
+    x.title,
+    ...phrases[x.id].split(" "),
+    ...x.tags.split(" "),
+    x.group,
+    domains[x.d],
+    x.why,
+  ].map(clean),
+}));
 export const search = (q) => {
-  const clean = (v) => v.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, "");
   let key = clean(q);
   if (!key) return all;
-  const pairs =
-    key.length > 1 ? [...key].slice(1).map((v, i) => key[i] + v) : [key];
-  return all
-    .map((x) => {
-      let words = clean(
-        [x.title, x.name, x.group, x.tags, domains[x.d], x.why].join(" "),
-      );
-      return [
-        x,
-        Number(words.includes(key)) * 50 +
-          pairs.filter((p) => words.includes(p)).length,
-      ];
+  let pairs = [
+    ...new Set(
+      key.length > 1
+        ? [...key].slice(1).map((_, i) => key.slice(i, i + 2))
+        : [key],
+    ),
+  ];
+  return indexed
+    .map(({ x, fields }) => {
+      const matches = pairs.filter((p) =>
+        fields.some((word) => word.includes(p)),
+      ).length;
+      const direct = fields.some((word) => word === key)
+        ? 100
+        : fields.some((word) => word.includes(key))
+          ? 50
+          : 0;
+      return [x, direct + matches];
     })
     .filter((a) => a[1] > 0)
     .sort((a, b) => b[1] - a[1])

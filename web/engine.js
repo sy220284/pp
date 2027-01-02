@@ -1,3 +1,4 @@
+import { currentTrail } from "./trails.js";
 import { recipe } from "./recipes.js";
 import { all, find, domains, steps, search } from "./catalog.js";
 import { example, read, processText, params } from "./lab.js";
@@ -35,6 +36,10 @@ export function valid(db) {
       arr(w.locks, 4) &&
       w.locks.every((k) => w.chain.includes(k)) &&
       [0, 1, 2, 3].includes(w.mode) &&
+      (w.done === undefined ||
+        (Array.isArray(w.done) &&
+          w.done.length <= 4 &&
+          w.done.every((d) => typeof d === "boolean" || d === null))) &&
       [0, 1, 2].includes(w.angle) &&
       [w.topic, w.keep, w.avoid, w.parent, w.draft].every(str) &&
       w.states &&
@@ -74,6 +79,7 @@ export function valid(db) {
   );
 }
 export function changeChain(w, kind) {
+  let before = w.chain.join();
   let pool = all.filter((x) => !w.chain.includes(x.id));
   if (!w.chain.length) w.chain = ["v0"];
   w.chain = w.chain.map((k) => {
@@ -84,6 +90,7 @@ export function changeChain(w, kind) {
     pool = pool.filter((x) => x !== pick);
     return pick.id;
   });
+  if (before !== w.chain.join()) w.done = [];
   for (let k of w.chain) w.states[k] ??= example(k);
 }
 export function observations(text) {
@@ -210,6 +217,7 @@ function aName(w) {
     .join("、");
 }
 export function brief(w) {
+  const lesson = currentTrail(w);
   const x = find(w.chain[0]),
     s = w.states[x.id],
     k = concepts(w)[w.angle];
@@ -240,6 +248,12 @@ export function brief(w) {
     k.body,
     "主手法 · " + x.name + "。" + x.why + "。",
     "制作步骤 · " + recipe(x.id).make,
+    lesson &&
+      lesson.actions
+        .map(
+          (task, i) => i + 1 + ". " + task + " · " + recipe(lesson.ids[i]).make,
+        )
+        .join("\n"),
     ...w.chain.slice(1).map((id) => {
       let y = find(id);
       return (
@@ -271,7 +285,7 @@ export function brief(w) {
     w.keep && "保留 · " + w.keep,
     w.avoid && "避开 · " + w.avoid,
     sample + "\n" + (typeof specific === "function" ? specific() : specific),
-    "验收 · " + steps[x.d][3] + " 注意" + x.risk + "。",
+    "验收 · " + (lesson?.check || steps[x.d][3]) + " 注意" + x.risk + "。",
   ]
     .filter(Boolean)
     .join("\n\n");

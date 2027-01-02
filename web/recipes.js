@@ -1,3 +1,4 @@
+import { extra, batch } from "./collection.js";
 // 场景、制作动作、迁移实验。模型和本地创作共用同一套解释。
 const recipes = {
   p0: [
@@ -152,6 +153,7 @@ const recipes = {
   ],
 };
 export function recipe(id) {
+  if (extra[id]) return extra[id];
   let [usage, make, transfer] = recipes[id];
   return { usage, make, transfer };
 }

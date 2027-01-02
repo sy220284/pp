@@ -1,3 +1,4 @@
+import { trails, currentTrail } from "./trails.js";
 import { recipe } from "./recipes.js";
 import { all, domains, find, steps, same, search } from "./catalog.js";
 import {
@@ -44,10 +45,21 @@ const icon = (k) =>
   `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
 $("#lens").innerHTML = icon("search");
 $("#recognize").insertAdjacentHTML("afterbegin", icon("camera"));
-const storage=window.studio?{
-getItem(){let record=window.studio.load();if(record===false)throw Error();return record},
-setItem(_,record){if(!window.studio.save(record))throw Error()}
-}:localStorage
+const storage = window.studio
+  ? {
+      getItem() {
+        let record = window.studio.load();
+        if (record === false) throw Error();
+        return record;
+      },
+      setItem(_, record) {
+        if (!window.studio.save(record)) throw Error();
+      },
+    }
+  : {
+      getItem: (k) => window.localStorage.getItem(k),
+      setItem: (k, v) => window.localStorage.setItem(k, v),
+    };
 let db = initial(),
   timer,
   writeOK = true;
@@ -113,6 +125,7 @@ function add(k) {
       toast("已选满四种，请先移除一个");
       return false;
     }
+    w.done = [];
     w.chain.push(k);
   }
   w.states[k] ??= example(k);
@@ -122,11 +135,28 @@ function add(k) {
 function like(t) {
   return `<button class="save ${db.likes.includes(t.id) ? "active" : ""}" aria-label="收藏${t.name}" aria-pressed="${db.likes.includes(t.id)}" data-op="like" data-val="${t.id}">${icon("save")}</button>`;
 }
+function preview(t) {
+  if (t.d === 2)
+    return (
+      '<canvas data-film="' +
+      t.id +
+      '" width="200" height="200" aria-label="' +
+      t.name +
+      '"></canvas>'
+    );
+  if ([1, 7].includes(t.d))
+    return (
+      '<span class="snippet">' + e(read(t.id, 55).slice(0, 14)) + "…</span>"
+    );
+  if ([3, 4, 8].includes(t.d))
+    return '<span class="snippet protoIcon">' + t.name + "</span>";
+  return '<img loading="lazy" src="' + picture(t.img) + '" alt="">';
+}
 function mini(t) {
-  return `<a class="item" href="#case/${t.id}"><img src="${picture(t.img)}" alt=""><div><b>${t.title}</b><br><small>${domains[t.d]} · ${t.name}</small></div></a>`;
+  return `<a class="item" href="#case/${t.id}">${preview(t)}<div><b>${t.title}</b><br><small>${domains[t.d]} · ${t.name}</small></div></a>`;
 }
 function card(t, i) {
-  let art = `<img src="${picture(t.img)}" class="${t.d === 5 ? "fit" : ""}" alt="">`,
+  let art = `<img loading="lazy" src="${picture(t.img)}" class="${t.d === 5 ? "fit" : ""}" alt="">`,
     bg = "#f2f1eb";
   if (t.d === 2)
     art = `<canvas data-film="${t.id}" width="400" height="400"></canvas><span class="play">▶ 动态样片</span>`;
@@ -134,9 +164,9 @@ function card(t, i) {
     bg = t.d === 1 ? "#f7f1e6" : "#e0eee6";
     art = `<div class="paper"><i>“</i>${read(t.id, 55)}</div>`;
   }
-  if ([3, 8].includes(t.d)) {
+  if ([3, 8].includes(t.d) || (t.d === 4 && t.sample)) {
     bg = t.d === 3 ? "#e5dfff" : "#d9e8ff";
-    art = `<div class="mock">${{ u0: "夏日阅读清单", u1: "每日推荐", u2: "正在读 · 已读完", s0: "小满　阿望　小满", s1: "查找「海」", s2: "IMG_992.jpg" }[t.id]}<b>${{ u0: "♥ 已收藏", u1: "展开更多设置", u2: "海边的车站 32%", s0: "小满　阿望", s1: "山海来信", s2: "夏日-001.jpg" }[t.id]}</b></div>`;
+    art = `<div class="mock">${{ u0: "夏日阅读清单", u1: "每日推荐", u2: "正在读 · 已读完", s0: "小满　阿望　小满", s1: "查找「海」", s2: "IMG_992.jpg" }[t.id] || (t.d !== 8 ? t.sample[0] : example(t.id).input)}<b>${{ u0: "♥ 已收藏", u1: "展开更多设置", u2: "海边的车站 32%", s0: "小满　阿望", s1: "山海来信", s2: "夏日-001.jpg" }[t.id] || (t.d !== 8 ? t.sample[1] : processText(t.id, example(t.id).input, "").join(" · "))}</b></div>`;
   }
   return `<div class="tile"><a href="#case/${t.id}"><div class="cover" style="--ar:${t.d === 5 ? 1 : [0.87, 1.14, 0.93, 1.08][i % 4]};background:${bg}">${art}</div><h3>${t.title}</h3><small>${domains[t.d]} · ${t.group}</small></a>${like(t)}</div>`;
 }
@@ -160,7 +190,10 @@ function wall(list) {
   if (!list.length) return empty("没有匹配的案例，试试更短的词");
   return `<div class="wall">${Array.from({ length: col }, (_, i) => `<div class="col">${list.map((t, j) => (j % col === i ? card(t, j) : "")).join("")}</div>`).join("")}</div>`;
 }
-const order = "p3 v0 n2 h1 f1 u0 p0 b1 p1 s2 v1 h2 n1 p2 c1 f0 v2".split(" ");
+const order =
+  "p3 v3 n7 h3 f3 u0 p0 b1 p1 s2 v1 h2 n1 p2 c1 f0 v2 p5 v5 n6 h4 c4 s3 p6 u3 v0".split(
+    " ",
+  );
 function home() {
   let list = [...new Set([...order.map(find), ...all])];
   if (domain >= 0) list = list.filter((t) => t.d === domain);
@@ -173,13 +206,19 @@ function home() {
   let offset = (shuffle * (list.length > 10 ? 7 : 1)) % list.length;
   return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
 }
+function trail(d) {
+  const l = trails[d];
+  return `<section class="lesson"><div class="spread"><div><span class="badge">跟做一次 · ${domains[d]}</span><h2>${l.title}</h2></div>${button("带进工作台", "trail", d, "primary")}</div>
+ <div class="tiles">${l.ids.map((k, i) => `<div><b>${i + 1}. ${l.actions[i]}</b>${mini(find(k))}</div>`).join("")}</div>
+ <p>做完看一眼 · ${l.check}</p></section>`;
+}
 function wiki() {
   let list = all.filter((t) => t.d === wd),
     center = list.find((t) => t.id === branch) || list[0],
     other = find(center.link);
   let group = [...new Set(list.map((t) => t.group))];
   let views = [
-    () => wall(list),
+    () => trail(wd) + wall(list),
     () =>
       group
         .map(
@@ -191,7 +230,7 @@ function wiki() {
         )
         .join(""),
     () =>
-      `<div class="wrap">${list.map((t) => button(t.name, "center", t.id, center === t ? "active" : "")).join("")}</div><div class="graph spacer">${[same(center)[0], center, other].map((t, i) => `<a class="node" href="#case/${t.id}"><img src="${picture(t.img)}" alt=""><span>${["同域对照", "当前手法", "跨域联想"][i]} · ${domains[t.d]}</span><b>${t.name}</b><p>${t.why}</p></a>`).join("<span>关联</span>")}</div>${button("沿「" + other.name + "」继续探索", "center", other.id)}`,
+      `<div class="wrap">${list.map((t) => button(t.name, "center", t.id, center === t ? "active" : "")).join("")}</div><div class="graph spacer">${[same(center)[0], center, other].map((t, i) => `<a class="node" href="#case/${t.id}">${preview(t)}<span>${["同域对照", "当前手法", "跨域联想"][i]} · ${domains[t.d]}</span><b>${t.name}</b><p>${t.why}</p></a>`).join("<span>关联</span>")}</div>${button("沿「" + other.name + "」继续探索", "center", other.id)}`,
     () =>
       steps[wd]
         .map(
@@ -212,7 +251,7 @@ function stage(t, s) {
     return `<blockquote>${read(t.id, s.v)}</blockquote>`;
   if ([3, 4].includes(t.d)) return prototype(t, s);
   if (t.d === 8)
-    return `<div class="console">${t.id !== "s0" ? `<label>${t.id === "s1" ? "关键词" : "文件名前缀"}<input id="q" maxlength="90" value="${e(s.q)}"></label>` : ""}<label>每行一项 · 仅处理文本<textarea id="input" maxlength="8000">${e(s.input)}</textarea></label><pre id="result">${e(processText(t.id, s.input, s.q).join("\n") || "没有结果")}</pre>${button("导出结果", "out")}</div>`;
+    return `<div class="console">${["s1", "s2"].includes(t.id) ? `<label>${t.id === "s1" ? "关键词" : "文件名前缀"}<input id="q" maxlength="90" value="${e(s.q)}"></label>` : ""}<label>每行一项 · 仅处理文本<textarea id="input" maxlength="8000">${e(s.input)}</textarea></label><pre id="result">${e(processText(t.id, s.input, s.q).join("\n") || "没有结果")}</pre>${button("导出结果", "out")}</div>`;
   return `<canvas width="640" height="640" aria-label="${t.title}"></canvas>`;
 }
 function current() {
@@ -221,7 +260,7 @@ function current() {
 function draw() {
   let c = $(".stage canvas"),
     s = current();
-  if (c && s) paint(c, x, original ? 0 : s.v, original ? 0 : s.time / 100);
+  if (c && s) paint(c, x, original ? 0 : s.v, s.time / 100);
 }
 function animate(now) {
   let dt = Math.min(100, now - last);
@@ -254,7 +293,9 @@ function startFrames() {
   playing = [...document.querySelectorAll("[data-film]")];
   if (playing.length || route === "lab") {
     preload(5);
-    all.forEach((t) => preload(t.img));
+    const imgs = new Set(playing.map((c) => find(c.dataset.film).img));
+    imgs.add(5);
+    for (let img of imgs) preload(img);
     draw();
     let c = $(".stage canvas");
     if (c) {
@@ -283,16 +324,20 @@ function lab() {
     : "";
   return `<div class="spread">${a("返回" + (oldRoute.startsWith("studio") ? "创作" : "列表"), oldRoute || "discover")}<div class="wrap">${button(db.likes.includes(id) ? "已收藏" : "收藏", "like", id)}${button("用这个创作", "use", id, "primary")}</div></div>
 <div class="split"><div><div class="stage">${stage(x, original && text ? { ...s, v: 0 } : s)}</div>${filmstrip}${control}
-<div class="wrap">${art || text ? button(original ? "看调整后" : "看原始状态", "original") : ""}${button("复位", "reset")}${art ? button("放大", "zoom") : ""}${art ? button("保存画面", "still") : ""}${film ? button("录制一轮", "record") : ""}</div>
-<p class="muted">${["同图处理演示，亮度变化模拟曝光。", "同一场景的三种原创写法。", "原创程序动画 · 一轮 6 秒，可拖动时间轴。", "可操作的界面模型。", "模拟任务，不会执行真实设备操作。", "穿搭参考图 · 放大或调色，非虚拟试衣。", id === "h1" ? "照片局部压暗示意。" : "平面图示意 · 棕色为家具，绿色为通道。", "拖动切换三个文案版本。", "本机运行，不修改任何真实文件。"][x.d]}</p></div>
+<div class="wrap">${art || text ? button(original ? "看调整后" : film ? "同帧对比" : "看原始状态", "original") : ""}${button("复位", "reset")}${art ? button("放大", "zoom") : ""}${art ? button("保存画面", "still") : ""}${film ? button("录制一轮", "record") : ""}</div>
+<p class="muted">${["同图处理演示，亮度变化模拟曝光。", "同一场景的三种原创写法。", "原创程序动画 · 一轮 6 秒，可拖动时间轴。", "可操作的界面模型。", "模拟任务，不会执行真实设备操作。", "穿搭参考图 · 放大或调色，非虚拟试衣。", ["h0", "h2"].includes(id) ? "平面图示意 · 棕色为家具，绿色为通道。" : "照片与布局、光照示意，以现场尺寸和光线为准。", "拖动切换三个文案版本。", "本机运行，不修改任何真实文件。"][x.d]}</p></div>
 <div class="detail"><div class="badge">${domains[x.d]} / ${x.group}</div><h1>${x.title}</h1><h2>这叫「${x.name}」</h2><p>${x.why}。</p><p class="muted">适合用在${recipe(id).usage}</p><h2>怎么做出来？</h2><p>${recipe(id).make}</p><div class="panel spacer"><b>亲手试一试</b><p>${x.how}。</p><p class="callout">容易踩坑 · ${x.risk}。</p></div>
 <div class="wrap">${button("加入组合", "join", id)}${button("换个例子", "next")}${a("查看关系", "wiki/" + id)}</div>
-<h2>同类手法</h2><div class="compact">${same(x).map(mini).join("")}</div>
+<h2>同类手法</h2><div class="compact">${same(x)
+    .sort((a, b) => Number(b.group === x.group) - Number(a.group === x.group))
+    .map(mini)
+    .join("")}</div>
 <h2>换个题材试一试</h2><p>${recipe(id).transfer}。</p>${mini(find(x.link))}<p>${find(x.link).why}。</p>${button("组合这两种手法", "pair", id, "active")}</div></div>`;
 }
 
 const modes = ["自由探索", "引导创作", "参考创作", "自主创作"];
 function studio() {
+  const lesson = currentTrail(w);
   let t = find(w.chain[0]),
     tips = [
       "挑感兴趣的手法，或者随机组合一次。",
@@ -310,7 +355,7 @@ ${
       domains.map((l, i) => button(l, "seed", i, "step")).join("") +
       "</div>"
     : `<h2>${domains[t.d]} · ${w.chain.length} / 4</h2>
-${w.mode === 1 ? steps[t.d].map((v, i) => `<label><input type="checkbox"> ${i + 1}. ${v}</label>`).join("") : ""}
+${w.mode === 1 ? (lesson ? [...lesson.actions, lesson.check] : steps[t.d]).map((v, i) => `<label><input type="checkbox" data-progress="${i}" ${w.done?.[i] ? "checked" : ""}> ${i + 1}. ${v}</label>`).join("") : ""}
 ${w.chain.map((k, i) => `<div class="panel spacer"><div class="spread"><b>${i ? "借鉴" : "主手法"} · ${find(k).name}</b><div class="wrap">${button(w.locks.includes(k) ? "解锁" : "锁定", "lock", k, w.locks.includes(k) ? "active" : "")}${w.locks.includes(k) ? "" : button("移除", "remove", k)}</div></div><p>${find(k).why}</p>${a("查看与调整", "case/" + k, "outline")}</div>`).join("")}
 ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余方法放到细节，避免争抢注意。</p>' : ""}
 <label>希望保留<input id="keep" maxlength="240" value="${e(w.keep)}"></label><label>想避开<input id="avoid" maxlength="240" value="${e(w.avoid)}"></label>`
@@ -324,6 +369,19 @@ ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余�
 <p class="muted">本地生成创作说明和演示参考。Codex 可按方案生成文本，视觉样例在实验室查看。</p>`
       : mini(find("v0")) + mini(find("n0")) + mini(find("u0"))
   }</section></div>`;
+}
+function beginTrail(t) {
+  let states = w.states;
+  db.work = w = {
+    ...fresh(),
+    mode: 1,
+    topic: t.topic,
+    chain: [...t.ids],
+    states,
+  };
+  w.chain.forEach((k) => (w.states[k] ??= example(k)));
+  save();
+  go("studio");
 }
 function angles() {
   return concepts(w)
@@ -449,11 +507,21 @@ function clearMedia() {
   reading = false;
   runId++;
 }
-dlg.addEventListener("close", ()=>{if($("#answer")?.querySelector("button")?.textContent==="停止生成")window.studio?.cancel();clearMedia()})
-window.addEventListener("importAsset",e=>{reference();inspectFile(e.detail)})
+dlg.addEventListener("close", () => {
+  if ($("#answer")?.querySelector("button")?.textContent === "停止生成")
+    window.studio?.cancel();
+  clearMedia();
+});
+window.addEventListener("importAsset", (e) => {
+  reference();
+  inspectFile(e.detail);
+});
 async function inspectFile(file) {
   clearMedia();
   let seq = runId;
+  dlg
+    .querySelectorAll('[data-op="inspect"],[data-op="vision"]')
+    .forEach((el) => (el.disabled = false));
   $("#media").innerHTML = "";
   $("#evidence").textContent = "";
   if (!file) return;
@@ -470,6 +538,11 @@ async function inspectFile(file) {
     return toast("请选择支持的图片或短视频，且不超过 32 MB");
   let v = file.type.startsWith("video"),
     m = document.createElement(v ? "video" : "img");
+  const controls = [
+    ...dlg.querySelectorAll('[data-op="inspect"],[data-op="vision"]'),
+  ];
+  controls.forEach((el) => (el.disabled = true));
+  $("#evidence").textContent = "正在解码和取样…";
   reading = true;
   try {
     let wait = (event) =>
@@ -497,6 +570,14 @@ async function inspectFile(file) {
     let cv = document.createElement("canvas");
     cv.width = cv.height = 64;
     let c = cv.getContext("2d", { willReadFrequently: true });
+    if (v && !Number.isFinite(m.duration)) {
+      const seek = wait("seeked");
+      m.currentTime = 1e7;
+      await seek;
+      if (seq !== runId) return;
+    }
+    if (v && (!Number.isFinite(m.duration) || m.duration <= 0))
+      throw Error("无有效时长");
     for (let p of v ? [0.1, 0.5, 0.9] : [0]) {
       if (v) {
         let done = wait("seeked");
@@ -514,7 +595,13 @@ async function inspectFile(file) {
       toast("无法解码，请更换文件");
     }
   } finally {
-    if (seq === runId) reading = false;
+    if (seq === runId) {
+      reading = false;
+      controls.forEach((el) => (el.disabled = false));
+      $("#evidence").textContent = samples.length
+        ? "已完成取样，点击本机分析查看依据。"
+        : "无法解码，请更换文件。";
+    }
   }
 }
 function inspect() {
@@ -556,13 +643,21 @@ async function send(el) {
   el.disabled = true;
   target.textContent = "正在请求…";
   try {
-    const progress=document.createElement("pre")
-    target.replaceChildren(progress)
-    const stop=document.createElement("button");stop.textContent="停止生成"
-    target.prepend(stop);stop.onclick=()=>window.studio.cancel()
-    const off=window.studio.stream(delta=>{progress.textContent+=delta})
-    let result
-    try { result=await window.studio.run(payload) } finally{off()}
+    const progress = document.createElement("pre");
+    target.replaceChildren(progress);
+    const stop = document.createElement("button");
+    stop.textContent = "停止生成";
+    target.prepend(stop);
+    stop.onclick = () => window.studio.cancel();
+    const off = window.studio.stream((delta) => {
+      progress.textContent += delta;
+    });
+    let result;
+    try {
+      result = await window.studio.run(payload);
+    } finally {
+      off();
+    }
     target.innerHTML =
       "<pre>" +
       e(result.text) +
@@ -696,7 +791,7 @@ document.addEventListener("click", async (ev) => {
       break;
     case "original":
       original = !original;
-      if (x.d === 2) paused = original;
+      if (x.d === 2) paused = true;
       render();
       return;
     case "reset":
@@ -731,6 +826,21 @@ document.addEventListener("click", async (ev) => {
       return go("studio");
     case "join":
       if (add(k)) toast("已加入工作台 · " + w.chain.length + "/4");
+      return;
+    case "trail": {
+      const t = trails[+k];
+      if (w.chain.length || w.draft || w.topic)
+        return modal(
+          "切换到跟做练习",
+          "<p>这次练习会替换当前工作台的选择和草稿，已保存的版本不会改变。请先保存想保留的草稿。</p>" +
+            button("开始练习", "begin", k, "primary"),
+        );
+      beginTrail(t);
+      return;
+    }
+    case "begin":
+      dlg.close();
+      beginTrail(trails[+k]);
       return;
     case "guided":
       w.mode = 1;
@@ -776,6 +886,7 @@ document.addEventListener("click", async (ev) => {
       w.locks = toggle(w.locks, k);
       break;
     case "remove":
+      w.done = [];
       w.chain = w.chain.filter((t) => t !== k);
       break;
     case "random":
@@ -870,6 +981,12 @@ document.addEventListener("click", async (ev) => {
 });
 document.addEventListener("input", (ev) => {
   let { id: key, value, files } = ev.target;
+  if (ev.target.dataset.progress != null) {
+    if (!Array.isArray(w.done)) w.done = [];
+    w.done[+ev.target.dataset.progress] = ev.target.checked;
+    save();
+    return;
+  }
   if (["draft", "topic", "keep", "avoid"].includes(key)) {
     w[key] = value;
     if (key === "topic" && $("#angles")) $("#angles").innerHTML = angles();
@@ -889,7 +1006,7 @@ document.addEventListener("input", (ev) => {
     s[key] = +value;
     original = false;
     let b = $("[data-op=original]");
-    if (b) b.textContent = "看原始状态";
+    if (b) b.textContent = x.d === 2 ? "同帧对比" : "看原始状态";
     if (key === "time") {
       paused = true;
       $("[data-op=play]").textContent = "播放";

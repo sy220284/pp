@@ -718,14 +718,130 @@ button span {
     transition: none !important;
   }
 }
-.desktop aside{width:229px;overflow-y:auto;padding:18px}
-.desktop .page{margin-left:229px}
-.desktop nav{margin-top:22px;gap:3px}
-.desktop nav a{padding:9px 15px}
-.desktop .sidefoot{display:none}
-#workspace{display:grid;gap:8px;padding-top:12px;grid-template-columns:minmax(0,1fr)}
-#workspace .rail-title{margin-top:10px;font-weight:650;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
-#workspace form{display:flex;gap:4px}
-#workspace input,#workspace button,#workspace select{font-size:14px;padding:6px 10px;min-height:35px}
-.asset-list{max-height:180px;overflow:auto}
-.asset-list button{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none}
+.desktop aside {
+  width: 229px;
+  overflow-y: auto;
+  padding: 18px;
+}
+.desktop .page {
+  margin-left: 229px;
+}
+.desktop nav {
+  margin-top: 22px;
+  gap: 3px;
+}
+.desktop nav a {
+  padding: 9px 15px;
+}
+.desktop .sidefoot {
+  display: none;
+}
+#workspace {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#workspace .rail-title {
+  margin-top: 10px;
+  font-weight: 650;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#workspace form {
+  display: flex;
+  gap: 4px;
+}
+#workspace input,
+#workspace button,
+#workspace select {
+  font-size: 14px;
+  padding: 6px 10px;
+  min-height: 35px;
+}
+.asset-list {
+  max-height: 180px;
+  overflow: auto;
+}
+.asset-list button {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+}
+.lesson {
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid #e6e2fb;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #faf8ff, #fff);
+}
+.lesson h2 {
+  margin: 3px 0 12px;
+}
+.lesson .tiles {
+  margin-top: 14px;
+}
+.lesson .item {
+  margin-top: 6px;
+  background: white;
+  border: 1px solid #ecebf2;
+}
+.lesson .item:hover {
+  background: #f6f4ff;
+}
+.item canvas,
+.snippet {
+  width: 62px;
+  height: 62px;
+  flex: none;
+  border-radius: 10px;
+}
+.snippet {
+  display: inline-grid;
+  place-items: center;
+  background: #fbf2e2;
+  color: #5d4333;
+  font: 14px/1.3 serif;
+  overflow: hidden;
+  padding: 4px;
+}
+.protoIcon {
+  background: #ebe6ff;
+  color: #4c379b;
+  font: 600 14px/1.3 system-ui;
+}
+.node .snippet,
+.node canvas {
+  margin: auto;
+  width: 130px;
+  height: 130px;
+  font-size: 17px;
+}
+.cover:has(.paper),
+.cover:has(.mock) {
+  aspect-ratio: auto;
+  min-height: 190px;
+}
+.cover:has(.mock) {
+  padding-block: 35px;
+}
+.cover .paper {
+  padding-top: 16%;
+}
+@media (max-width: 480px) {
+  .lesson {
+    padding: 12px;
+  }
+  .cover .paper {
+    padding: 36px 12px 18px;
+  }
+  .cover .mock {
+    font-size: 14px !important;
+  }
+  .cover:has(.mock) {
+    padding-block: 12px;
+  }
+}

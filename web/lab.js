@@ -1,3 +1,5 @@
+import { extra, batch } from "./collection.js";
+import { renderStudy } from "./effects.js";
 export const escape = (s) =>
   String(s ?? "")
     .replaceAll("&", "&amp;")
@@ -43,12 +45,27 @@ const passages = {
   ],
 };
 export const read = (id, value) =>
-  passages[id][value < 25 ? 0 : value < 70 ? 1 : 2];
+  (passages[id] || extra[id].sample)[value < 25 ? 0 : value < 70 ? 1 : 2];
 export function processText(id, input, query) {
   let rows = input
     .split(/\r?\n/)
     .map((v) => v.trim())
     .filter(Boolean);
+  if (id === "s3")
+    return rows.sort((a, b) => a.localeCompare(b, "zh", { numeric: true }));
+  if (id === "s4") {
+    let tally = new Map();
+    for (let v of rows) tally.set(v, (tally.get(v) || 0) + 1);
+    return [...tally]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, n]) => k + " × " + n);
+  }
+  if (id === "s5")
+    return rows.map(
+      (v) => (/^[A-Z]{2}[0-9]{3}$/.test(v) ? "通过" : "检查") + " · " + v,
+    );
+  if (id === "s6")
+    return rows.map((v, i) => String(i + 1).padStart(2, "0") + "　" + v);
   if (id === "s0") return [...new Set(rows)];
   if (id === "s1")
     return rows.filter((v) =>
@@ -70,7 +87,9 @@ export function example(id) {
         s0: "小满\n阿望\n小满\n 白露",
         s1: "山间夜雨\n海边日落\n山海来信",
         s2: "IMG_992.jpg\nIMG_996.png",
-      }[id] || "",
+      }[id] ||
+      extra[id]?.sample[0]?.replaceAll("~", "\n") ||
+      "",
     q: id === "s1" ? "海" : id === "s2" ? "夏日" : "",
     on: false,
     time: 35,
@@ -78,25 +97,27 @@ export function example(id) {
   };
 }
 export function prototype(x, s) {
-  const label = {
-    u0: ["♡  收藏", "♥  已收藏"],
-    u1: ["展开更多设置", "收起设置"],
-    u2: ["正在读", "已读完"],
-    b0: ["再睡 5 分钟", "取消提醒"],
-    b1: ["按此杯量冲泡", "重新选择"],
-    b2: ["移走铅笔", "撤销移除"],
-  }[x.id];
-  const message = {
-    u0: ["随时回来翻看", "已加入模拟收藏夹"],
-    u1: ["每日推荐", "每日推荐 · 周一至五 · 早上 8:00"],
-    u2: ["海边的车站 · 32%", "雾中来信 · 100%"],
-    b0: ["07:00 起床", "已设为 07:05"],
-    b1: [
-      "今日配方 · " + (s.v < 50 ? 180 : 300) + " ml",
-      "制作完成 · 已记住杯量",
-    ],
-    b2: ["铅笔　尺子　便签", "尺子　便签"],
-  }[x.id];
+  const label =
+    {
+      u0: ["♡  收藏", "♥  已收藏"],
+      u1: ["展开更多设置", "收起设置"],
+      u2: ["正在读", "已读完"],
+      b0: ["再睡 5 分钟", "取消提醒"],
+      b1: ["按此杯量冲泡", "重新选择"],
+      b2: ["移走铅笔", "撤销移除"],
+    }[x.id] || extra[x.id].sample.slice(2);
+  const message =
+    {
+      u0: ["随时回来翻看", "已加入模拟收藏夹"],
+      u1: ["每日推荐", "每日推荐 · 周一至五 · 早上 8:00"],
+      u2: ["海边的车站 · 32%", "雾中来信 · 100%"],
+      b0: ["07:00 起床", "已设为 07:05"],
+      b1: [
+        "今日配方 · " + (s.v < 50 ? 180 : 300) + " ml",
+        "制作完成 · 已记住杯量",
+      ],
+      b2: ["铅笔　尺子　便签", "尺子　便签"],
+    }[x.id] || extra[x.id].sample.slice(0, 2);
   let k = +s.on;
   return `<div class="proto" style="--space:${8 + s.v * 0.2}px"><img src="${picture(x.img)}" alt=""><strong>${message[k]}</strong>${x.id === "u2" ? label.map((l, i) => `<button data-op="switch" data-set="${i}" aria-pressed="${i === k}">${l}</button>`).join("") : `<button data-op="switch">${label[k]}</button>`}</div>`;
 }
@@ -122,7 +143,8 @@ export function paint(canvas, x, v, t) {
     let size = Math.max(w, h) * scale;
     c.drawImage(pic, (w - size) / 2, (h - size) / 2, size, size);
   }
-  if (x.id === "v0") {
+  if (extra[x.id]) renderStudy(c, x.id, m, r, t, preload(5));
+  else if (x.id === "v0") {
     // 像素街区和带记忆的染色轨迹
     let unit = w / 36;
     for (let i = 0; i < 36; i++)
@@ -217,6 +239,7 @@ export function paint(canvas, x, v, t) {
   c.restore();
 }
 export const params = {
+  ...Object.fromEntries(batch.map((t) => [t.id, t.param])),
   p0: "环境去色",
   p1: "压低曝光",
   p2: "取景放大",

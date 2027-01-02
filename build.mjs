@@ -1,18 +1,27 @@
 // 仅针对本仓库的无依赖、单向导入模块。构建结果不含网关或模型配置。
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, mkdir, readFile, writeFile } from "node:fs/promises";
 const load = (name) =>
   readFile(new URL("./web/" + name, import.meta.url), "utf8");
-const names = ["catalog", "lab", "recipes", "engine", "app"];
-const assets = await Promise.all(
-  Array.from(
-    { length: 18 },
-    async (_, i) =>
-      "data:image/webp;base64," +
-      (
-        await readFile(new URL("./web/assets/" + i + ".webp", import.meta.url))
-      ).toString("base64"),
-  ),
-);
+const names = [
+  "phrases",
+  "trails",
+  "collection",
+  "effects",
+  "catalog",
+  "lab",
+  "recipes",
+  "engine",
+  "app",
+];
+const assets = {};
+for (const file of (
+  await readdir(new URL("./web/assets/", import.meta.url))
+).sort()) {
+  if (!/^\d+\.webp$/.test(file)) continue;
+  const data = await readFile(new URL("./web/assets/" + file, import.meta.url));
+  assets[parseInt(file, 10)] =
+    "data:image/webp;base64," + data.toString("base64");
+}
 let js = "const assets=" + JSON.stringify(assets) + ";\n";
 for (let name of names) {
   let code = await load(name + ".js");
