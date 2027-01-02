@@ -250,6 +250,8 @@ const { readFile } = require("node:fs/promises");
     await op("generate");
     assert.ok((await loc("#draft").inputValue()).includes("制作步骤"));
     console.log("离线单页通过");
+    const atlas = await b.newPage();
+    await require("./atlas.cjs")(atlas, offline);
     assert.deepEqual(errors, []);
     console.log("搜索、录制、参考识别通过");
   } finally {

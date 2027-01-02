@@ -197,7 +197,7 @@ export function simulate(id, v, on) {
       throw Error("缺少原型 " + id);
   }
 }
-export function workshopPrototype(x, s, picture) {
+export function workshopPrototype(x, s, picture, snapshot = false) {
   const { id, sample } = x,
     { v, on } = s;
   let [title, ...lines] = simulate(id, v, on);
@@ -265,9 +265,11 @@ export function workshopPrototype(x, s, picture) {
     title +
     "</strong>" +
     body +
-    '</div><button data-op="switch">' +
-    sample[2 + Number(on)] +
-    "</button></div>"
+    "</div>" +
+    (snapshot
+      ? ""
+      : '<button data-op="switch">' + sample[2 + Number(on)] + "</button>") +
+    "</div>"
   );
 }
 

@@ -1,3 +1,4 @@
+import { findDirection, comparisons, preset } from "./knowledge.js";
 import { simulate, readingValue, fields, markers } from "./tasks.js";
 import { currentTrail } from "./trails.js";
 import { recipe } from "./recipes.js";
@@ -34,6 +35,8 @@ export function valid(db) {
     return (
       w &&
       arr(w.chain, 4) &&
+      (w.direction === undefined ||
+        findDirection(w.direction)?.ids.join() === w.chain.join()) &&
       arr(w.locks, 4) &&
       w.locks.every((k) => w.chain.includes(k)) &&
       [0, 1, 2, 3].includes(w.mode) &&
@@ -54,6 +57,7 @@ export function valid(db) {
             (v) => Number.isFinite(v) && v >= 0 && v <= 100,
           ) &&
           [0.5, 1, 2].includes(s.speed) &&
+          (s.studyCopy === undefined || typeof s.studyCopy === "boolean") &&
           typeof s.on === "boolean" &&
           str(s.input) &&
           str(s.q),
@@ -91,7 +95,10 @@ export function changeChain(w, kind) {
     pool = pool.filter((x) => x !== pick);
     return pick.id;
   });
-  if (before !== w.chain.join()) w.done = [];
+  if (before !== w.chain.join()) {
+    w.done = [];
+    delete w.direction;
+  }
   for (let k of w.chain) w.states[k] ??= example(k);
 }
 export function observations(text) {
@@ -217,6 +224,23 @@ function aName(w) {
     .map((k) => find(k).name)
     .join("、");
 }
+export function guidedWork(t, states) {
+  const work = {
+    ...fresh(),
+    mode: 1,
+    topic: t.topic,
+    chain: [...t.ids],
+    states: { ...states },
+  };
+  for (const k of t.ids) work.states[k] ??= example(k);
+  if (t.key) {
+    work.direction = t.key;
+    const first = t.ids[0];
+    work.states[first] = { ...example(first), ...preset(t, 1) };
+    if (comparisons[t.key].copy) work.states[first].studyCopy = true;
+  }
+  return work;
+}
 export function brief(w) {
   const lesson = currentTrail(w);
   const x = find(w.chain[0]),
@@ -254,9 +278,23 @@ export function brief(w) {
     specific = [x.how, x.sample[+s.on], ...simulate(x.id, s.v, s.on)].join(
       "\n",
     );
+  const reference = lesson?.key && comparisons[lesson.key].copy?.[1];
+  if (reference && s.studyCopy) specific = reference;
+  if (lesson?.key && !x.spoken && [3, 4].includes(x.d))
+    specific = [x.how, x.sample[+s.on]].join("\n");
   return [
     domains[x.d] + "创作方案 · " + k.name,
     k.body,
+    lesson?.key &&
+      "参考方向 · " +
+        lesson.title +
+        "《" +
+        lesson.topic +
+        "》\n对照观察 · " +
+        lesson.before +
+        " " +
+        lesson.after,
+    reference && !s.studyCopy && "对照 B 版（参考）\n" + reference,
     "主手法 · " + x.name + "。" + x.why + "。",
     "制作步骤 · " + recipe(x.id).make,
     lesson &&
@@ -265,7 +303,7 @@ export function brief(w) {
           (task, i) => i + 1 + ". " + task + " · " + recipe(lesson.ids[i]).make,
         )
         .join("\n"),
-    ...w.chain.slice(1).map((id) => {
+    ...(lesson?.key ? [] : w.chain.slice(1)).map((id) => {
       let y = find(id);
       return (
         "借鉴" +
@@ -283,6 +321,8 @@ export function brief(w) {
       w.chain
         .map((id) => {
           let a = w.states[id];
+          if (reference && id === x.id && a.studyCopy)
+            return x.name + " / 对照 B 版";
           if (find(id).d === 8)
             return (
               find(id).name +

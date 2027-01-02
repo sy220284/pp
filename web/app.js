@@ -1,3 +1,11 @@
+import { branches, directions, findDirection, subjectOf } from "./knowledge.js";
+import {
+  caseLinks,
+  searchLinks,
+  treeView,
+  studyView,
+  prepareStudy,
+} from "./atlas.js";
 import { fields, readingValue, markers } from "./tasks.js";
 import { trails, currentTrail } from "./trails.js";
 import { recipe } from "./recipes.js";
@@ -14,6 +22,7 @@ import {
   processText,
 } from "./lab.js";
 import {
+  guidedWork,
   initial,
   fresh,
   valid,
@@ -126,6 +135,7 @@ function add(k) {
       toast("已选满四种，请先移除一个");
       return false;
     }
+    delete w.direction;
     w.done = [];
     w.chain.push(k);
   }
@@ -197,6 +207,13 @@ const order =
   );
 function home() {
   let list = [...new Set([...order.map(find), ...all])];
+  const suggestionDomain = domain < 0 ? shuffle % domains.length : domain;
+  const available = directions.filter((t) => t.domain === suggestionDomain);
+  const idea =
+    available[
+      (domain < 0 ? Math.floor(shuffle / domains.length) : shuffle) %
+        available.length
+    ];
   if (domain >= 0) list = list.filter((t) => t.d === domain);
   if (db.personal && db.likes.length) {
     let score = (t) =>
@@ -205,7 +222,7 @@ function home() {
     list.sort((a, b) => score(b) - score(a));
   }
   let offset = (shuffle * (list.length > 10 ? 7 : 1)) % list.length;
-  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
+  return `<div class="spread"><h1>发现灵感</h1>${button(icon("swap") + " 换一组", "shuffle", "", "outline")}</div>${tabs(["推荐", ...domains], "domain", domain + 1)}<div class="spread study-prompt"><a href="#study/${idea.key}">看两版差别 · ${idea.topic} ↗</a><a href="#tree/${subjectOf.get(idea.ids[0]).key}">${domains[suggestionDomain]}知识树</a></div>${wall(list.slice(offset).concat(list.slice(0, offset)))}`;
 }
 const trailChoice = new Map();
 function trail(d) {
@@ -213,9 +230,21 @@ function trail(d) {
   const l = choices[trailChoice.get(d) ?? 0];
   const index = trails.indexOf(l);
   return `<section class="lesson"><div class="spread"><div><span class="badge">跟做一次 · ${domains[d]}</span><h2>${l.title}</h2></div>${button("带进工作台", "trail", index, "primary")}</div>
+ <div class="wrap case-links"><a href="#tree/${subjectOf.get(l.ids[0]).key}">从原理学起</a><a href="#study/${directions.find((a) => a.domain === d).key}">看风格对照</a></div>
  <div class="wrap lesson-choices">${choices.map((a, i) => button("练习 " + (i + 1), "lesson", i, l === a ? "active" : "outline")).join("")}</div>
  <div class="tiles">${l.ids.map((k, i) => `<div><b>${i + 1}. ${l.actions[i]}</b>${mini(find(k))}</div>`).join("")}</div>
  <p>做完看一眼 · ${l.check}</p></section>`;
+}
+let knowledgeSelection = "";
+function openWiki() {
+  if (tab === 1 || tab === 4) {
+    const list = (tab === 1 ? branches : directions).filter(
+      (t) => t.domain === wd,
+    );
+    const t = list.find((t) => t.key === knowledgeSelection) || list[0];
+    return go((tab === 1 ? "tree/" : "study/") + t.key);
+  }
+  go("wiki");
 }
 function wiki() {
   let list = all.filter((t) => t.d === wd),
@@ -225,6 +254,8 @@ function wiki() {
   let views = [
     () => trail(wd) + wall(list),
     () =>
+      treeView(wd, knowledgeSelection, mini) +
+      '<details class="legacy"><summary>按原分类查看</summary>' +
       group
         .map(
           (g) =>
@@ -233,9 +264,10 @@ function wiki() {
               .map(mini)
               .join("")}</div>`,
         )
-        .join(""),
+        .join("") +
+      "</details>",
     () =>
-      `<div class="wrap">${list.map((t) => button(t.name, "center", t.id, center === t ? "active" : "")).join("")}</div><div class="graph spacer">${[same(center)[0], center, other].map((t, i) => `<a class="node" href="#case/${t.id}">${preview(t)}<span>${["同域对照", "当前手法", "跨域联想"][i]} · ${domains[t.d]}</span><b>${t.name}</b><p>${t.why}</p></a>`).join("<span>关联</span>")}</div>${button("沿「" + other.name + "」继续探索", "center", other.id)}`,
+      `<div class="wrap">${list.map((t) => button(t.name, "center", t.id, center === t ? "active" : "")).join("")}</div><div class="graph spacer">${[find(subjectOf.get(center.id).ids.find((i) => i !== center.id)) || same(center)[0], center, other].map((t, i) => `<a class="node" href="#case/${t.id}">${preview(t)}<span>${["同域对照", "当前手法", "跨域联想"][i]} · ${domains[t.d]}</span><b>${t.name}</b><p>${t.why}</p></a>`).join("<span>关联</span>")}</div>${button("沿「" + other.name + "」继续探索", "center", other.id)}`,
     () =>
       steps[wd]
         .map(
@@ -243,11 +275,16 @@ function wiki() {
             `<section class="panel spacer"><small>${["定目标", "选手法", "做变化", "验效果"][i]}</small><h2>${s}</h2>${mini(list[i % list.length])}<p>${i === 3 ? list[0].risk : list[i % list.length].how}</p></section>`,
         )
         .join("") + button("按步骤创作", "guided", center.id, "primary"),
+    () => studyView(wd, knowledgeSelection, mini),
   ];
   return (
     "<h1>创作百科</h1>" +
     tabs(domains, "wd", wd) +
-    tabs(["效果图鉴", "分类目录", "知识关系", "创作流程"], "tab", tab) +
+    tabs(
+      ["效果图鉴", "知识树", "知识关系", "创作流程", "风格与对照"],
+      "tab",
+      tab,
+    ) +
     views[tab]()
   );
 }
@@ -329,13 +366,19 @@ function lab() {
     : "";
   return `<div class="spread">${a("返回" + (oldRoute.startsWith("studio") ? "创作" : "列表"), oldRoute || "discover")}<div class="wrap">${button(db.likes.includes(id) ? "已收藏" : "收藏", "like", id)}${button("用这个创作", "use", id, "primary")}</div></div>
 <div class="split"><div><div class="stage">${stage(x, original && text ? { ...s, v: 0 } : s)}</div>${filmstrip}${film && markers[id] ? '<div class="wrap moments">' + markers[id].map(([at, label]) => button(label, "moment", at, "outline")).join("") + "</div>" : ""}${control}
+${text && currentTrail(w)?.key && id === w.chain[0] ? '<p class="muted">这里是同一手法的另一篇例文。调整写法后，生成的草稿会附上你选的版本，并保留对照 B 版供参考。</p>' : ""}
 ${text ? button("对照三版", "compare", "", "outline") : ""}
 <div class="wrap">${art || text ? button(original ? "看调整后" : film ? "同帧对比" : "看原始状态", "original") : ""}${button("复位", "reset")}${art ? button("放大", "zoom") : ""}${art ? button("保存画面", "still") : ""}${film ? button("录制一轮", "record") : ""}</div>
 <p class="muted">${["同图处理演示，亮度变化模拟曝光。", "同一场景的三种原创写法。", "原创程序动画 · 一轮 6 秒，可拖动时间轴。", "可操作的界面模型。", "模拟任务，不会执行真实设备操作。", "穿搭参考图 · 可调整观察方式，不提供虚拟试衣。", ["h0", "h2"].includes(id) ? "平面图示意 · 棕色为家具，绿色为通道。" : "照片与布局、光照示意，以现场尺寸和光线为准。", "拖动切换三个文案版本。", "本机运行，不修改任何真实文件。"][x.d]}</p></div>
 <div class="detail"><div class="badge">${domains[x.d]} / ${x.group}</div><h1>${x.title}</h1><h2>这叫「${x.name}」</h2><p>${x.why}。</p><p class="muted">适合用在${recipe(id).usage}</p><h2>怎么做出来？</h2><p>${recipe(id).make}</p><div class="panel spacer"><b>亲手试一试</b><p>${x.how}。</p><p class="callout">容易踩坑 · ${x.risk}。</p></div>
 <div class="wrap">${button("加入组合", "join", id)}${button("换个例子", "next")}${a("查看关系", "wiki/" + id)}</div>
-<h2>同类手法</h2><div class="compact">${same(x)
-    .sort((a, b) => Number(b.group === x.group) - Number(a.group === x.group))
+${caseLinks(id)}<h2>同类手法</h2><div class="compact">${same(x)
+    .sort(
+      (a, b) =>
+        Number(subjectOf.get(b.id) === subjectOf.get(id)) -
+          Number(subjectOf.get(a.id) === subjectOf.get(id)) ||
+        Number(b.group === x.group) - Number(a.group === x.group),
+    )
     .map(mini)
     .join("")}</div>
 <h2>换个题材试一试</h2><p>${recipe(id).transfer}。</p>${mini(find(x.link))}<p>${find(x.link).why}。</p>${button("组合这两种手法", "pair", id, "active")}</div></div>`;
@@ -352,6 +395,7 @@ function studio() {
       "写下主题与限制，可直接编辑生成的方案。",
     ];
   return `<h1>创作工作台</h1>${tabs(modes, "mode", w.mode)}<div class="spread"><p>${tips[w.mode]}</p>${button("新建创作", "new", "", "outline")}</div>
+${lesson?.key ? `<div class="study-check spread"><strong>跟做 · ${lesson.title}</strong>${a("重看对照", "study/" + lesson.key, "outline")}</div>` : ""}
 ${w.mode === 2 ? button("导入作品", "reference", "", "active") : ""}
 <div class="split"><section><label>主题 · 可以留空<input id="topic" maxlength="160" placeholder="例如，第一场雪" value="${e(w.topic)}"></label>
 <div class="wrap">${button("挑选手法", "choose", "", "primary")}${button("随机组合", "random")}${button("同类换一换", "similar")}</div>
@@ -377,15 +421,7 @@ ${w.chain.length > 2 ? '<p class="callout">一次只突出一种变化，其余�
   }</section></div>`;
 }
 function beginTrail(t) {
-  let states = w.states;
-  db.work = w = {
-    ...fresh(),
-    mode: 1,
-    topic: t.topic,
-    chain: [...t.ids],
-    states,
-  };
-  w.chain.forEach((k) => (w.states[k] ??= example(k)));
+  db.work = w = guidedWork(t, w.states);
   save();
   go("studio");
 }
@@ -407,6 +443,17 @@ let listY = 0,
 function render() {
   let [key, k] = location.hash.slice(1).split("/");
   route = key || "discover";
+  if (key === "tree" || key === "study") {
+    let item = (key === "tree" ? branches : directions).find(
+      (t) => t.key === k,
+    );
+    if (item) {
+      wd = item.domain;
+      knowledgeSelection = item.key;
+      tab = key === "tree" ? 1 : 4;
+      route = "wiki";
+    }
+  }
   if (!routes.includes(route) && !["case", "search"].includes(route))
     route = "discover";
   if (route === "wiki" && k && find(k) && lastHash !== location.hash) {
@@ -447,9 +494,14 @@ function render() {
     lab,
     studio,
     mine,
-    search: () =>
-      `<h1>搜索结果</h1><p class="spacer">${e(query.value)} · ${search(query.value).length} 个相关案例</p>` +
-      wall(search(query.value)),
+    search: () => {
+      const matches = search(query.value),
+        links = searchLinks(query.value);
+      return (
+        `<h1>搜索结果</h1>${links}<p class="spacer">${e(query.value)} · ${matches.length} 个相关案例</p>` +
+        (links && !matches.length ? "" : wall(matches))
+      );
+    },
   }[route]();
   if (location.hash !== lastHash)
     scrollTo(
@@ -458,6 +510,17 @@ function render() {
     );
   lastHash = location.hash;
   prev = route;
+  for (const selected of root.querySelectorAll(
+    ".tabs .active,.knowledge-nav [aria-current]",
+  )) {
+    const area = selected.parentElement;
+    if (area.scrollWidth > area.clientWidth)
+      area.scrollLeft =
+        selected.offsetLeft -
+        area.offsetLeft -
+        (area.clientWidth - selected.offsetWidth) / 2;
+  }
+  prepareStudy(root, toast);
   startFrames();
 }
 function modal(title, content) {
@@ -774,14 +837,15 @@ document.addEventListener("click", async (ev) => {
       break;
     case "tab":
       tab = +k;
-      break;
+      return openWiki();
     case "lesson":
       trailChoice.set(wd, +k);
       return render();
     case "wd":
       wd = +k;
       branch = "";
-      break;
+      knowledgeSelection = "";
+      return openWiki();
     case "center":
       branch = k;
       wd = find(k).d;
@@ -819,6 +883,7 @@ document.addEventListener("click", async (ev) => {
           "</div>",
       );
     case "variant":
+      delete current().studyCopy;
       current().v = +k;
       original = false;
       dlg.close();
@@ -865,6 +930,24 @@ document.addEventListener("click", async (ev) => {
       return go("studio");
     case "join":
       if (add(k)) toast("已加入工作台 · " + w.chain.length + "/4");
+      return;
+    case "applystudy":
+      if (
+        w.chain.length ||
+        w.draft ||
+        w.topic ||
+        w.states[findDirection(k).ids[0]]
+      )
+        return modal(
+          "用 B 版开始练习",
+          "<p>将替换工作台的主题、组合、主手法参数和未保存草稿。已保存版本会保留。</p>" +
+            button("开始练习", "startstudy", k, "primary"),
+        );
+      beginTrail(findDirection(k));
+      return;
+    case "startstudy":
+      dlg.close();
+      beginTrail(findDirection(k));
       return;
     case "trail": {
       const t = trails[+k];
@@ -925,6 +1008,7 @@ document.addEventListener("click", async (ev) => {
       w.locks = toggle(w.locks, k);
       break;
     case "remove":
+      delete w.direction;
       w.done = [];
       w.chain = w.chain.filter((t) => t !== k);
       break;
@@ -1051,6 +1135,7 @@ document.addEventListener("input", (ev) => {
       $("[data-op=play]").textContent = "播放";
     }
     if (key === "v") {
+      delete s.studyCopy;
       const label = readingValue(x, s.v);
       $("output").textContent = label;
       ev.target.setAttribute("aria-valuetext", label);

@@ -1,3 +1,4 @@
+import { findDirection } from "./knowledge.js";
 // 三个实验解决一个实际创作问题。顺序与领域目录一致。
 export const trails = [
   [
@@ -199,6 +200,10 @@ export const trails = [
 }));
 
 export function currentTrail(w) {
+  if (w.direction) {
+    const t = findDirection(w.direction);
+    return w.mode === 1 && t?.ids.join() === w.chain.join() ? t : undefined;
+  }
   return w.mode === 1
     ? trails.find(
         (t) =>

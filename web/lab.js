@@ -99,8 +99,8 @@ export function example(id) {
     speed: 1,
   };
 }
-export function prototype(x, s) {
-  if (x.spoken) return workshopPrototype(x, s, picture);
+export function prototype(x, s, snapshot = false) {
+  if (x.spoken) return workshopPrototype(x, s, picture, snapshot);
   const label =
     {
       u0: ["♡  收藏", "♥  已收藏"],
